@@ -244,11 +244,11 @@ function readSavedTheme() {
   } catch {
     // Ignore storage access errors
   }
-  return "dark";
+  return "light";
 }
 
 function applyTheme(theme) {
-  const next = theme === "light" ? "light" : "dark";
+  const next = theme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", next);
   try {
     localStorage.setItem(THEME_KEY, next);
@@ -269,7 +269,7 @@ function initTheme() {
   const btn = $("theme-toggle");
   if (btn) {
     btn.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
       applyTheme(current === "dark" ? "light" : "dark");
     });
   }

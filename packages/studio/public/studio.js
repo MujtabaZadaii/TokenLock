@@ -2973,7 +2973,7 @@ function readTheme() {
   } catch {
     // ignore storage errors
   }
-  return "dark";
+  return "light";
 }
 
 function applyTheme(theme) {
@@ -3028,7 +3028,7 @@ function bindEvents() {
 
   // Theme & Top bar
   $("theme-toggle-btn").addEventListener("click", () => {
-    const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
     applyTheme(current === "dark" ? "light" : "dark");
   });
 
