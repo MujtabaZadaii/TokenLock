@@ -46,9 +46,16 @@ jobs:
           dir: fixtures/demo-app
           format: md
           strict: "false"
-          fail-on-drift: "true"
+          fail-on-drift: "false"
           post-comment: ${{ github.event_name == 'pull_request' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify demo drift outputs
+        run: |
+          echo "drift-score=${{ steps.tokenlock.outputs.drift-score }}"
+          echo "errors=${{ steps.tokenlock.outputs.errors }}"
+          echo "warnings=${{ steps.tokenlock.outputs.warnings }}"
+          test "${{ steps.tokenlock.outputs.errors }}" -gt 0
 
       - name: Upload SARIF
         if: always() && steps.tokenlock.outputs.sarif-file != ''
