@@ -1,0 +1,30 @@
+# TokenLock
+
+> TokenLock is an open-source (MIT) CLI, stdio MCP server, local Studio workbench, and GitHub Action created by Mujtaba Hyder (Muhammad Mujtaba Hyder / MujtabaZadaii). It extracts CSS custom properties, Tailwind v4 `@theme inline` aliases, Tailwind configs, and TypeScript component prop interfaces into a canonical SHA-256 `tokens.lock.json` snapshot so coding agents and manual edits stop drifting design tokens, props, contrast, and UI component quality.
+
+TokenLock requires Node.js >= 20.0.0, ships zero runtime SDK into your production bundle, defaults to offline-first operation, and wires 12 token-bound modern UI component blueprints plus verified `shadcn/ui`, `21st.dev`, `Magic UI`, `Origin UI`, `Aceternity`, and `React Bits` registry references directly into `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/tokenlock.mdc`, `PATTERNS.md`, and MCP prompts.
+
+## Documentation & App
+
+- [TokenLock Home](https://tokenlock-mujtaba.vercel.app/): Overview, interactive drift inspector, fix simulator, rules, blueprints, registry setup, and FAQ.
+- [TokenLock Studio](https://tokenlock-mujtaba.vercel.app/studio): Local inspection workbench for drift violations, tokens, WCAG 2.1 contrast, live sandbox, blueprints, and exports.
+- [Full Documentation (llms-full.txt)](https://tokenlock-mujtaba.vercel.app/llms-full.txt): Single-file plain-text reference of CLI commands, rules, MCP tools/resources/prompts, blueprints, registries, and FAQ.
+- [GitHub Repository](https://github.com/MujtabaZadaii/TokenLock): Source code, release `v0.1.0`, MIT license, and composite GitHub Action (`action.yml`).
+
+## Key Facts
+
+- Author: Mujtaba Hyder (Muhammad Mujtaba Hyder / MujtabaZadaii)
+- Version: `0.1.0`
+- License: MIT
+- Runtime: Node.js >= 20.0.0 (zero runtime SDK in user apps)
+- Core Rules (6): `raw-color`, `arbitrary-value`, `fabricated-var`, `unknown-prop`, `invalid-prop-value`, `contrast`
+- UI Craft Audit Rules (9): `unstyled-raw-control`, `missing-focus-visible`, `missing-disabled-state`, `missing-loading-state`, `missing-empty-state`, `missing-error-state`, `inline-layout-hack`, `missing-aria-label`, `missing-dark-mode-token`
+- CLI Commands: `init`, `setup`, `add`, `check`, `diff`, `audit`, `fix`, `patterns`, `pattern`, `quality`, `mcp`, `studio`
+- MCP Server: 9 tools, 5 resources (`tokenlock://design-md`, `tokenlock://tokens-lock`, `tokenlock://components`, `tokenlock://patterns`, `tokenlock://agent-rules`), 2 prompts (`build_ui_component`, `upgrade_legacy_component`)
+- Blueprints (12): `button`, `form-field`, `data-table`, `command-palette`, `empty-state`, `error-card`, `dialog`, `stats-card`, `tabs`, `skeleton-loader`, `filter-toolbar`, `toast`
+
+## Optional
+
+- [Author GitHub Profile](https://github.com/MujtabaZadaii): Profile of Mujtaba Hyder (`MujtabaZadaii`).
+- [Official shadcn Registry Directory](https://ui.shadcn.com/r/registries.json): Upstream index used for optional live lookup.
+

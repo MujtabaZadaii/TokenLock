@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://tokenlock-mujtaba.vercel.app/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image>
+      <image:loc>https://tokenlock-mujtaba.vercel.app/og-image.jpg</image:loc>
+      <image:title>TokenLock: Design Token and Component Contract Enforcement</image:title>
+      <image:caption>TokenLock preview showing a SHA-256 locked token replacement from raw hex #171a1e to var(--bg-surface), built by Mujtaba Hyder.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tokenlock-mujtaba.vercel.app/studio</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+</urlset>
+

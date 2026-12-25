@@ -1,0 +1,148 @@
+# TokenLock Full Documentation
+
+> TokenLock is an open-source (MIT) CLI, stdio MCP server, local Studio workbench, and GitHub Action created by Mujtaba Hyder (Muhammad Mujtaba Hyder / MujtabaZadaii). Website: https://tokenlock-mujtaba.vercel.app/ | Repository: https://github.com/MujtabaZadaii/TokenLock | Version: 0.1.0.
+
+## Overview
+
+TokenLock extracts CSS custom properties (including Tailwind v4 `@theme`, `@theme inline`, and `@theme static` alias chains with OKLCH resolution), optional `tailwind.config.*` values (parsed via static AST, never `eval`), and TypeScript React component prop interfaces into a canonical SHA-256 snapshot (`tokens.lock.json`) plus machine-readable specifications (`DESIGN.md` and `PATTERNS.md`).
+
+It runs completely locally with Node.js >= 20.0.0 and adds zero runtime SDK code to your application bundle.
+
+## Four-Stage Workflow
+
+1. **Extract**: Parses `:root`, `[data-theme]`, `.dark`, and Tailwind v4 `@theme inline` blocks, plus static AST extraction for `tailwind.config.*` and exported TSX prop contracts. Output: `tokenlock.config.json`.
+2. **Lock**: Serializes sorted tokens and component interfaces into a canonical JSON snapshot hashed with SHA-256, and emits a compact machine-readable rule sheet for coding agents. Outputs: `tokens.lock.json`, `DESIGN.md`, `PATTERNS.md`.
+3. **Serve MCP**: Runs over stdio inside Cursor, Claude Code, and Codex so agents look up exact CSS vars, nearest CIEDE2000 matches, valid prop unions, and token-bound component blueprints before editing files.
+4. **Gate CI**: Exits non-zero on drift or lock hash mismatch. Emits GitHub Code Scanning SARIF 2.1.0 annotations, JSON reports, or pull request Markdown summaries.
+
+## CLI Commands
+
+- `tokenlock init --dir <path> [--url <url>] [--agents]`: Extract tokens and components; write `tokenlock.config.json`, `tokens.lock.json`, `DESIGN.md`, and `PATTERNS.md`. With `--agents`, also write/update agent rule files.
+- `tokenlock setup --dir <path>`: Write `PATTERNS.md` and `.cursor/rules/tokenlock.mdc`, and non-destructively upsert the managed `<!-- tokenlock:start --> ... <!-- tokenlock:end -->` block into `AGENTS.md` and `CLAUDE.md`.
+- `tokenlock add <id|all> --dir <path> [--theme <theme>] [--out <file>] [--dry-run] [--force]`: Scaffold token-adapted component TSX file(s) from the 12 curated blueprints into `src/components/`. Refuses overwrite without `--force`.
+- `tokenlock check --dir <path> [--format text|json|sarif|md] [--strict] [--fail-on-drift] [--out <file>]`: Scan source files against `tokens.lock.json`. Exits 0 when clean, 1 on errors (or warnings under `--strict` / hash drift under `--fail-on-drift`).
+- `tokenlock diff --dir <path>`: Compare live tokens and components against `tokens.lock.json`.
+- `tokenlock audit --dir <path> [--format text|json]`: Evaluate WCAG 2.1 AA/AAA contrast ratios for semantic foreground/background token pairs across extracted themes and suggest compliant foreground tokens.
+- `tokenlock fix --dir <path> [--dry-run]`: Apply unambiguous nearest-token replacements within `maxDeltaE` (default 12) and edit-distance-1 prop renames.
+- `tokenlock patterns [query] --dir <path> [--category <cat>] [--theme <theme>] [--live] [--offline] [--format text|json]`: List or search the 12 modern component blueprints and open registry references.
+- `tokenlock pattern <id> --dir <path> [--theme <theme>] [--format text|json|tsx]`: Print one token-adapted component blueprint.
+- `tokenlock quality --dir <path> [--format text|json] [--strict]`: Run the 9-rule TypeScript AST UI craft auditor over project TSX/JSX files.
+- `tokenlock mcp --dir <path>`: Start the stdio MCP server (strictly reserves stdout for JSON-RPC 2.0 frames).
+- `tokenlock studio --dir <path> [--port <num>]`: Launch the local Studio HTTP server (default port 4173).
+
+## Core Drift Rules (6)
+
+1. `raw-color` (default `error`): Flags raw `#hex`, `rgb()`, `hsl()`, and `oklch()` literals outside token source files. Suggests nearest locked token by perceptual CIEDE2000 Delta-E.
+2. `arbitrary-value` (default `warn`): Flags Tailwind arbitrary bracket values (`p-[17px]`, `rounded-[9px]`, `text-[15px]`).
+3. `fabricated-var` (default `error`): Flags `var(--name)` references absent from `tokens.lock.json`.
+4. `unknown-prop` (default `error`): Flags JSX props not declared on the locked component contract, with Levenshtein typo suggestions.
+5. `invalid-prop-value` (default `error`): Flags string literal JSX prop values outside a prop's locked union values.
+6. `contrast` (default `warn`): Flags semantic foreground/background token pairs below `minContrastAA` (default `4.5`).
+
+## UI Craft Audit Rules (9)
+
+1. `unstyled-raw-control` (`warn`): Raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<table>` with no `className` (skips `components/ui/`).
+2. `missing-focus-visible` (`warn`): `outline-none` or `focus:outline-none` without `focus-visible:` or `ring-`.
+3. `missing-disabled-state` (`info`): Disabled control missing `disabled:` styling variant.
+4. `missing-loading-state` (`warn`): Component with loading state or `await fetch(` missing spinner, skeleton, or `aria-busy`.
+5. `missing-empty-state` (`warn`): JSX `.map()` rendering lists without an empty-state guard (skips columns/options and fixed-length skeleton loops).
+6. `missing-error-state` (`info`): Error handling state without rendered alert/error feedback.
+7. `inline-layout-hack` (`warn`): Hardcoded layout/typography literals inside JSX `style={{ ... }}` (ignores CSS custom properties).
+8. `missing-aria-label` (`warn`): Icon-only `<button>` missing `aria-label`, `aria-labelledby`, or `title`.
+9. `missing-dark-mode-token` (`info`): Hardcoded neutral Tailwind classes (`bg-white`, `text-black`) without `dark:` pairing in multi-theme projects.
+
+## MCP Server
+
+Server name: `tokenlock` | Title: `TokenLock (MujtabaZadaii)` | Transport: stdio (JSON-RPC 2.0, zero stdout logs)
+
+### Tools (9)
+- `get_design_tokens`: List locked tokens filtered by `category` and optional `theme`.
+- `find_nearest_token`: Match a raw color to the nearest locked token using CIEDE2000 Delta-E.
+- `get_component_contract`: Inspect props, types, union values, and defaults for locked components.
+- `validate_snippet`: Validate JSX, TSX, or CSS snippets against the lockfile.
+- `check_contrast`: Compute WCAG 2.1 contrast ratio, AA/AAA status, and a passing foreground token suggestion.
+- `scan_project`: Run a live project scan and return drift score and violations.
+- `search_component_patterns`: Search 12 token-bound modern UI blueprints and optional live registry results.
+- `get_component_blueprint`: Return full adapted TSX, resolved tokens, contrast warnings, accessibility checklist, states, and registry commands for one pattern ID.
+- `audit_component_quality`: Run the 9-rule UI craft audit on a snippet or the entire project.
+
+### Resources (5)
+- `tokenlock://design-md` (`text/markdown`)
+- `tokenlock://tokens-lock` (`application/json`)
+- `tokenlock://components` (`application/json`)
+- `tokenlock://patterns` (`application/json`)
+- `tokenlock://agent-rules` (`text/markdown`)
+
+### Prompts (2)
+- `build_ui_component`: Guides an agent through fetching locked tokens, picking a matching blueprint (or `21st.dev`/`shadcn` reference), implementing required states, and running `validate_snippet` + `audit_component_quality` (0 errors, score >= 95).
+- `upgrade_legacy_component`: Audits an existing component and guides refactoring it to a modern token-bound blueprint.
+
+## Verified Open Registries
+
+TokenLock defaults to `registry.offline: true` and never commits API secrets. Optional `21st.dev` API keys are read strictly from the `TWENTY_FIRST_API_KEY` environment variable.
+
+- `shadcn/ui` (`@shadcn`): https://ui.shadcn.com/r/registries.json | `npx shadcn@latest mcp init --client cursor` | `npx shadcn@latest add button`
+- `21st.dev` (`@21st`): https://21st.dev/community/components | `npx @21st-dev/cli@latest init --client cursor` | `npx @21st-dev/cli@latest find "<query>"`
+- `Magic UI` (`@magicui`): https://magicui.design/r/{name}.json
+- `Origin UI` (`@originui`): https://originui.com/r/{name}.json
+- `Aceternity UI` (`@aceternity`): https://ui.aceternity.com/registry/{name}.json
+- `React Bits` (`@react-bits`): https://reactbits.dev/r/{name}.json
+
+## Curated Blueprints (12)
+
+`button`, `form-field`, `data-table`, `command-palette`, `empty-state`, `error-card`, `dialog`, `stats-card`, `tabs`, `skeleton-loader`, `filter-toolbar`, `toast`
+
+## GitHub Action
+
+```yaml
+name: TokenLock
+on: [pull_request]
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: tl
+        uses: MujtabaZadaii/tokenlock@v0.1.0
+        with:
+          dir: "."
+          format: "sarif"
+          strict: "false"
+          fail-on-drift: "true"
+          post-comment: "true"
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: ${{ steps.tl.outputs.sarif-file }}
+```
+
+## Frequently Asked Questions
+
+### How does TokenLock handle Tailwind v4 @theme inline and OKLCH?
+The CSS extractor parses `@theme`, `@theme inline`, and `@theme static` alongside `:root`, `.dark`, and `[data-theme="..."]`. Alias chains such as `--color-primary: var(--accent-primary)` are resolved with cycle protection to both their source value (`oklch(0.68 0.16 218)`) and clamped sRGB hex (`#00add9`), then mapped to their generated utilities (`bg-primary / text-primary`).
+
+### Why not just write ESLint rules?
+ESLint operates per-file without a locked cross-theme token graph, perceptual CIEDE2000 matching, or WCAG contrast evaluation. TokenLock parses CSS variables, TypeScript component interfaces, and JSX usage into a single SHA-256 lockfile, then exposes that exact contract to both CI (SARIF) and coding agents (MCP).
+
+### Does the MCP server corrupt stdout with logs?
+No. `tokenlock mcp` reserves `stdout` exclusively for JSON-RPC 2.0 frames. Invalid inputs (such as malformed color strings or missing component names) return structured MCP tool errors with `isError: true` rather than throwing or printing to stdout.
+
+### How does it work in monorepos?
+Pass `--dir packages/web` to any command (`init`, `check`, `diff`, `audit`, `fix`, `mcp`, or `studio`). Each app keeps its own `tokenlock.config.json` and `tokens.lock.json`, and you can point `tokenFiles` and `componentDirs` at shared workspace UI packages.
+
+### How safe is tokenlock fix?
+Auto-fix only makes unambiguous replacements. Raw colors are only replaced when a locked token falls within `maxDeltaE` (default `12`) and the replacement target is unambiguous. Fabricated CSS variables, arbitrary spacing/radius literals, invalid union values, and contrast failures are never silently rewritten. Always inspect with `--dry-run` first or preview inside Studio.
+
+## Author & License
+
+- Created and maintained by **Mujtaba Hyder** (Muhammad Mujtaba Hyder / `MujtabaZadaii`)
+- GitHub: https://github.com/MujtabaZadaii/TokenLock
+- Live site: https://tokenlock-mujtaba.vercel.app/
+- License: MIT
+

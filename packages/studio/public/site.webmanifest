@@ -1,0 +1,27 @@
+{
+  "name": "TokenLock",
+  "short_name": "TokenLock",
+  "description": "Lock CSS variables, Tailwind v4 @theme aliases, and TypeScript component props into a SHA-256 lockfile. Built by Mujtaba Hyder.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f0e8",
+  "theme_color": "#c94120",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo-mark-light.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo-mark-dark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
+
