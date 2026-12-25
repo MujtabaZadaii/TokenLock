@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 56" width="250" height="56" role="img" aria-label="TokenLock">
+  <title>TokenLock</title>
+  <rect x="2" y="2" width="52" height="52" rx="11" fill="#f3f0e8" stroke="#c9c3b6" stroke-width="1.5"/>
+  <path d="M13 15H35.5V22H27.7V41H20.8V22H13V15Z" fill="#191714"/>
+  <path d="M36.3 26.2H42.3V41H30.3V35H36.3V26.2Z" fill="#191714"/>
+  <rect x="31.2" y="15" width="11.1" height="7" fill="#c94120"/>
+  <text x="68" y="32.5" fill="#191714" font-family="'Instrument Sans', system-ui, -apple-system, sans-serif" font-size="25" font-weight="600" letter-spacing="-0.035em">TokenLock</text>
+  <text x="69" y="45" fill="#696257" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9" letter-spacing="0.09em">DESIGN SYSTEM LOCKFILE</text>
+</svg>

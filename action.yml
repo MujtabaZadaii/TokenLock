@@ -1,0 +1,139 @@
+name: "TokenLock"
+description: "Check design tokens, component prop contracts, and WCAG contrast against tokens.lock.json."
+branding:
+  icon: "lock"
+  color: "gray-dark"
+
+inputs:
+  dir:
+    description: "Target project directory to scan."
+    required: false
+    default: "."
+  format:
+    description: "Primary report format written to stdout/output file (text, json, sarif, md)."
+    required: false
+    default: "md"
+  strict:
+    description: "Treat warnings as failures."
+    required: false
+    default: "false"
+  fail-on-drift:
+    description: "Fail the step when errors (or warnings under strict) or lockfile hash drift are detected."
+    required: false
+    default: "true"
+  post-comment:
+    description: "Post or update a pull request comment with the TokenLock Markdown report."
+    required: false
+    default: "false"
+  github-token:
+    description: "GitHub token used when posting PR comments."
+    required: false
+    default: "${{ github.token }}"
+
+outputs:
+  drift-score:
+    description: "Computed drift score (0-100, where 100 means zero drift)."
+    value: ${{ steps.run.outputs.drift-score }}
+  errors:
+    description: "Number of error-severity violations."
+    value: ${{ steps.run.outputs.errors }}
+  warnings:
+    description: "Number of warning-severity violations."
+    value: ${{ steps.run.outputs.warnings }}
+  sarif-file:
+    description: "Path to the generated SARIF 2.1.0 report file."
+    value: ${{ steps.run.outputs.sarif-file }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Build TokenLock CLI
+      shell: bash
+      run: |
+        if [ ! -f "${{ github.action_path }}/packages/cli/dist/index.js" ]; then
+          npm ci --prefix "${{ github.action_path }}"
+          npm run build --prefix "${{ github.action_path }}"
+        fi
+
+    - name: Run TokenLock check
+      id: run
+      shell: bash
+      env:
+        INPUT_DIR: ${{ inputs.dir }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_FAIL_ON_DRIFT: ${{ inputs.fail-on-drift }}
+        INPUT_POST_COMMENT: ${{ inputs.post-comment }}
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -uo pipefail
+        CLI="${{ github.action_path }}/packages/cli/dist/index.js"
+        TMP_DIR="$(mktemp -d)"
+        JSON_FILE="$TMP_DIR/tokenlock-report.json"
+        SARIF_FILE="${RUNNER_TEMP:-$TMP_DIR}/tokenlock.sarif"
+        MD_FILE="$TMP_DIR/tokenlock-report.md"
+
+        STRICT_FLAG=""
+        if [ "$INPUT_STRICT" = "true" ]; then
+          STRICT_FLAG="--strict"
+        fi
+
+        set +e
+        node "$CLI" check --dir "$INPUT_DIR" --format json $STRICT_FLAG --out "$JSON_FILE"
+        CHECK_EXIT=$?
+        node "$CLI" check --dir "$INPUT_DIR" --format sarif $STRICT_FLAG --out "$SARIF_FILE" >/dev/null
+        node "$CLI" check --dir "$INPUT_DIR" --format md $STRICT_FLAG --out "$MD_FILE" >/dev/null
+        set -e
+
+        case "$INPUT_FORMAT" in
+          json)
+            cat "$JSON_FILE"
+            ;;
+          sarif)
+            cat "$SARIF_FILE"
+            ;;
+          md)
+            cat "$MD_FILE"
+            ;;
+          *)
+            node "$CLI" check --dir "$INPUT_DIR" --format text $STRICT_FLAG || true
+            ;;
+        esac
+
+        DRIFT_SCORE="$(node -e "const r = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log(r.summary?.driftScore ?? 0);" "$JSON_FILE")"
+        ERRORS="$(node -e "const r = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log(r.summary?.errors ?? 0);" "$JSON_FILE")"
+        WARNINGS="$(node -e "const r = JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log(r.summary?.warnings ?? 0);" "$JSON_FILE")"
+
+        {
+          echo "drift-score=$DRIFT_SCORE"
+          echo "errors=$ERRORS"
+          echo "warnings=$WARNINGS"
+          echo "sarif-file=$SARIF_FILE"
+        } >> "$GITHUB_OUTPUT"
+
+        if [ "$INPUT_POST_COMMENT" = "true" ] && [ "${{ github.event_name }}" = "pull_request" ] && [ -n "${GH_TOKEN:-}" ]; then
+          MARKER="<!-- tokenlock-report -->"
+          BODY_FILE="$TMP_DIR/comment.md"
+          {
+            echo "$MARKER"
+            cat "$MD_FILE"
+          } > "$BODY_FILE"
+
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+          EXISTING_ID="$(gh api "repos/${{ github.repository }}/issues/${PR_NUMBER}/comments" --paginate --jq ".[] | select(.body | contains(\"${MARKER}\")) | .id" | head -n 1 || true)"
+
+          if [ -n "$EXISTING_ID" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/${EXISTING_ID}" -F "body=@${BODY_FILE}" >/dev/null
+          else
+            gh api -X POST "repos/${{ github.repository }}/issues/${PR_NUMBER}/comments" -F "body=@${BODY_FILE}" >/dev/null
+          fi
+        fi
+
+        if [ "$INPUT_FAIL_ON_DRIFT" = "true" ] && [ "$CHECK_EXIT" -ne 0 ]; then
+          exit "$CHECK_EXIT"
+        fi

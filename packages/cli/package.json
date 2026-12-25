@@ -1,0 +1,29 @@
+{
+  "name": "@tokenlock/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "author": "MujtabaZadaii",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MujtabaZadaii/tokenlock.git"
+  },
+  "homepage": "https://github.com/MujtabaZadaii/tokenlock#readme",
+  "bin": {
+    "tokenlock": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@tokenlock/core": "0.1.0",
+    "@tokenlock/mcp": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TokenLock Studio — Design Token &amp; Drift Inspector</title>
+    <meta
+      name="description"
+      content="Local inspection workbench for TokenLock. Inspect drift violations, locked design tokens, component contracts, WCAG 2.1 contrast, live snippets, and CI exports."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="/logo-mark-dark.svg" />
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)" href="/logo-mark-light.svg" />
+    <link rel="apple-touch-icon" href="/logo-mark-dark.svg" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("tokenlock-theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/studio.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <a class="brand-back" href="/" aria-label="Back to TokenLock home">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+            </svg>
+            <svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect class="bm-bg" x="1" y="1" width="30" height="30" rx="6.5" stroke-width="1.25" />
+              <path class="bm-fg" d="M7.5 8.5H20.5V12.5H16V23.5H12V12.5H7.5V8.5Z" />
+              <path class="bm-bracket" d="M21 15H24.5V23.5H17.5V20H21V15Z" />
+              <rect class="bm-accent" x="18" y="8.5" width="6.5" height="4" />
+            </svg>
+            <span class="brand-name">TokenLock</span>
+          </a>
+
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-sub">Studio</span>
+
+          <span class="topbar-divider" aria-hidden="true"></span>
+
+          <span class="project-path mono" id="project-dir" title="Scanned directory">—</span>
+          <span class="status-tag mono" id="lock-status-tag" data-tone="muted">LOADING</span>
+          <span class="status-dot" id="lock-status-dot" data-tone="muted" aria-hidden="true"></span>
+        </div>
+
+        <div class="topbar-right">
+          <button
+            type="button"
+            class="hash-chip mono"
+            id="topbar-hash-btn"
+            title="Copy current SHA-256 hash"
+            hidden
+          >
+            <span class="hash-label">SHA</span>
+            <span id="topbar-hash-value">--------</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-sm topbar-rescan-btn"
+            id="topbar-rescan-btn"
+            aria-label="Re-scan project"
+            title="Re-scan project"
+          >
+            <svg class="rescan-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M13 8a5 5 0 1 1-1.35-3.42M13 2.5V5.5H10"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="square"
+              />
+            </svg>
+            <span class="rescan-label">Re-scan</span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle-btn"
+            aria-label="Switch to light theme"
+            title="Toggle light/dark theme"
+          >
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5" />
+              <path
+                d="M8 1.5v1.7M8 12.8v1.7M1.5 8h1.7M12.8 8h1.7M3.4 3.4l1.2 1.2M11.4 11.4l1.2 1.2M12.6 3.4l-1.2 1.2M4.6 11.4l-1.2 1.2"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="square"
+              />
+            </svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M13.2 9.8A5.5 5.5 0 0 1 6.2 2.8a5.5 5.5 0 1 0 7 7Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="miter"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace-body">
+        <nav class="sidebar" id="sidebar-nav" aria-label="Primary navigation">
+          <ul class="nav-list" role="tablist" aria-orientation="vertical">
+            <li role="presentation">
+              <button
+                type="button"
+                class="nav-item"
+                role="tab"
+                id="nav-overview"
+                data-view="overview"
+                aria-selected="true"
+                aria-controls="view-overview"
+                tabindex="0"
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="5" height="5" stroke="currentColor" stroke-width="1.4" />
+                  <rect x="9" y="2" width="5" height="3" stroke="currentColor" stroke-width="1.4" />
+                  <rect x="9" y="7" width="5" height="7" stroke="currentColor" stroke-width="1.4" />
+                  <rect x="2" y="9" width="5" height="5" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+                <span class="nav-label">Overview</span>
+                <span class="nav-count mono" id="badge-overview">—</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button
+                type="button"
+                class="nav-item"
+                role="tab"
+                id="nav-drift"
+                data-view="drift"
+                aria-selected="false"
+                aria-controls="view-drift"
+                tabindex="-1"
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.2 14 13H2L8 2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter" />
+                  <path d="M8 6.2v3.3M8 11.1v.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
+                <span class="nav-label">Drift</span>
+                <span class="nav-count mono" id="badge-drift">0</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button
+                type="button"
+                class="nav-item"
+                role="tab"
+                id="nav-tokens"
+                data-view="tokens"
+                aria-selected="false"
+                aria-controls="view-tokens"
+                tabindex="-1"
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M2 6h12M6 6v8" stroke="currentColor" stroke-width="1.4" />
+                </svg>
+                <span class="nav-label">Tokens &amp; Diff</span>
+                <span class="nav-count mono" id="badge-tokens">0</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button
+                type="button"
+                class="nav-item"
+                role="tab"
+                id="nav-contrast"
+                data-view="contrast"
+                aria-selected="false"
+                aria-controls="view-contrast"
+                tabindex="-1"
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M8 2.5a5.5 5.5 0 0 1 0 11V2.5Z" fill="currentColor" />
+                </svg>
+                <span class="nav-label">Contrast</span>
+                <span class="nav-count mono" id="badge-contrast">0</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button
+                type="button"
+                class="nav-item"
+                role="tab"
+                id="nav-sandbox"
+                data-view="sandbox"
+                aria-selected="false"
+                aria-controls="view-sandbox"
+                tabindex="-1"
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9.2 3l-2.4 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+                </svg>
+                <span class="nav-label">Sandbox</span>
+                <span class="nav-count mono" id="badge-sandbox">LIVE</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button
+                type="button"
+                class="nav-item"
+                role="tab"
+                id="nav-patterns"
+                data-view="patterns"
+                aria-selected="false"
+                aria-controls="view-patterns"
+                tabindex="-1"
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <rect x="2" y="2" width="5.5" height="5.5" stroke="currentColor" stroke-width="1.4" />
+                  <rect x="8.5" y="2" width="5.5" height="5.5" stroke="currentColor" stroke-width="1.4" />
+                  <rect x="2" y="8.5" width="5.5" height="5.5" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M11.25 8.5v5.5M8.5 11.25h5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+                </svg>
+                <span class="nav-label">Patterns</span>
+                <span class="nav-count mono" id="badge-patterns">0</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button
+                type="button"
+                class="nav-item"
+                role="tab"
+                id="nav-exports"
+                data-view="exports"
+                aria-selected="false"
+                aria-controls="view-exports"
+                tabindex="-1"
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2v8M5 7l3 3 3-3M2.5 11.5v2h11v-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+                </svg>
+                <span class="nav-label">Exports</span>
+                <span class="nav-count mono" id="badge-exports">7</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="sidebar-meta">
+            <div class="meta-row">
+              <span class="meta-key">Lockfile</span>
+              <span class="meta-val mono" id="meta-lockfile">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Schema</span>
+              <span class="meta-val mono" id="meta-schema">v1</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Files</span>
+              <span class="meta-val mono" id="meta-files">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Components</span>
+              <span class="meta-val mono" id="meta-components">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Themes</span>
+              <span class="meta-val mono" id="meta-themes">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Owner</span>
+              <span class="meta-val mono">MujtabaZadaii</span>
+            </div>
+          </div>
+        </nav>
+
+        <main class="main" id="main-content" tabindex="-1">
+          <div class="view-header">
+            <div class="view-header-text">
+              <h1 id="view-title">Overview</h1>
+              <p class="view-subtitle" id="view-subtitle">
+                Drift score, rule breakdown, affected files, and lockfile snapshot status.
+              </p>
+            </div>
+            <div class="view-header-actions" id="view-header-actions"></div>
+          </div>
+
+          <div class="offline-banner" id="offline-banner" role="alert" hidden>
+            <div class="offline-banner-body">
+              <span class="offline-banner-title">Studio API unreachable</span>
+              <span class="offline-banner-detail" id="offline-detail">
+                Start the local server with <code class="mono">tokenlock studio --dir .</code> and retry.
+              </span>
+            </div>
+            <button type="button" class="btn btn-sm" id="offline-retry-btn">Retry</button>
+          </div>
+
+          <!-- VIEW 1: OVERVIEW -->
+          <section class="view-panel" id="view-overview" role="tabpanel" aria-labelledby="nav-overview">
+            <div class="kpi-strip" aria-label="Scan summary metrics">
+              <div class="kpi-cell kpi-score">
+                <div class="gauge-layout">
+                  <div class="gauge-wrap" role="img" aria-label="Drift score gauge" id="score-gauge-aria">
+                    <svg class="score-gauge-svg" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+                      <!-- Track arc: 240° sweep from 150° to 390°, radius 46 -->
+                      <path
+                        class="gauge-track"
+                        d="M 20.16 83 A 46 46 0 1 1 99.84 83"
+                        fill="none"
+                        stroke-width="7"
+                        stroke-linecap="butt"
+                      />
+                      <!-- Subtle tick marks at 0, 25, 50, 75, 100 -->
+                      <g class="gauge-ticks" stroke-width="1.25">
+                        <line x1="27.96" y1="78.5" x2="24.93" y2="80.25" />
+                        <line x1="27.96" y1="41.5" x2="24.93" y2="39.75" />
+                        <line x1="60" y1="23" x2="60" y2="19.5" />
+                        <line x1="92.04" y1="41.5" x2="95.07" y2="39.75" />
+                        <line x1="92.04" y1="78.5" x2="95.07" y2="80.25" />
+                      </g>
+                      <!-- Active value arc -->
+                      <path
+                        class="gauge-fill"
+                        id="score-gauge-arc"
+                        d="M 20.16 83 A 46 46 0 1 1 99.84 83"
+                        fill="none"
+                        stroke-width="7"
+                        stroke-linecap="butt"
+                        stroke-dasharray="192.68"
+                        stroke-dashoffset="192.68"
+                      />
+                    </svg>
+                    <div class="gauge-center">
+                      <span class="score-value mono" id="metric-score">—</span>
+                      <span class="score-denom mono">/ 100</span>
+                    </div>
+                  </div>
+                  <div class="gauge-meta">
+                    <span class="kpi-label">Drift score</span>
+                    <span class="kpi-note mono" id="metric-score-note">Awaiting scan</span>
+                    <span class="gauge-status mono" id="metric-score-band" data-tone="muted">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kpi-cell">
+                <span class="kpi-label">Errors</span>
+                <span class="kpi-value mono" id="metric-errors" data-tone="danger">0</span>
+                <span class="kpi-note">Blocking violations</span>
+              </div>
+
+              <div class="kpi-cell">
+                <span class="kpi-label">Warnings</span>
+                <span class="kpi-value mono" id="metric-warnings" data-tone="warn">0</span>
+                <span class="kpi-note">Non-blocking drift</span>
+              </div>
+
+              <div class="kpi-cell">
+                <span class="kpi-label">Auto-fixable</span>
+                <span class="kpi-value mono" id="metric-autofix" data-tone="accent">0</span>
+                <span class="kpi-note">Exact token match</span>
+              </div>
+
+              <div class="kpi-cell">
+                <span class="kpi-label">Contrast fails</span>
+                <span class="kpi-value mono" id="metric-contrast-fails" data-tone="danger">0</span>
+                <span class="kpi-note">Below WCAG AA 4.5:1</span>
+              </div>
+            </div>
+
+            <div class="action-strip">
+              <div class="action-strip-group">
+                <span class="action-strip-label">Quick actions</span>
+                <button type="button" class="btn btn-primary" id="overview-lock-btn">Lock Snapshot</button>
+                <button type="button" class="btn" id="overview-preview-fix-btn">Preview Fixes (dry run)</button>
+                <button type="button" class="btn" id="overview-rescan-btn">Re-scan</button>
+              </div>
+              <span class="action-strip-note mono" id="overview-last-scan">No scan loaded</span>
+            </div>
+
+            <div class="split-2">
+              <section class="pane" aria-labelledby="heading-rules-breakdown">
+                <div class="pane-head">
+                  <h2 id="heading-rules-breakdown">Violations by rule</h2>
+                  <span class="pane-meta mono" id="rules-total-meta">0 total</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table table-cards">
+                    <thead>
+                      <tr>
+                        <th scope="col">Rule</th>
+                        <th scope="col" class="col-num">Count</th>
+                        <th scope="col">Share</th>
+                        <th scope="col" class="col-num">Fixable</th>
+                      </tr>
+                    </thead>
+                    <tbody id="overview-rules-tbody">
+                      <tr><td colspan="4" class="empty-cell">No scan data available.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="pane" aria-labelledby="heading-files-breakdown">
+                <div class="pane-head">
+                  <h2 id="heading-files-breakdown">Top affected files</h2>
+                  <span class="pane-meta mono" id="files-total-meta">0 files</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table table-cards">
+                    <thead>
+                      <tr>
+                        <th scope="col">File</th>
+                        <th scope="col" class="col-num">Err</th>
+                        <th scope="col" class="col-num">Warn</th>
+                        <th scope="col" class="col-num">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody id="overview-files-tbody">
+                      <tr><td colspan="4" class="empty-cell">No scan data available.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <section class="pane pane-bordered-top" aria-labelledby="heading-overview-lock">
+              <div class="pane-head">
+                <h2 id="heading-overview-lock">Lockfile integrity</h2>
+                <button type="button" class="link-btn mono" id="overview-goto-diff-btn">Inspect diff</button>
+              </div>
+              <div class="hash-strip" id="overview-hash-strip">
+                <div class="hash-cell">
+                  <span class="kpi-label">Locked SHA-256</span>
+                  <div class="hash-row">
+                    <code class="mono hash-full" id="overview-locked-hash">—</code>
+                    <button type="button" class="btn btn-xs" id="copy-locked-hash-btn" data-copy-target="overview-locked-hash">Copy</button>
+                  </div>
+                </div>
+                <div class="hash-cell">
+                  <span class="kpi-label">Current SHA-256</span>
+                  <div class="hash-row">
+                    <code class="mono hash-full" id="overview-current-hash">—</code>
+                    <button type="button" class="btn btn-xs" id="copy-current-hash-btn" data-copy-target="overview-current-hash">Copy</button>
+                  </div>
+                </div>
+                <div class="hash-cell hash-cell-status">
+                  <span class="kpi-label">Status</span>
+                  <span class="status-tag mono" id="overview-hash-status" data-tone="muted">—</span>
+                  <span class="kpi-note mono" id="overview-hash-diff-counts">0 added / 0 removed / 0 changed</span>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <!-- VIEW 2: DRIFT -->
+          <section class="view-panel" id="view-drift" role="tabpanel" aria-labelledby="nav-drift" hidden>
+            <div class="toolbar">
+              <div class="chip-row chip-row-scroll" id="drift-rule-chips" role="group" aria-label="Filter by rule"></div>
+              <div class="toolbar-controls">
+                <label class="sr-only" for="drift-severity-filter">Severity filter</label>
+                <select id="drift-severity-filter" class="select">
+                  <option value="all">All severities</option>
+                  <option value="error">Errors only</option>
+                  <option value="warn">Warnings only</option>
+                </select>
+                <label class="sr-only" for="drift-search-input">Search violations</label>
+                <input
+                  type="search"
+                  id="drift-search-input"
+                  class="input"
+                  placeholder="Filter file, token, message..."
+                  autocomplete="off"
+                />
+                <button type="button" class="btn btn-sm" id="drift-clear-filters-btn" hidden>Clear</button>
+                <button type="button" class="btn btn-sm btn-primary" id="drift-apply-fixes-btn">
+                  Apply Safe Fixes
+                </button>
+              </div>
+            </div>
+
+            <div class="table-meta-bar">
+              <span class="mono" id="drift-result-count">0 violations</span>
+              <span class="mono" id="drift-active-filter-note"></span>
+            </div>
+
+            <div class="table-wrap table-scroll-panel">
+              <table class="data-table data-table-dense table-cards" id="drift-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Location</th>
+                    <th scope="col">Rule</th>
+                    <th scope="col">Sev</th>
+                    <th scope="col">Found</th>
+                    <th scope="col">Replacement</th>
+                    <th scope="col" class="col-num">ΔE</th>
+                    <th scope="col">Message</th>
+                    <th scope="col" class="col-action">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="drift-tbody">
+                  <tr><td colspan="8" class="empty-cell">No violations loaded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VIEW 3: TOKENS & DIFF -->
+          <section class="view-panel" id="view-tokens" role="tabpanel" aria-labelledby="nav-tokens" hidden>
+            <div class="toolbar">
+              <div class="segmented" id="tokens-theme-switcher" role="group" aria-label="Filter by theme"></div>
+              <div class="chip-row chip-row-scroll" id="tokens-category-chips" role="group" aria-label="Filter by category"></div>
+              <div class="toolbar-controls">
+                <label class="sr-only" for="tokens-search-input">Search tokens</label>
+                <input
+                  type="search"
+                  id="tokens-search-input"
+                  class="input"
+                  placeholder="Search var, value, utility..."
+                  autocomplete="off"
+                />
+                <div class="segmented" role="group" aria-label="Token view mode">
+                  <button type="button" class="seg-btn is-active" id="tokens-mode-split" data-mode="split" aria-pressed="true">Split</button>
+                  <button type="button" class="seg-btn" id="tokens-mode-table" data-mode="table" aria-pressed="false">Table</button>
+                </div>
+              </div>
+            </div>
+
+            <section class="pane" id="tokens-swatch-section" aria-labelledby="heading-color-swatches">
+              <div class="pane-head">
+                <h2 id="heading-color-swatches">Color swatches</h2>
+                <span class="pane-meta mono" id="tokens-swatch-count">0 colors</span>
+              </div>
+              <div class="swatch-grid" id="tokens-swatch-grid"></div>
+            </section>
+
+            <section class="pane pane-bordered-top" aria-labelledby="heading-token-spec">
+              <div class="pane-head">
+                <h2 id="heading-token-spec">Token specifications</h2>
+                <span class="pane-meta mono" id="tokens-table-count">0 tokens</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table data-table-dense table-cards">
+                  <thead>
+                    <tr>
+                      <th scope="col">Token</th>
+                      <th scope="col">Theme</th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Value</th>
+                      <th scope="col">Resolved</th>
+                      <th scope="col">Utility</th>
+                      <th scope="col">Source</th>
+                      <th scope="col" class="col-action">Copy</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tokens-tbody">
+                    <tr><td colspan="8" class="empty-cell">No tokens extracted.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="pane pane-bordered-top" aria-labelledby="heading-component-contracts">
+              <div class="pane-head">
+                <h2 id="heading-component-contracts">Component contracts</h2>
+                <span class="pane-meta mono" id="components-count-meta">0 components</span>
+              </div>
+              <div class="contracts-list" id="components-list">
+                <div class="empty-state-inline">No component contracts found.</div>
+              </div>
+            </section>
+
+            <section class="pane pane-bordered-top" aria-labelledby="heading-lockfile-diff">
+              <div class="pane-head">
+                <h2 id="heading-lockfile-diff">Lockfile hash diff</h2>
+                <div class="pane-head-actions">
+                  <span class="status-tag mono" id="diff-match-tag" data-tone="muted">—</span>
+                  <button type="button" class="btn btn-xs" id="diff-lock-now-btn">Lock Snapshot</button>
+                </div>
+              </div>
+
+              <div class="hash-strip">
+                <div class="hash-cell">
+                  <span class="kpi-label">Locked SHA-256</span>
+                  <div class="hash-row">
+                    <code class="mono hash-full" id="diff-locked-hash">—</code>
+                    <button type="button" class="btn btn-xs" id="copy-diff-locked-hash-btn" data-copy-target="diff-locked-hash">Copy</button>
+                  </div>
+                </div>
+                <div class="hash-cell">
+                  <span class="kpi-label">Current SHA-256</span>
+                  <div class="hash-row">
+                    <code class="mono hash-full" id="diff-current-hash">—</code>
+                    <button type="button" class="btn btn-xs" id="copy-diff-current-hash-btn" data-copy-target="diff-current-hash">Copy</button>
+                  </div>
+                </div>
+                <div class="hash-cell hash-cell-status">
+                  <span class="kpi-label">Delta</span>
+                  <span class="mono diff-summary-nums" id="diff-summary-nums">+0 / -0 / ~0</span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table data-table-dense table-cards">
+                  <thead>
+                    <tr>
+                      <th scope="col">Status</th>
+                      <th scope="col">Name</th>
+                      <th scope="col">Theme</th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Before</th>
+                      <th scope="col">After</th>
+                    </tr>
+                  </thead>
+                  <tbody id="diff-tbody">
+                    <tr><td colspan="6" class="empty-cell">No lockfile diff available.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <!-- VIEW 4: CONTRAST -->
+          <section class="view-panel" id="view-contrast" role="tabpanel" aria-labelledby="nav-contrast" hidden>
+            <div class="split-2 contrast-checker">
+              <section class="pane" aria-labelledby="heading-contrast-inputs">
+                <div class="pane-head">
+                  <h2 id="heading-contrast-inputs">WCAG 2.1 checker</h2>
+                  <button type="button" class="btn btn-xs" id="contrast-swap-btn">Swap FG / BG</button>
+                </div>
+                <form class="contrast-form" id="contrast-form" novalidate>
+                  <div class="field-group">
+                    <label for="contrast-fg-input">Foreground (token or color)</label>
+                    <div class="color-input-row">
+                      <input type="color" id="contrast-fg-picker" class="color-picker" value="#a1aab5" aria-label="Foreground color picker" />
+                      <input type="text" id="contrast-fg-input" class="input mono" value="--text-secondary" spellcheck="false" />
+                    </div>
+                    <select id="contrast-fg-select" class="select mono" aria-label="Choose foreground token">
+                      <option value="">Select color token...</option>
+                    </select>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="contrast-bg-input">Background (token or color)</label>
+                    <div class="color-input-row">
+                      <input type="color" id="contrast-bg-picker" class="color-picker" value="#16191d" aria-label="Background color picker" />
+                      <input type="text" id="contrast-bg-input" class="input mono" value="--bg-surface" spellcheck="false" />
+                    </div>
+                    <select id="contrast-bg-select" class="select mono" aria-label="Choose background token">
+                      <option value="">Select color token...</option>
+                    </select>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="contrast-check-btn">Check ratio</button>
+                    <span class="mono form-status-note" id="contrast-source-note"></span>
+                  </div>
+                </form>
+
+                <div class="suggestion-row" id="contrast-suggestion-row" hidden>
+                  <div class="suggestion-info">
+                    <span class="kpi-label">Compliant foreground suggestion</span>
+                    <div class="swatch-inline">
+                      <span class="swatch-dot" id="contrast-suggested-swatch"></span>
+                      <code class="mono" id="contrast-suggested-token">—</code>
+                      <span class="mono muted-text" id="contrast-suggested-meta"></span>
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-sm" id="contrast-apply-suggestion-btn">Use token</button>
+                </div>
+              </section>
+
+              <section class="pane" aria-labelledby="heading-contrast-preview">
+                <div class="pane-head">
+                  <h2 id="heading-contrast-preview">Rendered sample</h2>
+                  <span class="pane-meta mono" id="contrast-pair-hex">— / —</span>
+                </div>
+
+                <div class="contrast-preview-box" id="contrast-preview-box">
+                  <div class="preview-specimen-large">Aa</div>
+                  <div class="preview-specimen-heading">Annual settlement invoice (24px bold)</div>
+                  <p class="preview-specimen-body">
+                    Body copy sample at 14px regular against the selected surface. Tokens must maintain 4.5:1 for normal text.
+                  </p>
+                  <code class="preview-specimen-mono mono">--token-check: 4.50:1 | WCAG 2.1 AA</code>
+                </div>
+
+                <div class="contrast-metrics">
+                  <div class="ratio-display">
+                    <span class="kpi-label">Contrast ratio</span>
+                    <span class="ratio-value mono" id="contrast-ratio-value">—</span>
+                  </div>
+                  <div class="wcag-grid">
+                    <div class="wcag-cell" id="wcag-aa-normal">
+                      <span class="wcag-label">AA Normal</span>
+                      <span class="wcag-threshold mono">&ge; 4.5:1</span>
+                      <span class="wcag-status mono">—</span>
+                    </div>
+                    <div class="wcag-cell" id="wcag-aa-large">
+                      <span class="wcag-label">AA Large</span>
+                      <span class="wcag-threshold mono">&ge; 3.0:1</span>
+                      <span class="wcag-status mono">—</span>
+                    </div>
+                    <div class="wcag-cell" id="wcag-aaa-normal">
+                      <span class="wcag-label">AAA Normal</span>
+                      <span class="wcag-threshold mono">&ge; 7.0:1</span>
+                      <span class="wcag-status mono">—</span>
+                    </div>
+                    <div class="wcag-cell" id="wcag-aaa-large">
+                      <span class="wcag-label">AAA Large</span>
+                      <span class="wcag-threshold mono">&ge; 4.5:1</span>
+                      <span class="wcag-status mono">—</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <section class="pane pane-bordered-top" aria-labelledby="heading-contrast-matrix">
+              <div class="pane-head">
+                <h2 id="heading-contrast-matrix">Scanned semantic pairs matrix</h2>
+                <div class="pane-head-actions">
+                  <div class="segmented" id="contrast-theme-filter" role="group" aria-label="Matrix theme filter"></div>
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="contrast-fails-only" />
+                    <span>Failing only</span>
+                  </label>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table data-table-dense table-cards">
+                  <thead>
+                    <tr>
+                      <th scope="col">Theme</th>
+                      <th scope="col">Foreground</th>
+                      <th scope="col">Background</th>
+                      <th scope="col" class="col-num">Ratio</th>
+                      <th scope="col">AA N</th>
+                      <th scope="col">AA L</th>
+                      <th scope="col">AAA N</th>
+                      <th scope="col">AAA L</th>
+                      <th scope="col">Suggested FG</th>
+                    </tr>
+                  </thead>
+                  <tbody id="contrast-matrix-tbody">
+                    <tr><td colspan="9" class="empty-cell">No scanned contrast pairs available.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <!-- VIEW 5: SANDBOX -->
+          <section class="view-panel" id="view-sandbox" role="tabpanel" aria-labelledby="nav-sandbox" hidden>
+            <div class="toolbar">
+              <div class="toolbar-controls">
+                <label class="sr-only" for="sandbox-filename">Filename</label>
+                <input
+                  type="text"
+                  id="sandbox-filename"
+                  class="input mono input-filename"
+                  value="CheckoutPreview.tsx"
+                  spellcheck="false"
+                  aria-label="Snippet filename"
+                />
+                <button type="button" class="btn btn-sm" id="sandbox-load-jsx-btn">Load JSX drift</button>
+                <button type="button" class="btn btn-sm" id="sandbox-load-css-btn">Load CSS drift</button>
+                <button type="button" class="btn btn-sm" id="sandbox-clear-btn">Clear</button>
+              </div>
+              <div class="toolbar-controls">
+                <button type="button" class="btn btn-sm" id="sandbox-apply-btn" disabled>Apply replacements</button>
+                <button type="button" class="btn btn-sm btn-primary" id="sandbox-validate-btn">Validate</button>
+              </div>
+            </div>
+
+            <div class="split-2 sandbox-split">
+              <section class="pane" aria-labelledby="heading-sandbox-editor">
+                <div class="pane-head">
+                  <h2 id="heading-sandbox-editor">Snippet input</h2>
+                  <span class="pane-meta mono" id="sandbox-editor-stats">0 lines</span>
+                </div>
+                <div class="code-editor-wrap">
+                  <pre class="code-gutter mono" id="sandbox-gutter" aria-hidden="true">1</pre>
+                  <textarea
+                    id="sandbox-editor"
+                    class="code-textarea mono"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    autocomplete="off"
+                    aria-label="Code snippet to validate"
+                  ></textarea>
+                </div>
+              </section>
+
+              <section class="pane" aria-labelledby="heading-sandbox-results">
+                <div class="pane-head">
+                  <div class="pane-head-title-group">
+                    <h2 id="heading-sandbox-results">Diagnostics</h2>
+                    <div class="segmented" id="sandbox-diag-tabs" role="group" aria-label="Diagnostic mode">
+                      <button
+                        type="button"
+                        class="seg-btn is-active"
+                        id="sandbox-tab-drift"
+                        data-diag-tab="drift"
+                        aria-pressed="true"
+                      >
+                        Token Drift
+                        <span class="seg-badge mono" id="sandbox-drift-badge">0</span>
+                      </button>
+                      <button
+                        type="button"
+                        class="seg-btn"
+                        id="sandbox-tab-craft"
+                        data-diag-tab="craft"
+                        aria-pressed="false"
+                      >
+                        UI Craft
+                        <span class="seg-badge mono" id="sandbox-craft-badge">—</span>
+                      </button>
+                    </div>
+                  </div>
+                  <span class="pane-meta mono" id="sandbox-status-meta">Idle</span>
+                </div>
+                <div class="diagnostics-list" id="sandbox-results">
+                  <div class="empty-state-inline">Edit the snippet or press Validate.</div>
+                </div>
+                <div class="diagnostics-list" id="sandbox-craft-results" hidden>
+                  <div class="empty-state-inline">Run Validate to inspect modern UI craft diagnostics.</div>
+                </div>
+              </section>
+            </div>
+
+            <section class="pane pane-bordered-top" aria-labelledby="heading-nearest-lookup">
+              <div class="pane-head">
+                <h2 id="heading-nearest-lookup">Nearest token lookup</h2>
+                <span class="pane-meta mono">POST /api/nearest-token</span>
+              </div>
+              <form class="nearest-form" id="nearest-form">
+                <div class="nearest-inputs">
+                  <input type="color" id="nearest-picker" class="color-picker" value="#171a1e" aria-label="Color to match" />
+                  <input type="text" id="nearest-color-input" class="input mono" value="#171a1e" spellcheck="false" aria-label="Color value" />
+                  <select id="nearest-theme-select" class="select mono" aria-label="Target theme">
+                    <option value="">Any theme</option>
+                  </select>
+                  <button type="submit" class="btn btn-sm">Match</button>
+                </div>
+                <div class="nearest-result mono" id="nearest-result">
+                  <span class="muted-text">Enter hex, rgb, hsl, or oklch.</span>
+                </div>
+              </form>
+            </section>
+          </section>
+
+          <!-- VIEW 6: PATTERNS & BLUEPRINTS -->
+          <section class="view-panel" id="view-patterns" role="tabpanel" aria-labelledby="nav-patterns" hidden>
+            <div class="toolbar patterns-toolbar">
+              <div class="chip-row chip-row-scroll" id="patterns-category-chips" role="group" aria-label="Filter patterns by category"></div>
+              <div class="toolbar-controls patterns-toolbar-controls">
+                <label class="sr-only" for="patterns-search-input">Search patterns</label>
+                <input
+                  type="search"
+                  id="patterns-search-input"
+                  class="input"
+                  placeholder="Search blueprints, tags, states..."
+                  autocomplete="off"
+                />
+                <label class="sr-only" for="patterns-theme-select">Adapt tokens for theme</label>
+                <select id="patterns-theme-select" class="select mono" aria-label="Adapt tokens for theme">
+                  <option value="">Default theme</option>
+                </select>
+                <span class="status-tag mono" id="patterns-registry-mode" data-tone="muted">OFFLINE</span>
+                <button type="button" class="btn btn-sm" id="patterns-live-btn" disabled title="Live lookup disabled">
+                  Live Lookup
+                </button>
+              </div>
+            </div>
+
+            <section class="pane registries-strip" aria-labelledby="heading-open-registries">
+              <div class="pane-head">
+                <div class="pane-head-title-group">
+                  <h2 id="heading-open-registries">Open Registries</h2>
+                  <span class="pane-meta mono" id="registries-count-meta">Verified ecosystems</span>
+                </div>
+                <div class="pane-head-actions">
+                  <button
+                    type="button"
+                    class="btn btn-xs"
+                    id="patterns-toggle-components-json"
+                    aria-expanded="false"
+                    aria-controls="patterns-components-json-wrap"
+                  >
+                    components.json
+                  </button>
+                </div>
+              </div>
+              <div class="registry-grid" id="patterns-registry-list">
+                <div class="empty-state-inline">Loading verified registries...</div>
+              </div>
+              <div class="components-json-wrap" id="patterns-components-json-wrap" hidden>
+                <div class="components-json-head">
+                  <span class="mono pane-meta">Merge into project <code class="inline-code">components.json</code></span>
+                  <button type="button" class="btn btn-xs" id="patterns-copy-components-json">Copy JSON</button>
+                </div>
+                <pre class="blueprint-code mono"><code id="patterns-components-json-code"></code></pre>
+              </div>
+            </section>
+
+            <section class="pane pane-bordered-top" id="patterns-live-matches-pane" aria-labelledby="heading-live-matches" hidden>
+              <div class="pane-head">
+                <h2 id="heading-live-matches">Live Registry Matches</h2>
+                <span class="pane-meta mono" id="patterns-live-meta">0 external matches</span>
+              </div>
+              <div class="live-matches-list" id="patterns-live-matches-list"></div>
+            </section>
+
+            <section class="pane pane-bordered-top" aria-labelledby="heading-pattern-catalog">
+              <div class="pane-head">
+                <h2 id="heading-pattern-catalog">Token-adapted Blueprints</h2>
+                <span class="pane-meta mono" id="patterns-count-meta">0 blueprints</span>
+              </div>
+              <div class="pattern-grid" id="patterns-grid">
+                <div class="empty-state-inline">Loading component blueprints...</div>
+              </div>
+            </section>
+          </section>
+
+          <!-- VIEW 7: EXPORTS -->
+          <section class="view-panel" id="view-exports" role="tabpanel" aria-labelledby="nav-exports" hidden>
+            <div class="export-tabs" role="tablist" aria-label="Export formats">
+              <button type="button" class="export-tab is-active" role="tab" id="export-tab-design" data-export="designMd" aria-selected="true" aria-controls="export-panel" tabindex="0">
+                DESIGN.md
+              </button>
+              <button type="button" class="export-tab" role="tab" id="export-tab-patterns" data-export="patternsMd" aria-selected="false" aria-controls="export-panel" tabindex="-1">
+                PATTERNS.md
+              </button>
+              <button type="button" class="export-tab" role="tab" id="export-tab-agents" data-export="agentRulesMd" aria-selected="false" aria-controls="export-panel" tabindex="-1">
+                AGENTS.md
+              </button>
+              <button type="button" class="export-tab" role="tab" id="export-tab-cursor" data-export="cursorRuleMdc" aria-selected="false" aria-controls="export-panel" tabindex="-1">
+                Cursor Rule
+              </button>
+              <button type="button" class="export-tab" role="tab" id="export-tab-mcp" data-export="mcpConfig" aria-selected="false" aria-controls="export-panel" tabindex="-1">
+                MCP Config
+              </button>
+              <button type="button" class="export-tab" role="tab" id="export-tab-md" data-export="markdown" aria-selected="false" aria-controls="export-panel" tabindex="-1">
+                PR Markdown
+              </button>
+              <button type="button" class="export-tab" role="tab" id="export-tab-sarif" data-export="sarif" aria-selected="false" aria-controls="export-panel" tabindex="-1">
+                SARIF 2.1.0
+              </button>
+            </div>
+
+            <div class="export-toolbar">
+              <div class="export-toolbar-left">
+                <div class="segmented" id="mcp-client-switcher" role="group" aria-label="MCP client format" hidden>
+                  <button type="button" class="seg-btn is-active" data-client="cursor" aria-pressed="true">Cursor</button>
+                  <button type="button" class="seg-btn" data-client="claudeCode" aria-pressed="false">Claude Code</button>
+                  <button type="button" class="seg-btn" data-client="codex" aria-pressed="false">Codex</button>
+                </div>
+                <div class="export-meta mono">
+                  <span id="export-filename">DESIGN.md</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="export-lines">0 lines</span>
+                  <span aria-hidden="true">·</span>
+                  <span id="export-bytes">0 B</span>
+                </div>
+              </div>
+              <div class="toolbar-controls">
+                <button type="button" class="btn btn-sm" id="export-copy-btn">Copy</button>
+                <button type="button" class="btn btn-sm btn-primary" id="export-download-btn">Download</button>
+              </div>
+            </div>
+
+            <div class="export-note" id="export-note" hidden></div>
+
+            <div class="export-viewer" role="tabpanel" id="export-panel" aria-labelledby="export-tab-design">
+              <pre class="code-viewer mono"><code id="export-code"></code></pre>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Fixed Mobile Bottom Navigation Bar (<768px) -->
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation">
+        <button type="button" class="bnav-item" data-view="overview" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="5" height="5" stroke="currentColor" stroke-width="1.4" />
+            <rect x="9" y="2" width="5" height="3" stroke="currentColor" stroke-width="1.4" />
+            <rect x="9" y="7" width="5" height="7" stroke="currentColor" stroke-width="1.4" />
+            <rect x="2" y="9" width="5" height="5" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+          <span class="bnav-label">Home</span>
+        </button>
+        <button type="button" class="bnav-item" data-view="drift">
+          <span class="bnav-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 2.2 14 13H2L8 2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter" />
+              <path d="M8 6.2v3.3M8 11.1v.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+            <span class="bnav-dot" id="bnav-dot-drift" hidden></span>
+          </span>
+          <span class="bnav-label">Drift</span>
+        </button>
+        <button type="button" class="bnav-item" data-view="tokens">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.4" />
+            <path d="M2 6h12M6 6v8" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+          <span class="bnav-label">Tokens</span>
+        </button>
+        <button type="button" class="bnav-item" data-view="contrast">
+          <span class="bnav-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.4" />
+              <path d="M8 2.5a5.5 5.5 0 0 1 0 11V2.5Z" fill="currentColor" />
+            </svg>
+            <span class="bnav-dot" id="bnav-dot-contrast" hidden></span>
+          </span>
+          <span class="bnav-label">WCAG</span>
+        </button>
+        <button type="button" class="bnav-item" data-view="sandbox">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9.2 3l-2.4 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+          </svg>
+          <span class="bnav-label">Sandbox</span>
+        </button>
+        <button type="button" class="bnav-item" data-view="patterns">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="5.5" height="5.5" stroke="currentColor" stroke-width="1.4" />
+            <rect x="8.5" y="2" width="5.5" height="5.5" stroke="currentColor" stroke-width="1.4" />
+            <rect x="2" y="8.5" width="5.5" height="5.5" stroke="currentColor" stroke-width="1.4" />
+            <path d="M11.25 8.5v5.5M8.5 11.25h5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+          </svg>
+          <span class="bnav-label">UI</span>
+        </button>
+        <button type="button" class="bnav-item" data-view="exports">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2v8M5 7l3 3 3-3M2.5 11.5v2h11v-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+          </svg>
+          <span class="bnav-label">Export</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Safe Fix Preview & Confirm Dialog -->
+    <dialog class="modal" id="fix-modal" aria-labelledby="fix-modal-title">
+      <div class="modal-head">
+        <h2 id="fix-modal-title">Safe fix preview (dry run)</h2>
+        <button type="button" class="icon-btn" id="fix-modal-close" aria-label="Close modal">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-summary mono" id="fix-modal-summary">Running dry-run preview...</div>
+        <div class="table-wrap modal-table-wrap">
+          <table class="data-table data-table-dense table-cards">
+            <thead>
+              <tr>
+                <th scope="col">File:Line</th>
+                <th scope="col">Rule</th>
+                <th scope="col">From</th>
+                <th scope="col">To</th>
+              </tr>
+            </thead>
+            <tbody id="fix-modal-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="fix-modal-cancel">Close</button>
+        <button type="button" class="btn btn-primary" id="fix-modal-apply" disabled>Apply Safe Fixes</button>
+      </div>
+    </dialog>
+
+    <!-- Blueprint Detail Dialog -->
+    <dialog class="modal modal-wide" id="blueprint-modal" aria-labelledby="blueprint-modal-title">
+      <div class="modal-head">
+        <div class="blueprint-head-title">
+          <h2 id="blueprint-modal-title">Blueprint</h2>
+          <span class="rule-tag mono" id="blueprint-modal-category">—</span>
+          <span class="status-tag mono" id="blueprint-modal-theme" data-tone="muted">default</span>
+        </div>
+        <button type="button" class="icon-btn" id="blueprint-modal-close" aria-label="Close blueprint dialog">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body blueprint-modal-body" id="blueprint-modal-body">
+        <div class="empty-state-inline">Loading blueprint...</div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="blueprint-modal-copy-tsx">Copy TSX</button>
+        <button type="button" class="btn btn-primary" id="blueprint-modal-send-sandbox">Send to Sandbox</button>
+        <button type="button" class="btn" id="blueprint-modal-cancel">Close</button>
+      </div>
+    </dialog>
+
+    <!-- Monochrome Toast Region -->
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/studio.js"></script>
+  </body>
+</html>

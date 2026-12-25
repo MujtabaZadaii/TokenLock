@@ -1,0 +1,33 @@
+{
+  "name": "tokenlock-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lock design tokens, component contracts, and contrast rules against AI coding drift.",
+  "author": "MujtabaZadaii",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MujtabaZadaii/tokenlock.git"
+  },
+  "homepage": "https://github.com/MujtabaZadaii/tokenlock#readme",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@tokenlock/core && npm run build --workspace=@tokenlock/mcp && npm run build --workspace=@tokenlock/cli",
+    "test": "npm run test --workspace=@tokenlock/core && npm run test --workspace=@tokenlock/mcp && npm run test --workspace=@tokenlock/cli",
+    "tokenlock": "node packages/cli/dist/index.js",
+    "studio": "node packages/cli/dist/index.js studio --dir fixtures/demo-app --port 4173",
+    "demo:init": "node packages/cli/dist/index.js init --dir fixtures/demo-app",
+    "demo:check": "node packages/cli/dist/index.js check --dir fixtures/demo-app",
+    "demo:audit": "node packages/cli/dist/index.js audit --dir fixtures/demo-app"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

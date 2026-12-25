@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TokenLock — Design Token &amp; Component Contract Enforcement</title>
+    <meta
+      name="description"
+      content="Lock CSS custom properties, Tailwind v4 @theme aliases, and TypeScript component props into a SHA-256 lockfile. Stop raw hex drift, fabricated vars, and invalid props via CLI, MCP, and CI."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="/logo-mark-dark.svg" />
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)" href="/logo-mark-light.svg" />
+    <link rel="apple-touch-icon" href="/logo-mark-dark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        const saved = localStorage.getItem("tokenlock-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    </script>
+    <link rel="stylesheet" href="./web.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="TokenLock home">
+          <svg class="brand-mark" width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect class="bm-bg" x="1" y="1" width="30" height="30" rx="6.5" stroke-width="1.25" />
+            <path class="bm-fg" d="M7.5 8.5H20.5V12.5H16V23.5H12V12.5H7.5V8.5Z" />
+            <path class="bm-bracket" d="M21 15H24.5V23.5H17.5V20H21V15Z" />
+            <rect class="bm-accent" x="18" y="8.5" width="6.5" height="4" />
+          </svg>
+          <span>TokenLock</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="#workflow">Workflow</a>
+          <a class="nav-link" href="#simulator">Simulator</a>
+          <a class="nav-link" href="#rules">Rules</a>
+          <a class="nav-link" href="#patterns">Patterns</a>
+          <a class="nav-link" href="#integrations">Integrations</a>
+          <a class="nav-link" href="#compare">Compare</a>
+          <a class="nav-link" href="#pricing">Pricing</a>
+          <a class="nav-link" href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Switch to light theme"
+            title="Toggle dark/light theme"
+          >
+            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4" />
+              <path
+                d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="square"
+              />
+            </svg>
+          </button>
+
+          <a class="btn btn-primary btn-sm header-studio-btn" href="/studio">Open Studio</a>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+      <div class="drawer-header">
+        <span class="brand">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect class="bm-bg" x="1" y="1" width="30" height="30" rx="6.5" stroke-width="1.25" />
+            <path class="bm-fg" d="M7.5 8.5H20.5V12.5H16V23.5H12V12.5H7.5V8.5Z" />
+            <path class="bm-bracket" d="M21 15H24.5V23.5H17.5V20H21V15Z" />
+            <rect class="bm-accent" x="18" y="8.5" width="6.5" height="4" />
+          </svg>
+          <span>TokenLock</span>
+        </span>
+        <button type="button" class="icon-btn drawer-close-btn" id="drawer-close-btn" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Drawer links">
+        <a class="drawer-link" href="#workflow">Workflow</a>
+        <a class="drawer-link" href="#simulator">Simulator</a>
+        <a class="drawer-link" href="#rules">Rules</a>
+        <a class="drawer-link" href="#patterns">Patterns</a>
+        <a class="drawer-link" href="#integrations">Integrations</a>
+        <a class="drawer-link" href="#compare">Compare</a>
+        <a class="drawer-link" href="#pricing">Pricing</a>
+        <a class="drawer-link" href="#faq">FAQ</a>
+      </nav>
+      <div class="drawer-footer">
+        <a class="btn btn-primary btn-block" href="/studio">Open Studio</a>
+        <a class="btn btn-ghost btn-block" href="#integrations">View CLI reference</a>
+      </div>
+    </aside>
+
+    <main id="main-content">
+      <!-- 1. Editorial Split Hero -->
+      <section class="hero" id="top" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="hero-heading">
+              Lock your design system before agents drift it.
+            </h1>
+            <p class="hero-sub">
+              Extracts CSS variables, Tailwind v4 <code>@theme</code> aliases, and TypeScript component props into a
+              SHA-256 lockfile. Catches raw hex literals, fabricated variables, arbitrary utilities, and renamed props
+              before merge.
+            </p>
+
+            <div class="install-bar" role="group" aria-label="Install command">
+              <div class="install-cmd" id="install-cmd-text" data-copy-value="tokenlock init --dir .">
+                <span class="install-prompt" aria-hidden="true">$</span>
+                <span>tokenlock init --dir .</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy-target="install-cmd-text">Copy</button>
+            </div>
+
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="/studio">Open Studio <span aria-hidden="true">→</span></a>
+              <a class="btn btn-ghost" href="#integrations">View CLI reference</a>
+            </div>
+
+            <div class="hero-meta" aria-label="Fixture snapshot metadata">
+              <span><span class="meta-key">LOCK</span> <span class="tabular" id="hero-lock-hash">0b6168dd7e8d</span></span>
+              <span><span class="meta-key">TOKENS</span> <span class="tabular" id="hero-token-count">48</span></span>
+              <span><span class="meta-key">MCP</span> 9 tools · 5 resources · 2 prompts</span>
+              <span><span class="meta-key">LICENSE</span> MIT</span>
+            </div>
+          </div>
+
+          <!-- Interactive Code Drift Inspector -->
+          <div class="inspector" aria-label="Interactive code drift inspector">
+            <div class="inspector-tabs" role="tablist" aria-label="Inspector source files">
+              <button
+                type="button"
+                class="inspector-tab"
+                role="tab"
+                id="tab-billing"
+                aria-selected="true"
+                aria-controls="panel-billing"
+                tabindex="0"
+              >
+                <span>BillingPage.tsx</span>
+                <span class="tab-count" aria-label="6 shown findings">6</span>
+              </button>
+              <button
+                type="button"
+                class="inspector-tab"
+                role="tab"
+                id="tab-globals"
+                aria-selected="false"
+                aria-controls="panel-globals"
+                tabindex="-1"
+              >
+                <span>globals.css</span>
+                <span class="tab-count tab-count-ok">OKLCH</span>
+              </button>
+              <button
+                type="button"
+                class="inspector-tab"
+                role="tab"
+                id="tab-mcp"
+                aria-selected="false"
+                aria-controls="panel-mcp"
+                tabindex="-1"
+              >
+                <span>MCP tool call</span>
+              </button>
+            </div>
+
+            <div class="inspector-body">
+              <!-- Tab 1: BillingPage.tsx -->
+              <div class="inspector-panel" role="tabpanel" id="panel-billing" aria-labelledby="tab-billing">
+                <div class="code-scroll">
+                  <table class="code-table" aria-label="BillingPage.tsx drift inspection">
+                    <tbody>
+                      <tr class="code-line">
+                        <td class="ln">10</td>
+                        <td class="lc"><span class="syn-pun">&lt;</span><span class="syn-tag">div</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">11</td>
+                        <td class="lc">  <span class="syn-attr">style</span><span class="syn-pun">={{</span></td>
+                      </tr>
+                      <tr class="code-line is-error">
+                        <td class="ln">12</td>
+                        <td class="lc">    <span class="syn-key">backgroundColor</span><span class="syn-pun">:</span> <button type="button" class="diag-mark" data-diag="surface" aria-expanded="true"><span class="diag-swatch" style="background:#171a1e" aria-hidden="true"></span>"#171a1e"</button><span class="syn-pun">,</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">13</td>
+                        <td class="lc">    <span class="syn-key">color</span><span class="syn-pun">:</span> <span class="syn-str">"var(--text-primary)"</span><span class="syn-pun">,</span></td>
+                      </tr>
+                      <tr class="code-line is-error">
+                        <td class="ln">14</td>
+                        <td class="lc">    <span class="syn-key">borderColor</span><span class="syn-pun">:</span> <button type="button" class="diag-mark" data-diag="fabvar" aria-expanded="false">"var(--brand-glow)"</button><span class="syn-pun">,</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">15</td>
+                        <td class="lc">  <span class="syn-pun">}}</span></td>
+                      </tr>
+                      <tr class="code-line is-warn">
+                        <td class="ln">16</td>
+                        <td class="lc">  <span class="syn-attr">className</span><span class="syn-pun">="</span><button type="button" class="diag-mark warn" data-diag="radius" aria-expanded="false">rounded-[9px]</button> text-muted border <button type="button" class="diag-mark" data-diag="border" aria-expanded="false"><span class="diag-swatch" style="background:#2d343d" aria-hidden="true"></span>border-[#2d343d]</button><span class="syn-pun">"</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">17</td>
+                        <td class="lc"><span class="syn-pun">&gt;</span></td>
+                      </tr>
+                      <tr class="code-line is-error">
+                        <td class="ln">18</td>
+                        <td class="lc">  <span class="syn-pun">&lt;</span><span class="syn-tag">p</span> <span class="syn-attr">style</span><span class="syn-pun">={{</span> <span class="syn-key">color</span><span class="syn-pun">:</span> <button type="button" class="diag-mark" data-diag="danger" aria-expanded="false"><span class="diag-swatch" style="background:#dc5252" aria-hidden="true"></span>"#dc5252"</button> <span class="syn-pun">}}&gt;</span>Past due balance: $420.00<span class="syn-pun">&lt;/</span><span class="syn-tag">p</span><span class="syn-pun">&gt;</span></td>
+                      </tr>
+                      <tr class="code-line is-error">
+                        <td class="ln">19</td>
+                        <td class="lc">  <span class="syn-pun">&lt;</span><span class="syn-tag">Button</span> <span class="syn-attr">variant</span><span class="syn-pun">=</span><span class="syn-str">"primary"</span> <button type="button" class="diag-mark" data-diag="prop" aria-expanded="false">isLoading={true}</button> <span class="syn-attr">size</span><span class="syn-pun">=</span><span class="syn-str">"md"</span><span class="syn-pun">&gt;</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">20</td>
+                        <td class="lc">    Retry charge</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="inspector-diag" id="inspector-diag" aria-live="off"></div>
+                <div class="inspector-diag inspector-diag-chips">
+                  <div class="diag-chips" role="group" aria-label="Jump to diagnostic">
+                    <button type="button" class="diag-chip is-active" data-diag="surface">L12 #171a1e</button>
+                    <button type="button" class="diag-chip" data-diag="fabvar">L14 --brand-glow</button>
+                    <button type="button" class="diag-chip" data-diag="radius">L16 rounded-[9px]</button>
+                    <button type="button" class="diag-chip" data-diag="border">L16 border-[#2d343d]</button>
+                    <button type="button" class="diag-chip" data-diag="danger">L18 #dc5252</button>
+                    <button type="button" class="diag-chip" data-diag="prop">L19 isLoading</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 2: globals.css -->
+              <div class="inspector-panel" role="tabpanel" id="panel-globals" aria-labelledby="tab-globals" hidden>
+                <div class="code-scroll">
+                  <table class="code-table" aria-label="globals.css OKLCH and Tailwind v4 @theme resolution">
+                    <tbody>
+                      <tr class="code-line">
+                        <td class="ln">3</td>
+                        <td class="lc"><span class="syn-tag">:root</span> <span class="syn-pun">{</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">5</td>
+                        <td class="lc">  <span class="syn-key">--bg-surface</span><span class="syn-pun">:</span> <span class="diag-swatch" style="background:#16191d" aria-hidden="true"></span><span class="syn-str">#16191d</span><span class="syn-pun">;</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">7</td>
+                        <td class="lc">  <span class="syn-key">--border-subtle</span><span class="syn-pun">:</span> <span class="diag-swatch" style="background:#2b3138" aria-hidden="true"></span><span class="syn-str">#2b3138</span><span class="syn-pun">;</span></td>
+                      </tr>
+                      <tr class="code-line is-highlight">
+                        <td class="ln">12</td>
+                        <td class="lc">  <span class="syn-key">--accent-primary</span><span class="syn-pun">:</span> <span class="diag-swatch" style="background:#00add9" aria-hidden="true"></span><span class="syn-num">oklch(0.68 0.16 218)</span><span class="syn-pun">;</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">19</td>
+                        <td class="lc">  <span class="syn-key">--radius-md</span><span class="syn-pun">:</span> <span class="syn-num">8px</span><span class="syn-pun">;</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">30</td>
+                        <td class="lc"><span class="syn-pun">}</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">44</td>
+                        <td class="lc"><span class="syn-tag">@theme inline</span> <span class="syn-pun">{</span></td>
+                      </tr>
+                      <tr class="code-line is-highlight">
+                        <td class="ln">48</td>
+                        <td class="lc">  <span class="syn-key">--color-primary</span><span class="syn-pun">:</span> <span class="syn-str">var(--accent-primary)</span><span class="syn-pun">;</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">52</td>
+                        <td class="lc">  <span class="syn-key">--color-border</span><span class="syn-pun">:</span> <span class="syn-str">var(--border-subtle)</span><span class="syn-pun">;</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">57</td>
+                        <td class="lc">  <span class="syn-key">--radius-card</span><span class="syn-pun">:</span> <span class="syn-str">var(--radius-md)</span><span class="syn-pun">;</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">58</td>
+                        <td class="lc"><span class="syn-pun">}</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="alias-list" aria-label="Resolved Tailwind v4 aliases">
+                  <div class="alias-item">
+                    <span class="alias-left">
+                      <span class="diag-swatch" style="background:#00add9" aria-hidden="true"></span>
+                      <span>--color-primary</span>
+                    </span>
+                    <span class="alias-right">#00add9 · bg-primary</span>
+                  </div>
+                  <div class="alias-item">
+                    <span class="alias-left">
+                      <span class="diag-swatch" style="background:#16191d" aria-hidden="true"></span>
+                      <span>--color-surface</span>
+                    </span>
+                    <span class="alias-right">#16191d · bg-surface</span>
+                  </div>
+                  <div class="alias-item">
+                    <span class="alias-left">
+                      <span class="diag-swatch" style="background:#2b3138" aria-hidden="true"></span>
+                      <span>--color-border</span>
+                    </span>
+                    <span class="alias-right">#2b3138 · border-border</span>
+                  </div>
+                  <div class="alias-item">
+                    <span class="alias-left">
+                      <span>--radius-card</span>
+                    </span>
+                    <span class="alias-right">8px · rounded-card</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3: MCP tool call -->
+              <div class="inspector-panel" role="tabpanel" id="panel-mcp" aria-labelledby="tab-mcp" hidden>
+                <div class="code-scroll">
+                  <table class="code-table" aria-label="MCP find_nearest_token call and response">
+                    <tbody>
+                      <tr class="code-line">
+                        <td class="ln">1</td>
+                        <td class="lc"><span class="syn-cmt">// Request → stdio JSON-RPC (find_nearest_token)</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">2</td>
+                        <td class="lc"><span class="syn-pun">{</span> <span class="syn-key">"color"</span><span class="syn-pun">:</span> <span class="syn-str">"#171a1e"</span><span class="syn-pun">,</span> <span class="syn-key">"theme"</span><span class="syn-pun">:</span> <span class="syn-str">"default"</span> <span class="syn-pun">}</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">3</td>
+                        <td class="lc"> </td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">4</td>
+                        <td class="lc"><span class="syn-cmt">// Response (CIEDE2000 perceptual match)</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">5</td>
+                        <td class="lc"><span class="syn-pun">{</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">6</td>
+                        <td class="lc">  <span class="syn-key">"locked"</span><span class="syn-pun">:</span> <span class="syn-num">true</span><span class="syn-pun">,</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">7</td>
+                        <td class="lc">  <span class="syn-key">"input"</span><span class="syn-pun">:</span> <span class="syn-str">"#171a1e"</span><span class="syn-pun">,</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">8</td>
+                        <td class="lc">  <span class="syn-key">"exact"</span><span class="syn-pun">:</span> <span class="syn-num">false</span><span class="syn-pun">,</span></td>
+                      </tr>
+                      <tr class="code-line is-highlight">
+                        <td class="ln">9</td>
+                        <td class="lc">  <span class="syn-key">"cssVar"</span><span class="syn-pun">:</span> <span class="syn-str">"--bg-surface"</span><span class="syn-pun">,</span></td>
+                      </tr>
+                      <tr class="code-line is-highlight">
+                        <td class="ln">10</td>
+                        <td class="lc">  <span class="syn-key">"deltaE"</span><span class="syn-pun">:</span> <span class="syn-num">0.31</span><span class="syn-pun">,</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">11</td>
+                        <td class="lc">  <span class="syn-key">"hex"</span><span class="syn-pun">:</span> <span class="diag-swatch" style="background:#16191d" aria-hidden="true"></span><span class="syn-str">"#16191d"</span><span class="syn-pun">,</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">12</td>
+                        <td class="lc">  <span class="syn-key">"theme"</span><span class="syn-pun">:</span> <span class="syn-str">"default"</span></td>
+                      </tr>
+                      <tr class="code-line">
+                        <td class="ln">13</td>
+                        <td class="lc"><span class="syn-pun">}</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="inspector-diag">
+                  <div class="diag-head">
+                    <span class="tag tag-accent">stdio purity</span>
+                    <span class="diag-meta mono">9 tools · 5 resources · 2 prompts · no stdout logs</span>
+                  </div>
+                  <p class="diag-message">
+                    Coding agents query <code>find_nearest_token</code>, <code>get_design_tokens</code>,
+                    <code>get_component_contract</code>, <code>validate_snippet</code>, <code>check_contrast</code>,
+                    <code>scan_project</code>, <code>search_component_patterns</code>,
+                    <code>get_component_blueprint</code>, and <code>audit_component_quality</code>; read resources
+                    including <code>tokenlock://patterns</code> and <code>tokenlock://agent-rules</code>; or run
+                    prompts <code>build_ui_component</code> and <code>upgrade_legacy_component</code> before writing JSX
+                    or CSS.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 4-Step Pipeline -->
+      <section class="section" id="workflow" aria-labelledby="workflow-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Workflow</p>
+            <h2 class="section-title" id="workflow-heading">Four stages from source code to merge gate.</h2>
+            <p class="section-desc">
+              TokenLock reads your actual stylesheets and TSX components. No Figma sync daemon, no separate design
+              database, and no runtime SDK in your production bundle.
+            </p>
+          </div>
+
+          <div class="pipeline-diagram-frame">
+            <div class="pipeline-diagram-wrap">
+              <svg
+                class="pipeline-svg"
+                viewBox="0 0 920 120"
+                fill="none"
+                role="img"
+                aria-label="TokenLock four-step pipeline: Extract, Lock, Serve MCP, Gate CI"
+              >
+                <!-- Node 1 -->
+                <rect x="8" y="18" width="192" height="84" rx="4" fill="var(--raised)" stroke="var(--hairline-strong)" />
+                <text x="24" y="42" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="600">01 / EXTRACT</text>
+                <text x="24" y="64" fill="var(--ink)" font-family="var(--font-sans)" font-size="14" font-weight="600">CSS + @theme + TSX</text>
+                <text x="24" y="84" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">globals.css · *.tsx</text>
+
+                <!-- Connector 1 -> 2 -->
+                <line x1="200" y1="60" x2="244" y2="60" stroke="var(--hairline-strong)" stroke-width="1.5" />
+                <polygon points="244,55 253,60 244,65" fill="var(--accent)" />
+
+                <!-- Node 2 -->
+                <rect x="254" y="18" width="192" height="84" rx="4" fill="var(--raised)" stroke="var(--hairline-strong)" />
+                <text x="270" y="42" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="600">02 / LOCK</text>
+                <text x="270" y="64" fill="var(--ink)" font-family="var(--font-sans)" font-size="14" font-weight="600">Canonical SHA-256</text>
+                <text x="270" y="84" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">tokens.lock.json</text>
+
+                <!-- Connector 2 -> 3 -->
+                <line x1="446" y1="60" x2="490" y2="60" stroke="var(--hairline-strong)" stroke-width="1.5" />
+                <polygon points="490,55 499,60 490,65" fill="var(--accent)" />
+
+                <!-- Node 3 -->
+                <rect x="500" y="18" width="192" height="84" rx="4" fill="var(--raised)" stroke="var(--hairline-strong)" />
+                <text x="516" y="42" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="600">03 / SERVE MCP</text>
+                <text x="516" y="64" fill="var(--ink)" font-family="var(--font-sans)" font-size="14" font-weight="600">Editor Agent Tools</text>
+                <text x="516" y="84" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">DESIGN.md · stdio</text>
+
+                <!-- Connector 3 -> 4 -->
+                <line x1="692" y1="60" x2="736" y2="60" stroke="var(--hairline-strong)" stroke-width="1.5" />
+                <polygon points="736,55 745,60 736,65" fill="var(--accent)" />
+
+                <!-- Node 4 -->
+                <rect x="746" y="18" width="166" height="84" rx="4" fill="var(--raised)" stroke="var(--accent)" />
+                <text x="762" y="42" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="600">04 / GATE CI</text>
+                <text x="762" y="64" fill="var(--ink)" font-family="var(--font-sans)" font-size="14" font-weight="600">SARIF + PR Check</text>
+                <text x="762" y="84" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">tokenlock.sarif.json</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="pipeline-grid">
+            <article class="pipeline-step">
+              <span class="step-num">01</span>
+              <h3 class="step-title">Extract</h3>
+              <p class="step-desc">
+                Parses <code>:root</code>, <code>[data-theme]</code>, <code>.dark</code>, and Tailwind v4
+                <code>@theme inline</code> blocks, plus static AST extraction for <code>tailwind.config.*</code> and
+                exported TSX prop contracts.
+              </p>
+              <div class="step-artifacts">
+                <span class="artifact-chip">tokenlock.config.json</span>
+              </div>
+            </article>
+
+            <article class="pipeline-step">
+              <span class="step-num">02</span>
+              <h3 class="step-title">Lock</h3>
+              <p class="step-desc">
+                Serializes sorted tokens and component interfaces into a canonical JSON snapshot hashed with SHA-256,
+                and emits a compact machine-readable rule sheet for coding agents.
+              </p>
+              <div class="step-artifacts">
+                <span class="artifact-chip">tokens.lock.json</span>
+                <span class="artifact-chip">DESIGN.md</span>
+              </div>
+            </article>
+
+            <article class="pipeline-step">
+              <span class="step-num">03</span>
+              <h3 class="step-title">Serve MCP</h3>
+              <p class="step-desc">
+                Runs over stdio inside Cursor, Claude Code, and Codex so agents look up exact CSS vars, nearest
+                CIEDE2000 matches, and valid prop unions before editing files.
+              </p>
+              <div class="step-artifacts">
+                <span class="artifact-chip">tokenlock mcp</span>
+                <span class="artifact-chip">9 stdio tools</span>
+              </div>
+            </article>
+
+            <article class="pipeline-step">
+              <span class="step-num">04</span>
+              <h3 class="step-title">Gate CI</h3>
+              <p class="step-desc">
+                Exits non-zero on drift or lock hash mismatch. Emits GitHub Code Scanning SARIF 2.1.0 annotations,
+                JSON reports, or pull request Markdown summaries.
+              </p>
+              <div class="step-artifacts">
+                <span class="artifact-chip">tokenlock.sarif.json</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Interactive Live Fix Simulator -->
+      <section class="section" id="simulator" aria-labelledby="sim-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Safe Autofix</p>
+            <h2 class="section-title" id="sim-heading">Preview what <code>tokenlock fix</code> changes.</h2>
+            <p class="section-desc">
+              Only unambiguous matches within <code>maxDeltaE</code> (default <code>12</code>) and single-edit-distance
+              prop renames are rewritten automatically. Ambiguous tokens and contrast failures stay flagged for review.
+            </p>
+          </div>
+
+          <div class="sim-shell">
+            <div class="sim-topbar">
+              <div class="sim-title-block">
+                <div class="sim-project">
+                  <strong id="sim-project-name">fixtures/demo-app</strong>
+                  <span class="tag tag-accent">dry-run</span>
+                </div>
+                <p class="sim-source-note" id="sim-source-note">Pre-fix fixture snapshot · 4 source files scanned</p>
+              </div>
+              <div class="sim-controls">
+                <div class="sim-state-switch" role="group" aria-label="Simulation state">
+                  <button type="button" class="sim-state-btn" id="sim-btn-before" aria-pressed="true">Before</button>
+                  <button type="button" class="sim-state-btn" id="sim-btn-after" aria-pressed="false">After</button>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="sim-toggle-btn">
+                  Simulate tokenlock fix
+                </button>
+              </div>
+            </div>
+
+            <div class="sim-metrics">
+              <div class="sim-metric sim-metric-score">
+                <div class="metric-label">Drift score</div>
+                <div class="metric-val tabular" id="sim-score" data-tone="danger">31 <small>/ 100</small></div>
+                <div class="score-bar-track" aria-hidden="true">
+                  <div class="score-bar-fill" id="sim-score-bar"></div>
+                </div>
+              </div>
+              <div class="sim-metric">
+                <div class="metric-label">Errors</div>
+                <div class="metric-val tabular" id="sim-errors" data-tone="danger">14</div>
+              </div>
+              <div class="sim-metric">
+                <div class="metric-label">Warnings</div>
+                <div class="metric-val tabular" id="sim-warnings" data-tone="warn">9</div>
+              </div>
+              <div class="sim-metric">
+                <div class="metric-label">Auto-fixable</div>
+                <div class="metric-val tabular" id="sim-fixable" data-tone="accent">9</div>
+              </div>
+              <div class="sim-metric">
+                <div class="metric-label">Contrast fails</div>
+                <div class="metric-val tabular" id="sim-contrast" data-tone="warn">6</div>
+              </div>
+            </div>
+
+            <div class="sim-list" id="sim-list" aria-live="polite"></div>
+
+            <div class="sim-footer">
+              <span id="sim-footer-summary">9 of 23 violations resolve safely without altering design intent.</span>
+              <a class="sim-footer-link" id="sim-studio-link" href="/studio#drift">
+                Inspect all 23 violations in Studio →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Enforcement Rules Matrix -->
+      <section class="section" id="rules" aria-labelledby="rules-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Enforcement Rules</p>
+            <h2 class="section-title" id="rules-heading">Six rules, independently configurable.</h2>
+            <p class="section-desc">
+              Set each rule to <code>error</code>, <code>warn</code>, or <code>off</code> in
+              <code>tokenlock.config.json</code>. Pass <code>--strict</code> in CI to fail builds on warnings as well.
+            </p>
+          </div>
+
+          <div class="table-frame">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Rule</th>
+                  <th scope="col">Default</th>
+                  <th scope="col">Example caught</th>
+                  <th scope="col">Replacement</th>
+                  <th scope="col">Autofix</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Rule">
+                    <span class="rule-name">raw-color</span>
+                    <span class="rule-desc">Hex, rgb(), hsl(), or oklch() outside token source files.</span>
+                  </td>
+                  <td data-label="Default"><span class="tag tag-error">error</span></td>
+                  <td data-label="Example caught"><code>border-[#2d343d]</code></td>
+                  <td data-label="Replacement"><code>border-border</code> <span class="rule-note">(ΔE 1.44)</span></td>
+                  <td data-label="Autofix"><span class="tag tag-ok">yes</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Rule">
+                    <span class="rule-name">arbitrary-value</span>
+                    <span class="rule-desc">Tailwind bracket literals bypassing locked spacing, radius, or type scales.</span>
+                  </td>
+                  <td data-label="Default"><span class="tag tag-warn">warn</span></td>
+                  <td data-label="Example caught"><code>p-[17px]</code>, <code>rounded-[9px]</code></td>
+                  <td data-label="Replacement"><code>p-4</code>, <code>rounded-md</code></td>
+                  <td data-label="Autofix"><span class="tag">review</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Rule">
+                    <span class="rule-name">fabricated-var</span>
+                    <span class="rule-desc">CSS <code>var(--name)</code> reference absent from <code>tokens.lock.json</code>.</span>
+                  </td>
+                  <td data-label="Default"><span class="tag tag-error">error</span></td>
+                  <td data-label="Example caught"><code>var(--brand-glow)</code></td>
+                  <td data-label="Replacement">None (must pick a real locked token)</td>
+                  <td data-label="Autofix"><span class="tag">manual</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Rule">
+                    <span class="rule-name">unknown-prop</span>
+                    <span class="rule-desc">JSX prop not declared in the exported TypeScript component contract.</span>
+                  </td>
+                  <td data-label="Default"><span class="tag tag-error">error</span></td>
+                  <td data-label="Example caught"><code>&lt;Button isLoading /&gt;</code></td>
+                  <td data-label="Replacement"><code>loading</code> <span class="rule-note">(edit distance 1)</span></td>
+                  <td data-label="Autofix"><span class="tag tag-ok">fuzzy match</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Rule">
+                    <span class="rule-name">invalid-prop-value</span>
+                    <span class="rule-desc">String literal outside a prop's union type values.</span>
+                  </td>
+                  <td data-label="Default"><span class="tag tag-error">error</span></td>
+                  <td data-label="Example caught"><code>variant="solid"</code></td>
+                  <td data-label="Replacement"><code>primary | secondary | ghost | danger</code></td>
+                  <td data-label="Autofix"><span class="tag">review</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Rule">
+                    <span class="rule-name">contrast</span>
+                    <span class="rule-desc">Semantic foreground/background token pair below WCAG 2.1 AA (4.5:1).</span>
+                  </td>
+                  <td data-label="Default"><span class="tag tag-warn">warn</span></td>
+                  <td data-label="Example caught"><code>--text-muted</code> / <code>--bg-surface</code></td>
+                  <td data-label="Replacement"><code>--text-secondary</code> <span class="rule-note">(2.98:1 → pass)</span></td>
+                  <td data-label="Autofix"><span class="tag">suggest</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4b. Component Blueprints & Registries -->
+      <section class="section" id="patterns" aria-labelledby="patterns-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Component Blueprints</p>
+            <h2 class="section-title" id="patterns-heading">Stop agents from inventing barebones UI.</h2>
+            <p class="section-desc">
+              Query a verified blueprint from <code>21st.dev</code>, <code>shadcn</code>, <code>Magic UI</code>,
+              <code>Origin UI</code>, or <code>React Bits</code>, bind your locked CSS variables automatically, and
+              audit generated TSX for focus rings, loading, empty, and error states, and ARIA labels. Run
+              <code>tokenlock setup</code> to wire these blueprints into <code>AGENTS.md</code>, <code>CLAUDE.md</code>,
+              and <code>.cursor/rules/tokenlock.mdc</code>, and <code>tokenlock add &lt;id&gt;</code> to write the
+              component TSX straight into <code>src/components/</code>.
+            </p>
+          </div>
+
+          <div class="patterns-shell">
+            <div class="patterns-bar">
+              <div class="patterns-tabs" role="tablist" aria-label="Component blueprint examples">
+                <button type="button" class="pattern-tab" role="tab" id="pat-tab-data-table" aria-selected="true" aria-controls="pat-panel-data-table" tabindex="0">Data Table</button>
+                <button type="button" class="pattern-tab" role="tab" id="pat-tab-command-palette" aria-selected="false" aria-controls="pat-panel-command-palette" tabindex="-1">Command Palette</button>
+                <button type="button" class="pattern-tab" role="tab" id="pat-tab-empty-state" aria-selected="false" aria-controls="pat-panel-empty-state" tabindex="-1">Empty / Error State</button>
+              </div>
+            </div>
+
+            <!-- Blueprint 1: Data Table -->
+            <div class="pattern-panel" role="tabpanel" id="pat-panel-data-table" aria-labelledby="pat-tab-data-table">
+              <div class="pattern-panel-grid">
+                <div class="pattern-info">
+                  <div class="pattern-head">
+                    <div class="pattern-title-row">
+                      <h3 class="pattern-title">Data Table</h3>
+                      <span class="pattern-id mono">data-table</span>
+                    </div>
+                    <p class="pattern-desc">
+                      Responsive semantic table with sticky column headers, tabular numeric alignment, skeleton loading
+                      rows, empty state, and alert error feedback.
+                    </p>
+                  </div>
+
+                  <div class="pattern-group">
+                    <span class="pattern-label">States &amp; coverage</span>
+                    <div class="pattern-chips">
+                      <span class="tag tag-accent">loading</span>
+                      <span class="tag">empty</span>
+                      <span class="tag tag-error">error</span>
+                      <span class="tag">focus</span>
+                      <span class="tag">dark</span>
+                      <span class="tag">light</span>
+                      <span class="tag tag-ok">responsive</span>
+                    </div>
+                  </div>
+
+                  <div class="pattern-group">
+                    <span class="pattern-label">Bound tokens</span>
+                    <div class="pattern-tokens">
+                      <code>--bg-surface</code>
+                      <code>--bg-elevated</code>
+                      <code>--text-primary</code>
+                      <code>--text-secondary</code>
+                      <code>--border-subtle</code>
+                      <code>--status-danger</code>
+                      <code>--radius-md</code>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pattern-cmds">
+                  <div class="pattern-cmd-block">
+                    <span class="pattern-label">shadcn baseline primitive</span>
+                    <div class="pattern-cmd-bar">
+                      <code class="pattern-cmd-text" id="cmd-dt-shadcn" data-copy-value="npx shadcn@latest add table">npx shadcn@latest add table</code>
+                      <button type="button" class="copy-btn" data-copy-target="cmd-dt-shadcn">Copy</button>
+                    </div>
+                  </div>
+                  <div class="pattern-cmd-block">
+                    <span class="pattern-label">21st.dev discovery</span>
+                    <div class="pattern-cmd-bar">
+                      <code class="pattern-cmd-text" id="cmd-dt-21st" data-copy-value='npx @21st-dev/cli@latest find "data table"'>npx @21st-dev/cli@latest find "data table"</code>
+                      <button type="button" class="copy-btn" data-copy-target="cmd-dt-21st">Copy</button>
+                    </div>
+                  </div>
+                  <p class="pattern-a11y-note">
+                    Uses native <code>&lt;table&gt;</code>, <code>scope="col"</code>, <code>overflow-x-auto</code>, and
+                    <code>tabular-nums</code> on numeric columns.
+                  </p>
+                </div>
+              </div>
+              <div class="pattern-footer">
+                <span class="pattern-footer-meta mono">MCP: get_component_blueprint({ id: "data-table" })</span>
+                <a class="sim-footer-link" href="/studio#patterns">Open Patterns in Studio →</a>
+              </div>
+            </div>
+
+            <!-- Blueprint 2: Command Palette -->
+            <div class="pattern-panel" role="tabpanel" id="pat-panel-command-palette" aria-labelledby="pat-tab-command-palette" hidden>
+              <div class="pattern-panel-grid">
+                <div class="pattern-info">
+                  <div class="pattern-head">
+                    <div class="pattern-title-row">
+                      <h3 class="pattern-title">Command Palette</h3>
+                      <span class="pattern-id mono">command-palette</span>
+                    </div>
+                    <p class="pattern-desc">
+                      Keyboard-first quick switcher modal with search input, ArrowUp/ArrowDown listbox navigation,
+                      Escape dismiss, and zero-match empty state.
+                    </p>
+                  </div>
+
+                  <div class="pattern-group">
+                    <span class="pattern-label">States &amp; coverage</span>
+                    <div class="pattern-chips">
+                      <span class="tag">open</span>
+                      <span class="tag">filtered</span>
+                      <span class="tag tag-accent">focus</span>
+                      <span class="tag">empty</span>
+                      <span class="tag">dark</span>
+                      <span class="tag">light</span>
+                      <span class="tag tag-ok">responsive</span>
+                    </div>
+                  </div>
+
+                  <div class="pattern-group">
+                    <span class="pattern-label">Bound tokens</span>
+                    <div class="pattern-tokens">
+                      <code>--bg-canvas</code>
+                      <code>--bg-surface</code>
+                      <code>--bg-elevated</code>
+                      <code>--text-primary</code>
+                      <code>--text-secondary</code>
+                      <code>--text-muted</code>
+                      <code>--border-subtle</code>
+                      <code>--border-strong</code>
+                      <code>--accent-primary</code>
+                      <code>--radius-md</code>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pattern-cmds">
+                  <div class="pattern-cmd-block">
+                    <span class="pattern-label">shadcn baseline primitive</span>
+                    <div class="pattern-cmd-bar">
+                      <code class="pattern-cmd-text" id="cmd-cp-shadcn" data-copy-value="npx shadcn@latest add command">npx shadcn@latest add command</code>
+                      <button type="button" class="copy-btn" data-copy-target="cmd-cp-shadcn">Copy</button>
+                    </div>
+                  </div>
+                  <div class="pattern-cmd-block">
+                    <span class="pattern-label">21st.dev discovery</span>
+                    <div class="pattern-cmd-bar">
+                      <code class="pattern-cmd-text" id="cmd-cp-21st" data-copy-value='npx @21st-dev/cli@latest find "command palette"'>npx @21st-dev/cli@latest find "command palette"</code>
+                      <button type="button" class="copy-btn" data-copy-target="cmd-cp-21st">Copy</button>
+                    </div>
+                  </div>
+                  <p class="pattern-a11y-note">
+                    Renders <code>role="dialog"</code> with <code>aria-modal="true"</code>, <code>role="listbox"</code>,
+                    and full keyboard selection.
+                  </p>
+                </div>
+              </div>
+              <div class="pattern-footer">
+                <span class="pattern-footer-meta mono">MCP: get_component_blueprint({ id: "command-palette" })</span>
+                <a class="sim-footer-link" href="/studio#patterns">Open Patterns in Studio →</a>
+              </div>
+            </div>
+
+            <!-- Blueprint 3: Empty / Error State -->
+            <div class="pattern-panel" role="tabpanel" id="pat-panel-empty-state" aria-labelledby="pat-tab-empty-state" hidden>
+              <div class="pattern-panel-grid">
+                <div class="pattern-info">
+                  <div class="pattern-head">
+                    <div class="pattern-title-row">
+                      <h3 class="pattern-title">Empty / Error State</h3>
+                      <span class="pattern-id mono">empty-state · error-card</span>
+                    </div>
+                    <p class="pattern-desc">
+                      Paired zero-data panel and recoverable failure card offering one primary recovery action,
+                      <code>role="alert"</code> announcement, and retrying state.
+                    </p>
+                  </div>
+
+                  <div class="pattern-group">
+                    <span class="pattern-label">States &amp; coverage</span>
+                    <div class="pattern-chips">
+                      <span class="tag">empty</span>
+                      <span class="tag tag-error">error</span>
+                      <span class="tag tag-accent">loading</span>
+                      <span class="tag">focus</span>
+                      <span class="tag">dark</span>
+                      <span class="tag">light</span>
+                      <span class="tag tag-ok">responsive</span>
+                    </div>
+                  </div>
+
+                  <div class="pattern-group">
+                    <span class="pattern-label">Bound tokens</span>
+                    <div class="pattern-tokens">
+                      <code>--bg-surface</code>
+                      <code>--bg-elevated</code>
+                      <code>--text-primary</code>
+                      <code>--text-secondary</code>
+                      <code>--border-subtle</code>
+                      <code>--accent-primary</code>
+                      <code>--accent-ink</code>
+                      <code>--status-danger</code>
+                      <code>--radius-md</code>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pattern-cmds">
+                  <div class="pattern-cmd-block">
+                    <span class="pattern-label">shadcn baseline primitive</span>
+                    <div class="pattern-cmd-bar">
+                      <code class="pattern-cmd-text" id="cmd-es-shadcn" data-copy-value="npx shadcn@latest add card">npx shadcn@latest add card</code>
+                      <button type="button" class="copy-btn" data-copy-target="cmd-es-shadcn">Copy</button>
+                    </div>
+                  </div>
+                  <div class="pattern-cmd-block">
+                    <span class="pattern-label">21st.dev discovery</span>
+                    <div class="pattern-cmd-bar">
+                      <code class="pattern-cmd-text" id="cmd-es-21st" data-copy-value='npx @21st-dev/cli@latest find "empty state"'>npx @21st-dev/cli@latest find "empty state"</code>
+                      <button type="button" class="copy-btn" data-copy-target="cmd-es-21st">Copy</button>
+                    </div>
+                  </div>
+                  <p class="pattern-a11y-note">
+                    Pairs with <code>error-card</code> (<code>npx @21st-dev/cli@latest find "error card"</code>) using
+                    <code>role="alert"</code> and <code>aria-busy</code> on retry.
+                  </p>
+                </div>
+              </div>
+              <div class="pattern-footer">
+                <span class="pattern-footer-meta mono">MCP: get_component_blueprint({ id: "empty-state" })</span>
+                <a class="sim-footer-link" href="/studio#patterns">Open Patterns in Studio →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="registries-block" aria-labelledby="registries-row-heading">
+            <div class="registries-head">
+              <h3 class="registries-title" id="registries-row-heading">Verified open registries</h3>
+              <span class="registries-note mono">Offline catalog by default · registry.offline: true</span>
+            </div>
+            <div class="registries-grid">
+              <article class="registry-card">
+                <div class="registry-card-head">
+                  <a class="registry-name" href="https://ui.shadcn.com" target="_blank" rel="noopener noreferrer">shadcn/ui</a>
+                  <span class="registry-ns mono">@shadcn</span>
+                </div>
+                <code class="registry-url">https://ui.shadcn.com/r/registries.json</code>
+                <code class="registry-cmd">npx shadcn@latest add button</code>
+              </article>
+
+              <article class="registry-card">
+                <div class="registry-card-head">
+                  <a class="registry-name" href="https://21st.dev/community/components" target="_blank" rel="noopener noreferrer">21st.dev</a>
+                  <span class="registry-ns mono">@21st</span>
+                </div>
+                <code class="registry-url">https://21st.dev/r/&lt;user&gt;/&lt;slug&gt;</code>
+                <code class="registry-cmd">npx @21st-dev/cli@latest find "data table"</code>
+              </article>
+
+              <article class="registry-card">
+                <div class="registry-card-head">
+                  <a class="registry-name" href="https://magicui.design" target="_blank" rel="noopener noreferrer">Magic UI</a>
+                  <span class="registry-ns mono">@magicui</span>
+                </div>
+                <code class="registry-url">https://magicui.design/r/{name}.json</code>
+                <code class="registry-cmd">npx shadcn@latest add https://magicui.design/r/magic-card.json</code>
+              </article>
+
+              <article class="registry-card">
+                <div class="registry-card-head">
+                  <a class="registry-name" href="https://originui.com" target="_blank" rel="noopener noreferrer">Origin UI</a>
+                  <span class="registry-ns mono">@originui</span>
+                </div>
+                <code class="registry-url">https://originui.com/r/{name}.json</code>
+                <code class="registry-cmd">npx shadcn@latest add https://originui.com/r/comp-01.json</code>
+              </article>
+
+              <article class="registry-card">
+                <div class="registry-card-head">
+                  <a class="registry-name" href="https://ui.aceternity.com" target="_blank" rel="noopener noreferrer">Aceternity</a>
+                  <span class="registry-ns mono">@aceternity</span>
+                </div>
+                <code class="registry-url">https://ui.aceternity.com/registry/{name}.json</code>
+                <code class="registry-cmd">npx shadcn@latest add https://ui.aceternity.com/registry/3d-card.json</code>
+              </article>
+
+              <article class="registry-card">
+                <div class="registry-card-head">
+                  <a class="registry-name" href="https://reactbits.dev" target="_blank" rel="noopener noreferrer">React Bits</a>
+                  <span class="registry-ns mono">@react-bits</span>
+                </div>
+                <code class="registry-url">https://reactbits.dev/r/{name}.json</code>
+                <code class="registry-cmd">npx shadcn@latest add https://reactbits.dev/r/SpotlightCard-JS-TW.json</code>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Integrations / Setup -->
+      <section class="section" id="integrations" aria-labelledby="integrations-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Integrations</p>
+            <h2 class="section-title" id="integrations-heading">Drop into your editor and CI pipeline.</h2>
+            <p class="section-desc">
+              Local MCP runs over stdio with no background daemon or cloud credentials. When viewing this page from
+              <code>tokenlock studio</code>, snippets populate with your active workspace path.
+            </p>
+          </div>
+
+          <div class="integrations-shell">
+            <div class="integrations-bar">
+              <div class="integrations-tabs" role="tablist" aria-label="Integration configuration tabs">
+                <button type="button" class="int-tab" role="tab" id="int-tab-cursor" aria-selected="true" aria-controls="int-panel-cursor" tabindex="0">Cursor</button>
+                <button type="button" class="int-tab" role="tab" id="int-tab-claude" aria-selected="false" aria-controls="int-panel-claude" tabindex="-1">Claude Code</button>
+                <button type="button" class="int-tab" role="tab" id="int-tab-codex" aria-selected="false" aria-controls="int-panel-codex" tabindex="-1">Codex</button>
+                <button type="button" class="int-tab" role="tab" id="int-tab-gha" aria-selected="false" aria-controls="int-panel-gha" tabindex="-1">GitHub Action</button>
+                <button type="button" class="int-tab" role="tab" id="int-tab-cli" aria-selected="false" aria-controls="int-panel-cli" tabindex="-1">CLI Commands</button>
+                <button type="button" class="int-tab" role="tab" id="int-tab-registries" aria-selected="false" aria-controls="int-panel-registries" tabindex="-1">Registries</button>
+              </div>
+            </div>
+
+            <!-- Cursor -->
+            <div class="int-panel" role="tabpanel" id="int-panel-cursor" aria-labelledby="int-tab-cursor">
+              <div class="int-meta">
+                <span class="int-file">.cursor/mcp.json</span>
+                <button type="button" class="btn btn-sm" data-copy-target="code-cursor">Copy JSON</button>
+              </div>
+              <div class="int-code-wrap">
+                <pre class="int-code" id="code-cursor">{
+  "mcpServers": {
+    "tokenlock": {
+      "command": "npx",
+      "args": ["tokenlock", "mcp", "--dir", "."]
+    }
+  }
+}</pre>
+              </div>
+            </div>
+
+            <!-- Claude Code -->
+            <div class="int-panel" role="tabpanel" id="int-panel-claude" aria-labelledby="int-tab-claude" hidden>
+              <div class="int-meta">
+                <span class="int-file">.mcp.json</span>
+                <button type="button" class="btn btn-sm" data-copy-target="code-claude">Copy JSON</button>
+              </div>
+              <div class="int-code-wrap">
+                <pre class="int-code" id="code-claude">{
+  "mcpServers": {
+    "tokenlock": {
+      "command": "npx",
+      "args": ["tokenlock", "mcp", "--dir", "."]
+    }
+  }
+}</pre>
+              </div>
+            </div>
+
+            <!-- Codex -->
+            <div class="int-panel" role="tabpanel" id="int-panel-codex" aria-labelledby="int-tab-codex" hidden>
+              <div class="int-meta">
+                <span class="int-file">~/.codex/config.toml</span>
+                <button type="button" class="btn btn-sm" data-copy-target="code-codex">Copy TOML</button>
+              </div>
+              <div class="int-code-wrap">
+                <pre class="int-code" id="code-codex">[mcp_servers.tokenlock]
+command = "npx"
+args = ["tokenlock", "mcp", "--dir", "."]</pre>
+              </div>
+            </div>
+
+            <!-- GitHub Action -->
+            <div class="int-panel" role="tabpanel" id="int-panel-gha" aria-labelledby="int-tab-gha" hidden>
+              <div class="int-meta">
+                <span class="int-file">.github/workflows/tokenlock.yml</span>
+                <button type="button" class="btn btn-sm" data-copy-target="code-gha">Copy YAML</button>
+              </div>
+              <div class="int-code-wrap">
+                <pre class="int-code" id="code-gha">name: TokenLock
+on: [pull_request]
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: tl
+        uses: MujtabaZadaii/tokenlock@v0.1.0
+        with:
+          dir: "."
+          format: "sarif"
+          strict: "false"
+          fail-on-drift: "true"
+          post-comment: "true"
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: ${{ steps.tl.outputs.sarif-file }}</pre>
+              </div>
+            </div>
+
+            <!-- CLI Commands -->
+            <div class="int-panel" role="tabpanel" id="int-panel-cli" aria-labelledby="int-tab-cli" hidden>
+              <div class="int-meta">
+                <span class="int-file">tokenlock &lt;command&gt; [options]</span>
+                <button type="button" class="btn btn-sm" data-copy-target="code-cli">Copy Commands</button>
+              </div>
+              <div class="int-code-wrap">
+                <pre class="int-code" id="code-cli"># Extract tokens + components; write config, tokens.lock.json, and DESIGN.md
+tokenlock init --dir .
+
+# Write PATTERNS.md, AGENTS.md, CLAUDE.md, and .cursor/rules/tokenlock.mdc
+tokenlock setup --dir .
+
+# Scaffold a token-bound modern component directly into src/components/
+tokenlock add data-table --dir .
+tokenlock add command-palette --dir .
+
+# Scan source files against lockfile; emit SARIF for GitHub Code Scanning
+tokenlock check --dir . --format sarif --out tokenlock.sarif.json --fail-on-drift
+
+# Compare live CSS/TSX against locked SHA-256 snapshot
+tokenlock diff --dir .
+
+# Audit WCAG 2.1 AA/AAA ratios across all extracted themes
+tokenlock audit --dir . --format text
+
+# Preview safe replacements before modifying files
+tokenlock fix --dir . --dry-run
+tokenlock fix --dir .
+
+# Launch stdio MCP server or local Studio workbench
+tokenlock mcp --dir .
+tokenlock studio --dir . --port 4173</pre>
+              </div>
+            </div>
+
+            <!-- Registries -->
+            <div class="int-panel" role="tabpanel" id="int-panel-registries" aria-labelledby="int-tab-registries" hidden>
+              <div class="int-meta">
+                <span class="int-file">components.json</span>
+                <button type="button" class="btn btn-sm" data-copy-target="code-registries-json">Copy JSON</button>
+              </div>
+              <div class="int-code-wrap">
+                <pre class="int-code" id="code-registries-json">{
+  "registries": {
+    "@21st": {
+      "url": "https://21st.dev/r/{name}"
+    },
+    "@magicui": "https://magicui.design/r/{name}.json",
+    "@originui": "https://originui.com/r/{name}.json",
+    "@aceternity": "https://ui.aceternity.com/registry/{name}.json",
+    "@react-bits": "https://reactbits.dev/r/{name}.json"
+  }
+}</pre>
+              </div>
+              <div class="int-meta int-meta-sub">
+                <span class="int-file">Registry MCP setup (Cursor)</span>
+                <button type="button" class="btn btn-sm" data-copy-target="code-registries-cli">Copy Commands</button>
+              </div>
+              <div class="int-code-wrap">
+                <pre class="int-code" id="code-registries-cli"># Initialize 21st.dev MCP (reads TWENTY_FIRST_API_KEY from env)
+npx @21st-dev/cli@latest init --client cursor
+
+# Initialize shadcn registry MCP
+npx shadcn@latest mcp init --client cursor</pre>
+              </div>
+              <div class="int-note">
+                Keep <code>TWENTY_FIRST_API_KEY</code> in your environment only; never commit it to config or lockfiles.
+                TokenLock defaults to <code>registry.offline: true</code> and uses its local blueprint catalog without
+                network requests.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Comparison -->
+      <section class="section" id="compare" aria-labelledby="compare-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Comparison</p>
+            <h2 class="section-title" id="compare-heading">Where TokenLock sits relative to adjacent tools.</h2>
+            <p class="section-desc">
+              Documentation portals, token compilers, and visual regression tools solve different problems. TokenLock
+              focuses on static code-side locking for repositories and coding agents.
+            </p>
+          </div>
+
+          <div class="table-frame">
+            <table class="data-table compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col" class="col-tl">TokenLock</th>
+                  <th scope="col">zeroheight</th>
+                  <th scope="col">Supernova</th>
+                  <th scope="col">Style Dictionary</th>
+                  <th scope="col">Chromatic</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Capability"><strong>Code-side SHA-256 lockfile</strong></td>
+                  <td data-label="TokenLock" class="col-tl"><span class="cmp-cell cmp-yes">Yes</span></td>
+                  <td data-label="zeroheight"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Supernova"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Style Dictionary"><span class="cmp-cell cmp-partial">Build input</span></td>
+                  <td data-label="Chromatic"><span class="cmp-cell cmp-no">Snapshots</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>Tailwind v4 <code>@theme inline</code></strong></td>
+                  <td data-label="TokenLock" class="col-tl"><span class="cmp-cell cmp-yes">Native</span></td>
+                  <td data-label="zeroheight"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Supernova"><span class="cmp-cell cmp-partial">Export only</span></td>
+                  <td data-label="Style Dictionary"><span class="cmp-cell cmp-partial">Custom transform</span></td>
+                  <td data-label="Chromatic"><span class="cmp-cell cmp-no">N/A</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>TSX prop contract checks</strong></td>
+                  <td data-label="TokenLock" class="col-tl"><span class="cmp-cell cmp-yes">AST check</span></td>
+                  <td data-label="zeroheight"><span class="cmp-cell cmp-no">Docs only</span></td>
+                  <td data-label="Supernova"><span class="cmp-cell cmp-no">Docs only</span></td>
+                  <td data-label="Style Dictionary"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Chromatic"><span class="cmp-cell cmp-no">Runtime only</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>Stdio MCP server</strong></td>
+                  <td data-label="TokenLock" class="col-tl"><span class="cmp-cell cmp-yes">9 tools</span></td>
+                  <td data-label="zeroheight"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Supernova"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Style Dictionary"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Chromatic"><span class="cmp-cell cmp-no">No</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>CI SARIF 2.1.0 output</strong></td>
+                  <td data-label="TokenLock" class="col-tl"><span class="cmp-cell cmp-yes">Built-in</span></td>
+                  <td data-label="zeroheight"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Supernova"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Style Dictionary"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Chromatic"><span class="cmp-cell cmp-no">No</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Capability"><strong>Safe autofix</strong></td>
+                  <td data-label="TokenLock" class="col-tl"><span class="cmp-cell cmp-yes">ΔE bounded</span></td>
+                  <td data-label="zeroheight"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Supernova"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Style Dictionary"><span class="cmp-cell cmp-no">No</span></td>
+                  <td data-label="Chromatic"><span class="cmp-cell cmp-no">No</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Pricing / Open-Core -->
+      <section class="section" id="pricing" aria-labelledby="pricing-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">Licensing &amp; Pricing</p>
+            <h2 class="section-title" id="pricing-heading">Open-source core. Paid only for hosted team governance.</h2>
+            <p class="section-desc">
+              The CLI, Studio UI, MCP server, and GitHub Action are MIT-licensed and run locally on your machine or CI
+              runner. Webfonts fall back to system fonts when offline.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="price-col">
+              <div class="price-head">
+                <h3 class="price-tier">Open Source CLI &amp; Studio</h3>
+                <span class="tag tag-ok">available</span>
+              </div>
+              <div class="price-amount">$0</div>
+              <div class="price-unit">MIT license · local unlimited</div>
+              <p class="price-desc">
+                Full extractor, lockfile generator, WCAG 2.1 auditor, stdio MCP server, Studio workbench, and GitHub
+                Action.
+              </p>
+              <ul class="price-list">
+                <li>Unlimited local repositories and themes</li>
+                <li><code>tokens.lock.json</code> + <code>DESIGN.md</code> output</li>
+                <li>9-tool stdio MCP server</li>
+                <li>SARIF 2.1.0, JSON, and PR Markdown reports</li>
+              </ul>
+              <a class="btn btn-primary btn-block" href="/studio">Open Studio</a>
+            </article>
+
+            <article class="price-col">
+              <div class="price-head">
+                <h3 class="price-tier">Team CI</h3>
+                <span class="tag">planned</span>
+              </div>
+              <div class="price-amount">$29</div>
+              <div class="price-unit">per repo / month</div>
+              <p class="price-desc">
+                Planned hosted baseline tracking and PR review bot for multi-repo product teams sharing one token
+                contract.
+              </p>
+              <ul class="price-list">
+                <li>Shared cross-repo lockfile baselines</li>
+                <li>Hosted PR drift bot and approval rules</li>
+                <li>Historical drift score trends per branch</li>
+                <li>Slack and webhook alerts on hash changes</li>
+              </ul>
+              <a class="btn btn-ghost btn-block" href="#integrations">Use OSS GitHub Action</a>
+            </article>
+
+            <article class="price-col">
+              <div class="price-head">
+                <h3 class="price-tier">Enterprise</h3>
+                <span class="tag">contact</span>
+              </div>
+              <div class="price-amount">Custom</div>
+              <div class="price-unit">annual agreement</div>
+              <p class="price-desc">
+                Self-hosted runner deployment with directory SSO, audit logs, and custom extraction rule packages.
+              </p>
+              <ul class="price-list">
+                <li>Self-hosted container and air-gapped CI</li>
+                <li>SAML / OIDC single sign-on</li>
+                <li>Exportable compliance audit logs</li>
+                <li>Dedicated engineering support channel</li>
+              </ul>
+              <a class="btn btn-ghost btn-block" href="#faq">Read technical FAQ</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Engineering FAQ -->
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">FAQ</p>
+            <h2 class="section-title" id="faq-heading">Engineering details and constraints.</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-q">
+                <span>How does TokenLock handle Tailwind v4 <code>@theme inline</code> and OKLCH?</span>
+                <svg class="faq-plus" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  The CSS extractor parses <code>@theme</code>, <code>@theme inline</code>, and
+                  <code>@theme static</code> alongside <code>:root</code>, <code>.dark</code>, and
+                  <code>[data-theme="..."]</code>. Alias chains such as
+                  <code>--color-primary: var(--accent-primary)</code> are resolved with cycle protection to both their
+                  source value (<code>oklch(0.68 0.16 218)</code>) and clamped sRGB hex (<code>#00add9</code>), then
+                  mapped to their generated utilities (<code>bg-primary / text-primary</code>).
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span>Why not just write ESLint rules?</span>
+                <svg class="faq-plus" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  ESLint operates per-file without a locked cross-theme token graph, perceptual CIEDE2000 matching, or
+                  WCAG contrast evaluation. TokenLock parses CSS variables, TypeScript component interfaces, and JSX
+                  usage into a single SHA-256 lockfile, then exposes that exact contract to both CI (SARIF) and coding
+                  agents (MCP).
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span>Does the MCP server corrupt stdout with logs?</span>
+                <svg class="faq-plus" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  No. <code>tokenlock mcp</code> reserves <code>stdout</code> exclusively for JSON-RPC 2.0 frames.
+                  Invalid inputs (such as malformed color strings or missing component names) return structured MCP tool
+                  errors with <code>isError: true</code> rather than throwing or printing to stdout.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span>How does it work in monorepos?</span>
+                <svg class="faq-plus" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Pass <code>--dir packages/web</code> to any command (<code>init</code>, <code>check</code>,
+                  <code>diff</code>, <code>audit</code>, <code>fix</code>, <code>mcp</code>, or <code>studio</code>).
+                  Each app keeps its own <code>tokenlock.config.json</code> and <code>tokens.lock.json</code>, and you
+                  can point <code>tokenFiles</code> and <code>componentDirs</code> at shared workspace UI packages.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span>How safe is <code>tokenlock fix</code>?</span>
+                <svg class="faq-plus" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                </svg>
+              </summary>
+              <div class="faq-a">
+                <p>
+                  Auto-fix only makes unambiguous replacements. Raw colors are only replaced when a locked token falls
+                  within <code>maxDeltaE</code> (default <code>12</code>) and the replacement target is unambiguous.
+                  Fabricated CSS variables, arbitrary spacing/radius literals, invalid union values, and contrast
+                  failures are never silently rewritten. Always inspect with <code>--dry-run</code> first or preview
+                  inside <a class="text-link" href="/studio#drift">Studio</a>.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <a class="brand" href="#top" aria-label="TokenLock back to top">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect class="bm-bg" x="1" y="1" width="30" height="30" rx="6.5" stroke-width="1.25" />
+            <path class="bm-fg" d="M7.5 8.5H20.5V12.5H16V23.5H12V12.5H7.5V8.5Z" />
+            <path class="bm-bracket" d="M21 15H24.5V23.5H17.5V20H21V15Z" />
+            <rect class="bm-accent" x="18" y="8.5" width="6.5" height="4" />
+          </svg>
+          <span>TokenLock</span>
+        </a>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/studio">Studio</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#simulator">Simulator</a>
+          <a href="#rules">Rules</a>
+          <a href="#patterns">Patterns</a>
+          <a href="#integrations">Integrations</a>
+          <a href="#compare">Compare</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="footer-meta">v0.1.0 · MIT · MujtabaZadaii</div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./web.js"></script>
+  </body>
+</html>
