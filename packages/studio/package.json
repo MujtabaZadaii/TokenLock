@@ -1,14 +1,23 @@
 {
-  "name": "@tokenlock/studio",
+  "name": "@mujtabazadaii/tokenlock-studio",
   "version": "0.1.0",
   "type": "module",
-  "private": true,
-  "description": "Local inspection UI for TokenLock.",
-  "author": "MujtabaZadaii",
+  "description": "Static inspection workbench UI assets for TokenLock Studio.",
+  "author": "Mujtaba Hyder <mujtabazadaii.aptech@gmail.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MujtabaZadaii/tokenlock.git"
+    "url": "git+https://github.com/MujtabaZadaii/TokenLock.git"
   },
-  "homepage": "https://github.com/MujtabaZadaii/tokenlock#readme"
+  "homepage": "https://tokenlock-mujtaba.vercel.app/",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "public"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./public/*": "./public/*"
+  }
 }

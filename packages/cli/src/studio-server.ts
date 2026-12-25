@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import http, { type IncomingMessage, type ServerResponse } from "node:http";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -42,7 +43,7 @@ import {
   type RegistryStatus,
   type ScanResult,
   type TokenDiff,
-} from "@tokenlock/core";
+} from "@mujtabazadaii/tokenlock-core";
 
 const MAX_BODY_BYTES = 2 * 1024 * 1024;
 const LOCALHOST_ORIGIN_RE = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
@@ -139,10 +140,18 @@ const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 const CLI_ENTRY_PATH = path.resolve(MODULE_DIR, "index.js");
 
 async function resolveStudioPublicDir(): Promise<string> {
-  const candidates = [
+  const candidates: string[] = [];
+  try {
+    const req = createRequire(import.meta.url);
+    const studioPkg = req.resolve("@mujtabazadaii/tokenlock-studio/package.json");
+    candidates.push(path.join(path.dirname(studioPkg), "public"));
+  } catch {
+    // Fall back to relative workspace paths below.
+  }
+  candidates.push(
     path.resolve(MODULE_DIR, "../../studio/public"),
     path.resolve(MODULE_DIR, "../../../packages/studio/public"),
-  ];
+  );
 
   for (const candidate of candidates) {
     try {

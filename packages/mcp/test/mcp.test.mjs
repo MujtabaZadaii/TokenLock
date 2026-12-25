@@ -18,7 +18,7 @@ function parseJsonText(result) {
   return JSON.parse(first.text);
 }
 
-describe("@tokenlock/mcp stdio integration", () => {
+describe("@mujtabazadaii/tokenlock-mcp stdio integration", () => {
   let client;
   let transport;
 

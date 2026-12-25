@@ -19,7 +19,7 @@ function parseJsonText(result) {
   return JSON.parse(first.text);
 }
 
-describe("@tokenlock/mcp stdio stdout cleanliness", () => {
+describe("@mujtabazadaii/tokenlock-mcp stdio stdout cleanliness", () => {
   it("emits ONLY valid JSON-RPC messages on stdout with zero stray logs", async () => {
     const child = spawn(process.execPath, [binPath, "--dir", fixtureDir], {
       stdio: ["pipe", "pipe", "pipe"],
@@ -97,7 +97,7 @@ describe("@tokenlock/mcp stdio stdout cleanliness", () => {
   });
 });
 
-describe("@tokenlock/mcp adversarial edge cases", () => {
+describe("@mujtabazadaii/tokenlock-mcp adversarial edge cases", () => {
   let client;
   let transport;
 

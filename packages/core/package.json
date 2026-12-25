@@ -1,14 +1,21 @@
 {
-  "name": "@tokenlock/core",
+  "name": "@mujtabazadaii/tokenlock-core",
   "version": "0.1.0",
   "type": "module",
-  "author": "MujtabaZadaii",
+  "description": "Core token extractors, CIEDE2000/WCAG math, AST scanner, component blueprints, and UI quality audit for TokenLock.",
+  "author": "Mujtaba Hyder <mujtabazadaii.aptech@gmail.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MujtabaZadaii/tokenlock.git"
+    "url": "git+https://github.com/MujtabaZadaii/TokenLock.git"
   },
-  "homepage": "https://github.com/MujtabaZadaii/tokenlock#readme",
+  "homepage": "https://tokenlock-mujtaba.vercel.app/",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "dist"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

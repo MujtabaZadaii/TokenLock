@@ -1,14 +1,21 @@
 {
-  "name": "@tokenlock/cli",
+  "name": "@mujtabazadaii/tokenlock-cli",
   "version": "0.1.0",
   "type": "module",
-  "author": "MujtabaZadaii",
+  "description": "TokenLock CLI and local Studio server for locking design tokens, component contracts, and UI blueprints.",
+  "author": "Mujtaba Hyder <mujtabazadaii@gmail.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MujtabaZadaii/tokenlock.git"
+    "url": "git+https://github.com/MujtabaZadaii/TokenLock.git"
   },
-  "homepage": "https://github.com/MujtabaZadaii/tokenlock#readme",
+  "homepage": "https://tokenlock-mujtaba.vercel.app/",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "dist"
+  ],
   "bin": {
     "tokenlock": "./dist/index.js"
   },
@@ -19,8 +26,9 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@tokenlock/core": "0.1.0",
-    "@tokenlock/mcp": "0.1.0"
+    "@mujtabazadaii/tokenlock-core": "0.1.0",
+    "@mujtabazadaii/tokenlock-mcp": "0.1.0",
+    "@mujtabazadaii/tokenlock-studio": "0.1.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

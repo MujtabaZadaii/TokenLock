@@ -34,7 +34,7 @@ import {
   type QualitySummary,
   type RgbaColor,
   type ScanResult,
-} from "@tokenlock/core";
+} from "@mujtabazadaii/tokenlock-core";
 import { z } from "zod";
 
 const SERVER_NAME = "tokenlock";

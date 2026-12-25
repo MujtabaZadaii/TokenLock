@@ -1,14 +1,21 @@
 {
-  "name": "@tokenlock/mcp",
+  "name": "@mujtabazadaii/tokenlock-mcp",
   "version": "0.1.0",
   "type": "module",
-  "author": "MujtabaZadaii",
+  "description": "Stdio MCP server exposing TokenLock design tokens, component blueprints, WCAG contrast, and UI quality audit.",
+  "author": "Mujtaba Hyder <mujtabazadaii.aptech@gmail.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MujtabaZadaii/tokenlock.git"
+    "url": "git+https://github.com/MujtabaZadaii/TokenLock.git"
   },
-  "homepage": "https://github.com/MujtabaZadaii/tokenlock#readme",
+  "homepage": "https://tokenlock-mujtaba.vercel.app/",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "dist"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
@@ -26,7 +33,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.20.0",
-    "@tokenlock/core": "0.1.0",
+    "@mujtabazadaii/tokenlock-core": "0.1.0",
     "zod": "^3.24.0"
   },
   "devDependencies": {

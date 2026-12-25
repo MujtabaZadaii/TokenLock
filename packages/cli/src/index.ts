@@ -36,8 +36,8 @@ import {
   type Lockfile,
   type PatternCategory,
   type QualityAuditResult,
-} from "@tokenlock/core";
-import { startTokenLockMcpServer } from "@tokenlock/mcp";
+} from "@mujtabazadaii/tokenlock-core";
+import { startTokenLockMcpServer } from "@mujtabazadaii/tokenlock-mcp";
 import { parseArgs, type OutputFormat } from "./args.js";
 import { startStudioServer } from "./studio-server.js";
 

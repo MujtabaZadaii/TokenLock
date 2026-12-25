@@ -314,7 +314,7 @@ describe("tokenlock CLI", () => {
     }
   });
 
-  it("studio server serves static UI and REST endpoints backed by @tokenlock/core", async () => {
+  it("studio server serves static UI and REST endpoints backed by @mujtabazadaii/tokenlock-core", async () => {
     const handle = await startStudioServer({ dir: demoCopy, port: 0 });
     try {
       const health = await fetch(`${handle.url}/api/health`);

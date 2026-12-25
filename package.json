@@ -8,15 +8,15 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MujtabaZadaii/tokenlock.git"
+    "url": "git+https://github.com/MujtabaZadaii/TokenLock.git"
   },
-  "homepage": "https://github.com/MujtabaZadaii/tokenlock#readme",
+  "homepage": "https://tokenlock-mujtaba.vercel.app/",
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build --workspace=@tokenlock/core && npm run build --workspace=@tokenlock/mcp && npm run build --workspace=@tokenlock/cli",
-    "test": "npm run test --workspace=@tokenlock/core && npm run test --workspace=@tokenlock/mcp && npm run test --workspace=@tokenlock/cli",
+    "build": "npm run build --workspace=@mujtabazadaii/tokenlock-core && npm run build --workspace=@mujtabazadaii/tokenlock-mcp && npm run build --workspace=@mujtabazadaii/tokenlock-cli",
+    "test": "npm run test --workspace=@mujtabazadaii/tokenlock-core && npm run test --workspace=@mujtabazadaii/tokenlock-mcp && npm run test --workspace=@mujtabazadaii/tokenlock-cli",
     "tokenlock": "node packages/cli/dist/index.js",
     "studio": "node packages/cli/dist/index.js studio --dir fixtures/demo-app --port 4173",
     "demo:init": "node packages/cli/dist/index.js init --dir fixtures/demo-app",

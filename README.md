@@ -10,6 +10,16 @@ TokenLock extracts CSS custom properties (including Tailwind v4 `@theme inline` 
 
 ## Install
 
+From GitHub Packages (add your registry line to `.npmrc` first):
+
+```ini
+@mujtabazadaii:registry=https://npm.pkg.github.com
+```
+
+```bash
+npm install -g @mujtabazadaii/tokenlock-cli
+```
+
 From this repository:
 
 ```bash
@@ -92,7 +102,7 @@ tokenlock studio --dir ./my-app --port 4173
 | `pattern` | `<id>`, `--dir <path>`, `--theme <name>`, `--format text\|json\|tsx` | Prints one token-adapted component blueprint, token bindings, accessibility notes, contrast warnings, and registry install commands. |
 | `quality` | `--dir <path>`, `--format text\|json`, `--strict` | Audits React/TSX components for focus rings, disabled/loading/empty/error states, ARIA labels, raw controls, inline layout hacks, and dark-mode token usage. Exits `1` on errors (or warnings with `--strict`). |
 | `mcp` | `--dir <path>` | Starts the TokenLock MCP server over stdio. Prints nothing to stdout before JSON-RPC traffic begins. |
-| `studio` | `--dir <path>`, `--port <num>` | Starts the local HTTP server (default port `4173`) serving `/` (Web), `/studio` (Dashboard), and `/api/*` backed by `@tokenlock/core`. |
+| `studio` | `--dir <path>`, `--port <num>` | Starts the local HTTP server (default port `4173`) serving `/` (Web), `/studio` (Dashboard), and `/api/*` backed by `@mujtabazadaii/tokenlock-core`. |
 | `help` | `-h`, `--help` | Prints usage and exits `0`. |
 | `--version` | `-v` | Prints the CLI version and exits `0`. |
 
@@ -177,7 +187,7 @@ Scaffold a token-bound component straight into your source tree (use `--dry-run`
 tokenlock add data-table --dir .
 ```
 
-When `@tokenlock/mcp` is connected, agents can read `tokenlock://agent-rules` and invoke the `build_ui_component` or `upgrade_legacy_component` MCP prompts to ground new or refactored UI directly in matched blueprints and locked tokens.
+When `@mujtabazadaii/tokenlock-mcp` is connected, agents can read `tokenlock://agent-rules` and invoke the `build_ui_component` or `upgrade_legacy_component` MCP prompts to ground new or refactored UI directly in matched blueprints and locked tokens.
 
 ## MCP Setup
 
@@ -306,7 +316,7 @@ packages/
             color/Delta-E/WCAG math, scanner, auto-fixer, lockfile hashing/diffing,
             pattern catalog/adapter, UI quality audit, registry bridge client,
             DESIGN.md/patterns generator, terminal/JSON/Markdown/SARIF reporters.
-  mcp/      Stdio MCP server exposing 9 tools, 5 resources, and 2 prompts backed by @tokenlock/core.
+  mcp/      Stdio MCP server exposing 9 tools, 5 resources, and 2 prompts backed by @mujtabazadaii/tokenlock-core.
   cli/      Zero-dep arg parser, CLI entry point, and local Studio HTTP server/REST API.
   studio/   Static HTML/CSS/JS web page (`/`) and Studio dashboard (`/studio`) served by `tokenlock studio`.
 fixtures/

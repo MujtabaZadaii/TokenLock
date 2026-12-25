@@ -125,7 +125,7 @@ export function generateAgentRules(input: GenerateAgentRulesInput): string {
 
   const mcpHeading = hasMcp
     ? "- **MCP loop (use first when connected):**"
-    : "- **MCP loop (if `@tokenlock/mcp` is connected later):**";
+    : "- **MCP loop (if `@mujtabazadaii/tokenlock-mcp` is connected later):**";
 
   const lines: string[] = [
     TOKENLOCK_BLOCK_START,
