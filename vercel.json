@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "echo \"Static site - no install needed\"",
-  "buildCommand": "node -e \"const fs=require('node:fs'); fs.rmSync('public',{recursive:true,force:true}); fs.cpSync('packages/studio/public','public',{recursive:true});\"",
+  "buildCommand": "node -e \"const fs=require('node:fs'); const src=['packages/studio/public','../studio/public','../../packages/studio/public'].find(p=>fs.existsSync(p)); if(!src) throw new Error('studio/public not found from '+process.cwd()); fs.rmSync('public',{recursive:true,force:true}); fs.cpSync(src,'public',{recursive:true}); console.log('copied from',src);\"",
   "outputDirectory": "public",
   "cleanUrls": true
 }
