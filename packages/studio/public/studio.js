@@ -157,6 +157,7 @@ const MCP_CLIENT_META = {
 const appState = {
   activeView: "overview",
   offline: false,
+  demoMode: false,
   loading: false,
   data: null,
   lastFetchedAt: null,
@@ -669,16 +670,46 @@ async function loadState({ silent = false } = {}) {
     const raw = await apiRequest("/api/state", { method: "GET" });
     appState.data = normalizeState(raw);
     appState.offline = false;
+    appState.demoMode = false;
     appState.lastFetchedAt = new Date();
     $("offline-banner").hidden = true;
     renderAll();
     if (!silent) showToast("Scan updated");
   } catch (err) {
-    appState.offline = true;
-    $("offline-banner").hidden = false;
-    $("offline-detail").textContent = `Could not reach /api/state (${err.message}). Start the local server with "tokenlock studio --dir ." and retry.`;
-    setLockStatus("OFFLINE", "warn");
-    renderAll();
+    // Fall back to static demo snapshot when hosted without the local Node API (e.g. Vercel).
+    try {
+      const demoRes = await fetch("/demo-state.json", { cache: "no-cache" });
+      if (!demoRes.ok) throw new Error(`HTTP ${demoRes.status}`);
+      const demoRaw = await demoRes.json();
+      appState.data = normalizeState(demoRaw);
+      appState.offline = false;
+      appState.demoMode = true;
+      appState.lastFetchedAt = new Date();
+      const banner = $("offline-banner");
+      const titleEl = banner.querySelector(".offline-banner-title");
+      const retryBtn = $("offline-retry-btn");
+      banner.hidden = false;
+      banner.setAttribute("role", "status");
+      if (titleEl) titleEl.textContent = "Read-only demo (fixtures/demo-app)";
+      $("offline-detail").textContent = 'Run "tokenlock studio --dir ." locally to scan or fix your own project.';
+      if (retryBtn) retryBtn.hidden = true;
+      setLockStatus("DEMO", "accent");
+      renderAll();
+      if (!silent) showToast("Loaded static demo snapshot");
+    } catch {
+      appState.offline = true;
+      appState.demoMode = false;
+      const banner = $("offline-banner");
+      const titleEl = banner.querySelector(".offline-banner-title");
+      const retryBtn = $("offline-retry-btn");
+      banner.hidden = false;
+      banner.setAttribute("role", "alert");
+      if (titleEl) titleEl.textContent = "Studio API unreachable";
+      $("offline-detail").textContent = `Could not reach /api/state (${err.message}). Start the local server with "tokenlock studio --dir ." and retry.`;
+      if (retryBtn) retryBtn.hidden = false;
+      setLockStatus("OFFLINE", "warn");
+      renderAll();
+    }
   } finally {
     appState.loading = false;
     setRescanButtonsDisabled(false);
@@ -751,6 +782,8 @@ function renderChrome() {
 
   if (appState.offline) {
     setLockStatus("OFFLINE", "warn");
+  } else if (appState.demoMode) {
+    setLockStatus("DEMO", "accent");
   } else if (!data.lockfile) {
     setLockStatus("UNLOCKED", "warn");
   } else if (!data.diff.hashMatch) {
@@ -1454,7 +1487,7 @@ async function runContrastCheck() {
   if (fgHex) $("contrast-fg-picker").value = fgHex;
   if (bgHex) $("contrast-bg-picker").value = bgHex;
 
-  if (!appState.offline) {
+  if (!appState.offline && !appState.demoMode) {
     try {
       const payload = { foreground: fg, background: bg };
       if (appState.contrastActiveTheme) payload.theme = appState.contrastActiveTheme;
@@ -1831,6 +1864,13 @@ async function runSandboxValidation() {
   }
 
   $("sandbox-status-meta").textContent = "Validating...";
+  if (appState.demoMode) {
+    $("sandbox-status-meta").textContent = "Read-only demo";
+    const msg = 'Live AST snippet validation runs on the local Node server ("tokenlock studio --dir .").';
+    renderSandboxResults([], "Local API required", { errorMessage: msg });
+    renderSandboxQualityResults([], null, { errorMessage: msg });
+    return;
+  }
   const body = JSON.stringify({ code, filename });
 
   const [driftSettled, qualitySettled] = await Promise.allSettled([
@@ -1977,6 +2017,21 @@ async function runNearestLookup() {
 
   clearNode(out);
   out.appendChild(el("span", { class: "muted-text", text: "Matching..." }));
+
+  if (appState.demoMode) {
+    clearNode(out);
+    const localHex = rgbToHex(parseColorToRgb(color));
+    if (localHex) {
+      out.appendChild(makeSwatch(localHex, localHex));
+    }
+    out.appendChild(
+      el("span", {
+        class: "muted-text",
+        text: 'Delta-E token matching runs locally via "tokenlock studio --dir .".',
+      })
+    );
+    return;
+  }
 
   try {
     const res = await apiRequest("/api/nearest-token", {
@@ -2348,7 +2403,26 @@ async function loadPatterns({ live = false, silent = false } = {}) {
   params.set("live", live ? "1" : "0");
 
   try {
-    const res = await apiRequest(`/api/patterns?${params.toString()}`, { method: "GET" });
+    let res;
+    if (appState.demoMode) {
+      const demoRes = await fetch("/demo-patterns.json", { cache: "no-cache" });
+      if (!demoRes.ok) throw new Error(`HTTP ${demoRes.status}`);
+      const payload = await demoRes.json();
+      const q = appState.patternsQuery.trim().toLowerCase();
+      const cat = appState.patternsCategory;
+      const all = Array.isArray(payload?.patterns) ? payload.patterns : [];
+      const filtered = all.filter((p) => {
+        if (cat && cat !== "all" && p.category !== cat) return false;
+        if (q) {
+          const hay = `${p.name || ""} ${p.patternId || ""} ${p.description || ""} ${(p.tags || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      res = { ...payload, patterns: filtered };
+    } else {
+      res = await apiRequest(`/api/patterns?${params.toString()}`, { method: "GET" });
+    }
     appState.patternsData = Array.isArray(res?.patterns) ? res.patterns : [];
     appState.patternsRegistries = Array.isArray(res?.registries) ? res.registries : [];
     appState.patternsComponentsJson = res?.componentsJson || null;
@@ -2658,10 +2732,16 @@ async function openBlueprintModal(patternOrId) {
   body.appendChild(el("div", { class: "empty-state-inline", text: "Loading blueprint..." }));
 
   try {
-    const query = appState.patternsTheme ? `?theme=${encodeURIComponent(appState.patternsTheme)}` : "";
-    const pattern = await apiRequest(`/api/patterns/${encodeURIComponent(patternId)}${query}`, {
-      method: "GET",
-    });
+    let pattern;
+    if (appState.demoMode) {
+      if (!appState.patternsLoaded) await loadPatterns({ live: false, silent: true });
+      pattern = appState.patternsData.find((p) => (p.patternId || p.id) === patternId) || null;
+    } else {
+      const query = appState.patternsTheme ? `?theme=${encodeURIComponent(appState.patternsTheme)}` : "";
+      pattern = await apiRequest(`/api/patterns/${encodeURIComponent(patternId)}${query}`, {
+        method: "GET",
+      });
+    }
     if (!pattern || !pattern.patternId) throw new Error("Blueprint not found");
     renderBlueprintModal(pattern);
   } catch (err) {
@@ -2796,6 +2876,10 @@ function downloadActiveExport() {
 // --- Lock & Safe Fix Actions ---
 
 async function handleLockSnapshot() {
+  if (appState.demoMode) {
+    showToast('Read-only demo. Run "tokenlock studio --dir ." locally to lock.');
+    return;
+  }
   try {
     const res = await apiRequest("/api/lock", {
       method: "POST",
@@ -2815,6 +2899,10 @@ async function handleLockSnapshot() {
 }
 
 async function openFixPreviewModal() {
+  if (appState.demoMode) {
+    showToast('Read-only demo. Run "tokenlock studio --dir ." locally to preview fixes.');
+    return;
+  }
   const modal = $("fix-modal");
   const summary = $("fix-modal-summary");
   const tbody = $("fix-modal-tbody");
@@ -2871,6 +2959,10 @@ async function openFixPreviewModal() {
 }
 
 async function applyConfirmedFixes() {
+  if (appState.demoMode) {
+    showToast('Read-only demo. Run "tokenlock studio --dir ." locally to apply fixes.');
+    return;
+  }
   const applyBtn = $("fix-modal-apply");
   applyBtn.disabled = true;
   applyBtn.textContent = "Applying...";

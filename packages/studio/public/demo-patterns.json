@@ -1,0 +1,3433 @@
+{
+  "patterns": [
+    {
+      "patternId": "button",
+      "name": "Button",
+      "category": "action",
+      "theme": "default",
+      "code": "import type { ButtonHTMLAttributes, ReactNode } from \"react\";\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: \"primary\" | \"secondary\" | \"ghost\" | \"danger\";\n  size?: \"sm\" | \"md\" | \"lg\";\n  loading?: boolean;\n  children: ReactNode;\n}\n\nconst VARIANT_CLASSES: Record<NonNullable<ButtonProps[\"variant\"]>, string> = {\n  primary:\n    \"bg-[var(--accent-primary)] text-[var(--accent-ink)] border-transparent hover:opacity-90\",\n  secondary:\n    \"bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-subtle)] hover:bg-[var(--bg-elevated)]\",\n  ghost:\n    \"bg-transparent text-[var(--text-primary)] border-transparent hover:bg-[var(--bg-elevated)]\",\n  danger:\n    \"bg-[var(--status-danger)] text-[var(--accent-ink)] border-transparent hover:opacity-90\",\n};\n\nconst SIZE_CLASSES: Record<NonNullable<ButtonProps[\"size\"]>, string> = {\n  sm: \"h-8 px-3 text-xs gap-1.5\",\n  md: \"h-9 px-4 text-sm gap-2\",\n  lg: \"h-10 px-5 text-sm gap-2\",\n};\n\nexport function Button({\n  variant = \"primary\",\n  size = \"md\",\n  loading = false,\n  disabled = false,\n  type = \"button\",\n  className = \"\",\n  children,\n  ...props\n}: ButtonProps) {\n  const isDisabled = disabled || loading;\n\n  return (\n    <button\n      type={type}\n      disabled={isDisabled}\n      aria-busy={loading || undefined}\n      className={`inline-flex items-center justify-center rounded-[var(--radius-md)] border font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface)] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}\n      {...props}\n    >\n      {loading && (\n        <span\n          aria-hidden=\"true\"\n          className=\"h-3.5 w-3.5 animate-spin motion-reduce:animate-none rounded-full border-2 border-current border-t-transparent\"\n        />\n      )}\n      <span>{children}</span>\n    </button>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "accent.primary",
+          "tokenName": "--accent-primary",
+          "cssVar": "var(--accent-primary)",
+          "value": "oklch(0.68 0.16 218)",
+          "resolvedValue": "oklch(0.68 0.16 218)",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "accent.ink",
+          "tokenName": "--accent-ink",
+          "cssVar": "var(--accent-ink)",
+          "value": "#081216",
+          "resolvedValue": "#081216",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.primary",
+          "tokenName": "--text-primary",
+          "cssVar": "var(--text-primary)",
+          "value": "#f2f4f7",
+          "resolvedValue": "#f2f4f7",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "status.danger",
+          "tokenName": "--status-danger",
+          "cssVar": "var(--status-danger)",
+          "value": "#d94f4f",
+          "resolvedValue": "#d94f4f",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Button",
+          "installCommand": "npx shadcn@latest add button",
+          "url": "https://ui.shadcn.com/docs/components/button"
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: button",
+          "installCommand": "npx @21st-dev/cli@latest find \"button\"",
+          "url": "https://21st.dev/community/components?q=button",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Always set type='button' unless submitting a form.",
+        "Preserve focus-visible ring contrast against both canvas and surface backgrounds.",
+        "Set aria-busy and disable interaction while loading to prevent double submits.",
+        "Icon-only usage must supply aria-label."
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "loading"
+      ]
+    },
+    {
+      "patternId": "form-field",
+      "name": "Form Field",
+      "category": "form",
+      "theme": "default",
+      "code": "import { useId, type InputHTMLAttributes } from \"react\";\n\nexport interface FormFieldProps extends InputHTMLAttributes<HTMLInputElement> {\n  label: string;\n  hint?: string;\n  error?: string;\n}\n\nexport function FormField({\n  label,\n  hint,\n  error,\n  id,\n  required = false,\n  disabled = false,\n  className = \"\",\n  ...props\n}: FormFieldProps) {\n  const generatedId = useId();\n  const inputId = id ?? generatedId;\n  const hintId = hint ? `${inputId}-hint` : undefined;\n  const errorId = error ? `${inputId}-error` : undefined;\n  const describedBy = [hintId, errorId].filter(Boolean).join(\" \") || undefined;\n\n  return (\n    <div className=\"flex flex-col gap-1.5\">\n      <label\n        htmlFor={inputId}\n        className=\"text-sm font-medium text-[var(--text-primary)]\"\n      >\n        {label}\n        {required && (\n          <span aria-hidden=\"true\" className=\"ml-0.5 text-[var(--status-danger)]\">\n            *\n          </span>\n        )}\n      </label>\n      <input\n        id={inputId}\n        required={required}\n        disabled={disabled}\n        aria-invalid={error ? true : undefined}\n        aria-describedby={describedBy}\n        className={`h-9 w-full rounded-[var(--radius-md)] border bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] disabled:cursor-not-allowed disabled:bg-[var(--bg-elevated)] disabled:opacity-60 ${error ? \"border-[var(--status-danger)]\" : \"border-[var(--border-strong)]\"} ${className}`}\n        {...props}\n      />\n      {hint && !error && (\n        <p id={hintId} className=\"text-xs text-[var(--text-secondary)]\">\n          {hint}\n        </p>\n      )}\n      {error && (\n        <p id={errorId} role=\"alert\" className=\"text-xs font-medium text-[var(--status-danger)]\">\n          {error}\n        </p>\n      )}\n    </div>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.primary",
+          "tokenName": "--text-primary",
+          "cssVar": "var(--text-primary)",
+          "value": "#f2f4f7",
+          "resolvedValue": "#f2f4f7",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.secondary",
+          "tokenName": "--text-secondary",
+          "cssVar": "var(--text-secondary)",
+          "value": "#a1aab5",
+          "resolvedValue": "#a1aab5",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.muted",
+          "tokenName": "--text-muted",
+          "cssVar": "var(--text-muted)",
+          "value": "#5c6570",
+          "resolvedValue": "#5c6570",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.strong",
+          "tokenName": "--border-strong",
+          "cssVar": "var(--border-strong)",
+          "value": "#414954",
+          "resolvedValue": "#414954",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "accent.primary",
+          "tokenName": "--accent-primary",
+          "cssVar": "var(--accent-primary)",
+          "value": "oklch(0.68 0.16 218)",
+          "resolvedValue": "oklch(0.68 0.16 218)",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "status.danger",
+          "tokenName": "--status-danger",
+          "cssVar": "var(--status-danger)",
+          "value": "#d94f4f",
+          "resolvedValue": "#d94f4f",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Input",
+          "installCommand": "npx shadcn@latest add input",
+          "url": "https://ui.shadcn.com/docs/components/input"
+        },
+        {
+          "ecosystem": "origin-ui",
+          "name": "Origin UI comp-01",
+          "installCommand": "npx shadcn@latest add https://originui.com/r/comp-01.json",
+          "url": "https://originui.com/r/comp-01.json"
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: form input",
+          "installCommand": "npx @21st-dev/cli@latest find \"form input\"",
+          "url": "https://21st.dev/community/components?q=form%20input",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Associate <label htmlFor={id}> with the input id.",
+        "Bind helper and error text via aria-describedby.",
+        "Set aria-invalid when an error message is present and render it with role='alert'."
+      ],
+      "states": [
+        "default",
+        "focus-visible",
+        "invalid",
+        "disabled"
+      ]
+    },
+    {
+      "patternId": "data-table",
+      "name": "Data Table",
+      "category": "data",
+      "theme": "default",
+      "code": "import type { ReactNode } from \"react\";\n\nexport interface DataTableColumn<T> {\n  key: keyof T & string;\n  header: string;\n  align?: \"left\" | \"right\";\n  render?: (row: T) => ReactNode;\n}\n\nexport interface DataTableProps<T extends { id: string }> {\n  columns: DataTableColumn<T>[];\n  rows: T[];\n  isLoading?: boolean;\n  error?: string | null;\n  emptyMessage?: string;\n}\n\nexport function DataTable<T extends { id: string }>({\n  columns,\n  rows,\n  isLoading = false,\n  error = null,\n  emptyMessage = \"No matching records found.\",\n}: DataTableProps<T>) {\n  if (error) {\n    return (\n      <div\n        role=\"alert\"\n        className=\"rounded-[var(--radius-md)] border border-[var(--status-danger)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--status-danger)]\"\n      >\n        {error}\n      </div>\n    );\n  }\n\n  return (\n    <div className=\"overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]\">\n      <table className=\"w-full border-collapse text-left text-sm\">\n        <thead className=\"border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]\">\n          <tr>\n            {columns.map((col) => (\n              <th\n                key={col.key}\n                scope=\"col\"\n                className={`px-4 py-2.5 text-xs font-medium uppercase tracking-wide text-[var(--text-secondary)] ${col.align === \"right\" ? \"text-right\" : \"text-left\"}`}\n              >\n                {col.header}\n              </th>\n            ))}\n          </tr>\n        </thead>\n        <tbody className=\"divide-y divide-[var(--border-subtle)]\">\n          {isLoading ? (\n            Array.from({ length: 4 }).map((_, i) => (\n              <tr key={`skeleton-${i}`} aria-busy=\"true\">\n                {columns.map((col) => (\n                  <td key={col.key} className=\"px-4 py-3\">\n                    <div className=\"h-4 w-3/4 animate-pulse motion-reduce:animate-none rounded-[var(--radius-md)] bg-[var(--bg-elevated)]\" />\n                  </td>\n                ))}\n              </tr>\n            ))\n          ) : rows.length === 0 ? (\n            <tr>\n              <td\n                colSpan={columns.length}\n                className=\"px-4 py-10 text-center text-sm text-[var(--text-secondary)]\"\n              >\n                {emptyMessage}\n              </td>\n            </tr>\n          ) : (\n            rows.map((row) => (\n              <tr key={row.id} className=\"transition-colors hover:bg-[var(--bg-elevated)]\">\n                {columns.map((col) => (\n                  <td\n                    key={col.key}\n                    className={`px-4 py-3 text-[var(--text-primary)] ${col.align === \"right\" ? \"text-right tabular-nums\" : \"text-left\"}`}\n                  >\n                    {col.render ? col.render(row) : String(row[col.key] ?? \"\")}\n                  </td>\n                ))}\n              </tr>\n            ))\n          )}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.primary",
+          "tokenName": "--text-primary",
+          "cssVar": "var(--text-primary)",
+          "value": "#f2f4f7",
+          "resolvedValue": "#f2f4f7",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.secondary",
+          "tokenName": "--text-secondary",
+          "cssVar": "var(--text-secondary)",
+          "value": "#a1aab5",
+          "resolvedValue": "#a1aab5",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "status.danger",
+          "tokenName": "--status-danger",
+          "cssVar": "var(--status-danger)",
+          "value": "#d94f4f",
+          "resolvedValue": "#d94f4f",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Table",
+          "installCommand": "npx shadcn@latest add table",
+          "url": "https://ui.shadcn.com/docs/components/table"
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: data table",
+          "installCommand": "npx @21st-dev/cli@latest find \"data table\"",
+          "url": "https://21st.dev/community/components?q=data%20table",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Use native <table>, <thead>, <tbody>, and scope='col' on header cells.",
+        "Wrap tables in overflow-x-auto to preserve mobile scrollability.",
+        "Apply tabular-nums to numeric columns for vertical scannability."
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "hover"
+      ]
+    },
+    {
+      "patternId": "command-palette",
+      "name": "Command Palette",
+      "category": "navigation",
+      "theme": "default",
+      "code": "import { useEffect, useState } from \"react\";\n\nexport interface CommandItem {\n  id: string;\n  label: string;\n  group?: string;\n  shortcut?: string;\n  onSelect: () => void;\n}\n\nexport interface CommandPaletteProps {\n  open: boolean;\n  items: CommandItem[];\n  onClose: () => void;\n  placeholder?: string;\n}\n\nexport function CommandPalette({\n  open,\n  items,\n  onClose,\n  placeholder = \"Search commands...\",\n}: CommandPaletteProps) {\n  const [query, setQuery] = useState(\"\");\n  const [activeIndex, setActiveIndex] = useState(0);\n\n  const filtered = items.filter((item) =>\n    item.label.toLowerCase().includes(query.trim().toLowerCase()),\n  );\n\n  useEffect(() => {\n    if (!open) return;\n    setQuery(\"\");\n    setActiveIndex(0);\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") onClose();\n    };\n    window.addEventListener(\"keydown\", onKeyDown);\n    return () => window.removeEventListener(\"keydown\", onKeyDown);\n  }, [open, onClose]);\n\n  if (!open) return null;\n\n  return (\n    <div\n      className=\"fixed inset-0 z-50 flex items-start justify-center bg-[var(--bg-canvas)]/80 px-4 pt-24 backdrop-blur-sm\"\n      onClick={onClose}\n    >\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-label=\"Command palette\"\n        className=\"w-full max-w-lg overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl\"\n        onClick={(e) => e.stopPropagation()}\n      >\n        <input\n          type=\"search\"\n          autoFocus\n          value={query}\n          onChange={(e) => {\n            setQuery(e.target.value);\n            setActiveIndex(0);\n          }}\n          onKeyDown={(e) => {\n            if (e.key === \"ArrowDown\" && filtered.length > 0) {\n              e.preventDefault();\n              setActiveIndex((prev) => (prev + 1) % filtered.length);\n            } else if (e.key === \"ArrowUp\" && filtered.length > 0) {\n              e.preventDefault();\n              setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);\n            } else if (e.key === \"Enter\" && filtered[activeIndex]) {\n              filtered[activeIndex].onSelect();\n              onClose();\n            }\n          }}\n          placeholder={placeholder}\n          aria-label=\"Filter commands\"\n          className=\"h-12 w-full border-b border-[var(--border-subtle)] bg-transparent px-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-primary)]\"\n        />\n        <ul role=\"listbox\" aria-label=\"Commands\" className=\"max-h-72 overflow-y-auto p-1.5\">\n          {filtered.length === 0 ? (\n            <li className=\"px-3 py-8 text-center text-sm text-[var(--text-secondary)]\">\n              No matching commands.\n            </li>\n          ) : (\n            filtered.map((item, idx) => (\n              <li key={item.id} role=\"option\" aria-selected={idx === activeIndex}>\n                <button\n                  type=\"button\"\n                  onMouseEnter={() => setActiveIndex(idx)}\n                  onClick={() => {\n                    item.onSelect();\n                    onClose();\n                  }}\n                  className={`flex w-full items-center justify-between rounded-[var(--radius-md)] px-3 py-2 text-left text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${idx === activeIndex ? \"bg-[var(--bg-elevated)] text-[var(--text-primary)]\" : \"text-[var(--text-secondary)]\"}`}\n                >\n                  <span>{item.label}</span>\n                  {item.shortcut && (\n                    <kbd className=\"rounded-[var(--radius-md)] border border-[var(--border-subtle)] px-1.5 py-0.5 font-mono text-xs text-[var(--text-muted)]\">\n                      {item.shortcut}\n                    </kbd>\n                  )}\n                </button>\n              </li>\n            ))\n          )}\n        </ul>\n      </div>\n    </div>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "bg.canvas",
+          "tokenName": "--bg-canvas",
+          "cssVar": "var(--bg-canvas)",
+          "value": "#0e1012",
+          "resolvedValue": "#0e1012",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.primary",
+          "tokenName": "--text-primary",
+          "cssVar": "var(--text-primary)",
+          "value": "#f2f4f7",
+          "resolvedValue": "#f2f4f7",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.secondary",
+          "tokenName": "--text-secondary",
+          "cssVar": "var(--text-secondary)",
+          "value": "#a1aab5",
+          "resolvedValue": "#a1aab5",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.muted",
+          "tokenName": "--text-muted",
+          "cssVar": "var(--text-muted)",
+          "value": "#5c6570",
+          "resolvedValue": "#5c6570",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.strong",
+          "tokenName": "--border-strong",
+          "cssVar": "var(--border-strong)",
+          "value": "#414954",
+          "resolvedValue": "#414954",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "accent.primary",
+          "tokenName": "--accent-primary",
+          "cssVar": "var(--accent-primary)",
+          "value": "oklch(0.68 0.16 218)",
+          "resolvedValue": "oklch(0.68 0.16 218)",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Command",
+          "installCommand": "npx shadcn@latest add command",
+          "url": "https://ui.shadcn.com/docs/components/command"
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: command palette",
+          "installCommand": "npx @21st-dev/cli@latest find \"command palette\"",
+          "url": "https://21st.dev/community/components?q=command%20palette",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Render container as role='dialog' aria-modal='true' with a descriptive aria-label.",
+        "Bind input to listbox options with role='listbox' and role='option'.",
+        "Support ArrowDown, ArrowUp, Enter, and Escape keyboard handling."
+      ],
+      "states": [
+        "open",
+        "closed",
+        "filtered",
+        "active-option",
+        "empty"
+      ]
+    },
+    {
+      "patternId": "empty-state",
+      "name": "Empty State",
+      "category": "feedback",
+      "theme": "default",
+      "code": "import type { ReactNode } from \"react\";\n\nexport interface EmptyStateProps {\n  title: string;\n  description: string;\n  icon?: ReactNode;\n  actionLabel?: string;\n  onAction?: () => void;\n}\n\nexport function EmptyState({\n  title,\n  description,\n  icon,\n  actionLabel,\n  onAction,\n}: EmptyStateProps) {\n  return (\n    <section\n      aria-label={title}\n      className=\"flex flex-col items-center justify-center rounded-[var(--radius-md)] border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-12 text-center\"\n    >\n      {icon && (\n        <div\n          aria-hidden=\"true\"\n          className=\"mb-4 flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]\"\n        >\n          {icon}\n        </div>\n      )}\n      <h3 className=\"text-base font-semibold text-[var(--text-primary)]\">{title}</h3>\n      <p className=\"mt-1.5 max-w-sm text-sm text-[var(--text-secondary)]\">{description}</p>\n      {actionLabel && onAction && (\n        <button\n          type=\"button\"\n          onClick={onAction}\n          className=\"mt-5 inline-flex h-9 items-center justify-center rounded-[var(--radius-md)] bg-[var(--accent-primary)] px-4 text-sm font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface)]\"\n        >\n          {actionLabel}\n        </button>\n      )}\n    </section>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.primary",
+          "tokenName": "--text-primary",
+          "cssVar": "var(--text-primary)",
+          "value": "#f2f4f7",
+          "resolvedValue": "#f2f4f7",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.secondary",
+          "tokenName": "--text-secondary",
+          "cssVar": "var(--text-secondary)",
+          "value": "#a1aab5",
+          "resolvedValue": "#a1aab5",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "accent.primary",
+          "tokenName": "--accent-primary",
+          "cssVar": "var(--accent-primary)",
+          "value": "oklch(0.68 0.16 218)",
+          "resolvedValue": "oklch(0.68 0.16 218)",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "accent.ink",
+          "tokenName": "--accent-ink",
+          "cssVar": "var(--accent-ink)",
+          "value": "#081216",
+          "resolvedValue": "#081216",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Card",
+          "installCommand": "npx shadcn@latest add card",
+          "url": "https://ui.shadcn.com/docs/components/card"
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: empty state",
+          "installCommand": "npx @21st-dev/cli@latest find \"empty state\"",
+          "url": "https://21st.dev/community/components?q=empty%20state",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Use semantic heading hierarchy appropriate to the surrounding view.",
+        "Keep the primary CTA button clearly labeled with the resulting action."
+      ],
+      "states": [
+        "default",
+        "with-action"
+      ]
+    },
+    {
+      "patternId": "error-card",
+      "name": "Error Card",
+      "category": "feedback",
+      "theme": "default",
+      "code": "export interface ErrorCardProps {\n  title?: string;\n  message: string;\n  detail?: string;\n  isRetrying?: boolean;\n  onRetry?: () => void;\n}\n\nexport function ErrorCard({\n  title = \"Unable to load data\",\n  message,\n  detail,\n  isRetrying = false,\n  onRetry,\n}: ErrorCardProps) {\n  return (\n    <div\n      role=\"alert\"\n      className=\"flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--status-danger)] bg-[var(--bg-surface)] p-5\"\n    >\n      <div className=\"space-y-1\">\n        <h3 className=\"text-sm font-semibold text-[var(--text-primary)]\">{title}</h3>\n        <p className=\"text-sm text-[var(--text-secondary)]\">{message}</p>\n        {detail && (\n          <code className=\"block rounded-[var(--radius-md)] bg-[var(--bg-elevated)] px-2.5 py-1.5 font-mono text-xs text-[var(--text-secondary)]\">\n            {detail}\n          </code>\n        )}\n      </div>\n      {onRetry && (\n        <div>\n          <button\n            type=\"button\"\n            disabled={isRetrying}\n            aria-busy={isRetrying || undefined}\n            onClick={onRetry}\n            className=\"inline-flex h-8 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] disabled:cursor-not-allowed disabled:opacity-50\"\n          >\n            {isRetrying ? \"Retrying...\" : \"Try again\"}\n          </button>\n        </div>\n      )}\n    </div>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.primary",
+          "tokenName": "--text-primary",
+          "cssVar": "var(--text-primary)",
+          "value": "#f2f4f7",
+          "resolvedValue": "#f2f4f7",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.secondary",
+          "tokenName": "--text-secondary",
+          "cssVar": "var(--text-secondary)",
+          "value": "#a1aab5",
+          "resolvedValue": "#a1aab5",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "status.danger",
+          "tokenName": "--status-danger",
+          "cssVar": "var(--status-danger)",
+          "value": "#d94f4f",
+          "resolvedValue": "#d94f4f",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "accent.primary",
+          "tokenName": "--accent-primary",
+          "cssVar": "var(--accent-primary)",
+          "value": "oklch(0.68 0.16 218)",
+          "resolvedValue": "oklch(0.68 0.16 218)",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Card",
+          "installCommand": "npx shadcn@latest add card",
+          "url": "https://ui.shadcn.com/docs/components/card"
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: error card",
+          "installCommand": "npx @21st-dev/cli@latest find \"error card\"",
+          "url": "https://21st.dev/community/components?q=error%20card",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Use role='alert' so screen readers announce the failure promptly.",
+        "Avoid exposing raw stack traces to end users; keep technical codes optional."
+      ],
+      "states": [
+        "default",
+        "retrying"
+      ]
+    },
+    {
+      "patternId": "dialog",
+      "name": "Dialog",
+      "category": "overlay",
+      "theme": "default",
+      "code": "import { useEffect, useId, type ReactNode } from \"react\";\n\nexport interface DialogProps {\n  open: boolean;\n  title: string;\n  description?: string;\n  onClose: () => void;\n  children: ReactNode;\n  footer?: ReactNode;\n}\n\nexport function Dialog({\n  open,\n  title,\n  description,\n  onClose,\n  children,\n  footer,\n}: DialogProps) {\n  const titleId = useId();\n  const descId = useId();\n\n  useEffect(() => {\n    if (!open) return;\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") onClose();\n    };\n    window.addEventListener(\"keydown\", onKeyDown);\n    return () => window.removeEventListener(\"keydown\", onKeyDown);\n  }, [open, onClose]);\n\n  if (!open) return null;\n\n  return (\n    <div\n      className=\"fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-canvas)]/80 p-4 backdrop-blur-sm\"\n      onClick={onClose}\n    >\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-labelledby={titleId}\n        aria-describedby={description ? descId : undefined}\n        className=\"w-full max-w-md rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-xl\"\n        onClick={(e) => e.stopPropagation()}\n      >\n        <div className=\"flex items-start justify-between gap-4\">\n          <div className=\"space-y-1\">\n            <h2 id={titleId} className=\"text-base font-semibold text-[var(--text-primary)]\">\n              {title}\n            </h2>\n            {description && (\n              <p id={descId} className=\"text-sm text-[var(--text-secondary)]\">\n                {description}\n              </p>\n            )}\n          </div>\n          <button\n            type=\"button\"\n            aria-label=\"Close dialog\"\n            onClick={onClose}\n            className=\"inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]\"\n          >\n            <svg viewBox=\"0 0 16 16\" className=\"h-4 w-4\" aria-hidden=\"true\">\n              <path\n                d=\"M4 4l8 8M12 4l-8 8\"\n                stroke=\"currentColor\"\n                strokeWidth=\"1.5\"\n                strokeLinecap=\"round\"\n              />\n            </svg>\n          </button>\n        </div>\n        <div className=\"mt-4 text-sm text-[var(--text-primary)]\">{children}</div>\n        {footer && (\n          <div className=\"mt-6 flex items-center justify-end gap-2 border-t border-[var(--border-subtle)] pt-4\">\n            {footer}\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "bg.canvas",
+          "tokenName": "--bg-canvas",
+          "cssVar": "var(--bg-canvas)",
+          "value": "#0e1012",
+          "resolvedValue": "#0e1012",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.primary",
+          "tokenName": "--text-primary",
+          "cssVar": "var(--text-primary)",
+          "value": "#f2f4f7",
+          "resolvedValue": "#f2f4f7",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.secondary",
+          "tokenName": "--text-secondary",
+          "cssVar": "var(--text-secondary)",
+          "value": "#a1aab5",
+          "resolvedValue": "#a1aab5",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.strong",
+          "tokenName": "--border-strong",
+          "cssVar": "var(--border-strong)",
+          "value": "#414954",
+          "resolvedValue": "#414954",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "accent.primary",
+          "tokenName": "--accent-primary",
+          "cssVar": "var(--accent-primary)",
+          "value": "oklch(0.68 0.16 218)",
+          "resolvedValue": "oklch(0.68 0.16 218)",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Dialog",
+          "installCommand": "npx shadcn@latest add dialog",
+          "url": "https://ui.shadcn.com/docs/components/dialog"
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: dialog modal",
+          "installCommand": "npx @21st-dev/cli@latest find \"dialog modal\"",
+          "url": "https://21st.dev/community/components?q=dialog%20modal",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Use role='dialog', aria-modal='true', and aria-labelledby pointing to the heading.",
+        "Dismiss on Escape and restore focus to the trigger element when closing.",
+        "Provide an accessible aria-label on the close icon button."
+      ],
+      "states": [
+        "open",
+        "closed",
+        "focus-visible"
+      ]
+    },
+    {
+      "patternId": "stats-card",
+      "name": "Stats Card",
+      "category": "data",
+      "theme": "default",
+      "code": "export interface StatsCardProps {\n  label: string;\n  value: string | number;\n  delta?: string;\n  deltaTone?: \"positive\" | \"negative\" | \"neutral\";\n  hint?: string;\n  isLoading?: boolean;\n}\n\nconst DELTA_CLASSES: Record<NonNullable<StatsCardProps[\"deltaTone\"]>, string> = {\n  positive: \"text-[var(--status-ok)]\",\n  negative: \"text-[var(--status-danger)]\",\n  neutral: \"text-[var(--text-secondary)]\",\n};\n\nexport function StatsCard({\n  label,\n  value,\n  delta,\n  deltaTone = \"neutral\",\n  hint,\n  isLoading = false,\n}: StatsCardProps) {\n  return (\n    <article className=\"flex flex-col gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-xs font-medium uppercase tracking-wide text-[var(--text-secondary)]\">\n          {label}\n        </span>\n        {delta && !isLoading && (\n          <span className={`text-xs font-medium tabular-nums ${DELTA_CLASSES[deltaTone]}`}>\n            {delta}\n          </span>\n        )}\n      </div>\n      {isLoading ? (\n        <div\n          aria-busy=\"true\"\n          className=\"h-8 w-28 animate-pulse motion-reduce:animate-none rounded-[var(--radius-md)] bg-[var(--bg-elevated)]\"\n        />\n      ) : (\n        <p className=\"text-2xl font-semibold tracking-tight tabular-nums text-[var(--text-primary)]\">\n          {value}\n        </p>\n      )}\n      {hint && <p className=\"text-xs text-[var(--text-muted)]\">{hint}</p>}\n    </article>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.primary",
+          "tokenName": "--text-primary",
+          "cssVar": "var(--text-primary)",
+          "value": "#f2f4f7",
+          "resolvedValue": "#f2f4f7",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.secondary",
+          "tokenName": "--text-secondary",
+          "cssVar": "var(--text-secondary)",
+          "value": "#a1aab5",
+          "resolvedValue": "#a1aab5",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.muted",
+          "tokenName": "--text-muted",
+          "cssVar": "var(--text-muted)",
+          "value": "#5c6570",
+          "resolvedValue": "#5c6570",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "status.ok",
+          "tokenName": "--status-ok",
+          "cssVar": "var(--status-ok)",
+          "value": "#2fa36b",
+          "resolvedValue": "#2fa36b",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "status.danger",
+          "tokenName": "--status-danger",
+          "cssVar": "var(--status-danger)",
+          "value": "#d94f4f",
+          "resolvedValue": "#d94f4f",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Card",
+          "installCommand": "npx shadcn@latest add card",
+          "url": "https://ui.shadcn.com/docs/components/card"
+        },
+        {
+          "ecosystem": "magic-ui",
+          "name": "Magic UI Magic Card",
+          "installCommand": "npx shadcn@latest add https://magicui.design/r/magic-card.json",
+          "url": "https://magicui.design/r/magic-card.json",
+          "note": "Optional subtle spotlight enhancement for marketing dashboards."
+        },
+        {
+          "ecosystem": "react-bits",
+          "name": "React Bits SpotlightCard",
+          "installCommand": "npx shadcn@latest add https://reactbits.dev/r/SpotlightCard-JS-TW.json",
+          "url": "https://reactbits.dev/r/SpotlightCard-JS-TW.json",
+          "note": "Optional pointer-reactive card surface."
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: stats card",
+          "installCommand": "npx @21st-dev/cli@latest find \"stats card\"",
+          "url": "https://21st.dev/community/components?q=stats%20card",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Render numbers with tabular-nums to prevent layout shift during updates.",
+        "Do not rely on color alone for deltas; include explicit +/- prefix or label."
+      ],
+      "states": [
+        "default",
+        "loading",
+        "positive-delta",
+        "negative-delta"
+      ]
+    },
+    {
+      "patternId": "tabs",
+      "name": "Tabs",
+      "category": "navigation",
+      "theme": "default",
+      "code": "import { useId, type ReactNode } from \"react\";\n\nexport interface TabItem {\n  id: string;\n  label: string;\n  disabled?: boolean;\n  content: ReactNode;\n}\n\nexport interface TabsProps {\n  items: TabItem[];\n  activeId: string;\n  onChange: (id: string) => void;\n  ariaLabel?: string;\n}\n\nexport function Tabs({\n  items,\n  activeId,\n  onChange,\n  ariaLabel = \"Sections\",\n}: TabsProps) {\n  const baseId = useId();\n  const activeItem = items.find((item) => item.id === activeId) ?? items[0];\n\n  if (items.length === 0) return null;\n\n  const handleKeyDown = (index: number, key: string) => {\n    const enabled = items.filter((item) => !item.disabled);\n    if (enabled.length === 0) return;\n    const current = items[index];\n    if (!current) return;\n    const enabledPos = enabled.findIndex((item) => item.id === current.id);\n    if (key === \"ArrowRight\") {\n      const next = enabled[(enabledPos + 1) % enabled.length];\n      if (next) onChange(next.id);\n    } else if (key === \"ArrowLeft\") {\n      const prev = enabled[(enabledPos - 1 + enabled.length) % enabled.length];\n      if (prev) onChange(prev.id);\n    }\n  };\n\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div\n        role=\"tablist\"\n        aria-label={ariaLabel}\n        className=\"inline-flex w-fit items-center gap-1 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1\"\n      >\n        {items.map((item, idx) => {\n          const selected = activeItem?.id === item.id;\n          return (\n            <button\n              key={item.id}\n              id={`${baseId}-tab-${item.id}`}\n              type=\"button\"\n              role=\"tab\"\n              aria-selected={selected}\n              aria-controls={`${baseId}-panel-${item.id}`}\n              tabIndex={selected ? 0 : -1}\n              disabled={item.disabled}\n              onClick={() => onChange(item.id)}\n              onKeyDown={(e) => handleKeyDown(idx, e.key)}\n              className={`rounded-[var(--radius-md)] px-3 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] disabled:cursor-not-allowed disabled:opacity-50 ${selected ? \"bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm\" : \"text-[var(--text-secondary)] hover:text-[var(--text-primary)]\"}`}\n            >\n              {item.label}\n            </button>\n          );\n        })}\n      </div>\n      {activeItem && (\n        <div\n          id={`${baseId}-panel-${activeItem.id}`}\n          role=\"tabpanel\"\n          aria-labelledby={`${baseId}-tab-${activeItem.id}`}\n        >\n          {activeItem.content}\n        </div>\n      )}\n    </div>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.primary",
+          "tokenName": "--text-primary",
+          "cssVar": "var(--text-primary)",
+          "value": "#f2f4f7",
+          "resolvedValue": "#f2f4f7",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.secondary",
+          "tokenName": "--text-secondary",
+          "cssVar": "var(--text-secondary)",
+          "value": "#a1aab5",
+          "resolvedValue": "#a1aab5",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "accent.primary",
+          "tokenName": "--accent-primary",
+          "cssVar": "var(--accent-primary)",
+          "value": "oklch(0.68 0.16 218)",
+          "resolvedValue": "oklch(0.68 0.16 218)",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Tabs",
+          "installCommand": "npx shadcn@latest add tabs",
+          "url": "https://ui.shadcn.com/docs/components/tabs"
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: tabs",
+          "installCommand": "npx @21st-dev/cli@latest find \"tabs\"",
+          "url": "https://21st.dev/community/components?q=tabs",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Implement role='tablist', role='tab', role='tabpanel', aria-selected, and aria-controls.",
+        "Support ArrowLeft/ArrowRight focus movement with roving tabIndex."
+      ],
+      "states": [
+        "default",
+        "selected",
+        "focus-visible",
+        "disabled"
+      ]
+    },
+    {
+      "patternId": "skeleton-loader",
+      "name": "Skeleton Loader",
+      "category": "feedback",
+      "theme": "default",
+      "code": "export interface SkeletonLoaderProps {\n  lines?: number;\n  label?: string;\n  showHeader?: boolean;\n}\n\nexport function SkeletonLoader({\n  lines = 3,\n  label = \"Loading content\",\n  showHeader = true,\n}: SkeletonLoaderProps) {\n  return (\n    <div\n      role=\"status\"\n      aria-busy=\"true\"\n      aria-label={label}\n      className=\"flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5\"\n    >\n      <span className=\"sr-only\">{label}</span>\n      {showHeader && (\n        <div className=\"h-5 w-1/3 animate-pulse motion-reduce:animate-none rounded-[var(--radius-md)] bg-[var(--bg-elevated)]\" />\n      )}\n      {Array.from({ length: lines }).map((_, idx) => (\n        <div\n          key={idx}\n          className={`h-4 animate-pulse motion-reduce:animate-none rounded-[var(--radius-md)] bg-[var(--bg-elevated)] ${idx === lines - 1 ? \"w-2/3\" : \"w-full\"}`}\n        />\n      ))}\n    </div>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Skeleton",
+          "installCommand": "npx shadcn@latest add skeleton",
+          "url": "https://ui.shadcn.com/docs/components/skeleton"
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: skeleton loader",
+          "installCommand": "npx @21st-dev/cli@latest find \"skeleton loader\"",
+          "url": "https://21st.dev/community/components?q=skeleton%20loader",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Wrap skeleton regions with aria-busy='true' and an sr-only status label.",
+        "Disable pulse animation under prefers-reduced-motion via motion-reduce:animate-none."
+      ],
+      "states": [
+        "loading"
+      ]
+    },
+    {
+      "patternId": "filter-toolbar",
+      "name": "Filter Toolbar",
+      "category": "layout",
+      "theme": "default",
+      "code": "export interface FilterOption {\n  value: string;\n  label: string;\n}\n\nexport interface FilterToolbarProps {\n  query: string;\n  onQueryChange: (value: string) => void;\n  status: string;\n  statusOptions: FilterOption[];\n  onStatusChange: (value: string) => void;\n  resultCount: number;\n  onReset?: () => void;\n}\n\nexport function FilterToolbar({\n  query,\n  onQueryChange,\n  status,\n  statusOptions,\n  onStatusChange,\n  resultCount,\n  onReset,\n}: FilterToolbarProps) {\n  const hasFilters = query.trim().length > 0 || status !== \"all\";\n\n  return (\n    <div\n      role=\"region\"\n      aria-label=\"Filter controls\"\n      className=\"flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3\"\n    >\n      <div className=\"flex flex-1 flex-wrap items-center gap-2\">\n        <input\n          type=\"search\"\n          aria-label=\"Search records\"\n          value={query}\n          onChange={(e) => onQueryChange(e.target.value)}\n          placeholder=\"Search...\"\n          className=\"h-9 min-w-[200px] flex-1 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]\"\n        />\n        <select\n          aria-label=\"Filter by status\"\n          value={status}\n          onChange={(e) => onStatusChange(e.target.value)}\n          className=\"h-9 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 text-sm text-[var(--text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]\"\n        >\n          {statusOptions.map((opt) => (\n            <option key={opt.value} value={opt.value}>\n              {opt.label}\n            </option>\n          ))}\n        </select>\n        {hasFilters && onReset && (\n          <button\n            type=\"button\"\n            onClick={onReset}\n            className=\"h-9 rounded-[var(--radius-md)] px-3 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]\"\n          >\n            Reset\n          </button>\n        )}\n      </div>\n      <span\n        aria-live=\"polite\"\n        className=\"text-xs font-medium tabular-nums text-[var(--text-secondary)]\"\n      >\n        {resultCount} {resultCount === 1 ? \"result\" : \"results\"}\n      </span>\n    </div>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.primary",
+          "tokenName": "--text-primary",
+          "cssVar": "var(--text-primary)",
+          "value": "#f2f4f7",
+          "resolvedValue": "#f2f4f7",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.secondary",
+          "tokenName": "--text-secondary",
+          "cssVar": "var(--text-secondary)",
+          "value": "#a1aab5",
+          "resolvedValue": "#a1aab5",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.muted",
+          "tokenName": "--text-muted",
+          "cssVar": "var(--text-muted)",
+          "value": "#5c6570",
+          "resolvedValue": "#5c6570",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.strong",
+          "tokenName": "--border-strong",
+          "cssVar": "var(--border-strong)",
+          "value": "#414954",
+          "resolvedValue": "#414954",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "accent.primary",
+          "tokenName": "--accent-primary",
+          "cssVar": "var(--accent-primary)",
+          "value": "oklch(0.68 0.16 218)",
+          "resolvedValue": "oklch(0.68 0.16 218)",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Input",
+          "installCommand": "npx shadcn@latest add input",
+          "url": "https://ui.shadcn.com/docs/components/input"
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: filter toolbar",
+          "installCommand": "npx @21st-dev/cli@latest find \"filter toolbar\"",
+          "url": "https://21st.dev/community/components?q=filter%20toolbar",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Provide explicit aria-label on search and select controls when labels are visually compact.",
+        "Display live result counts using tabular-nums and aria-live='polite'."
+      ],
+      "states": [
+        "default",
+        "filtered",
+        "focus-visible"
+      ]
+    },
+    {
+      "patternId": "toast",
+      "name": "Toast",
+      "category": "feedback",
+      "theme": "default",
+      "code": "export interface ToastProps {\n  title: string;\n  description?: string;\n  tone?: \"default\" | \"success\" | \"error\";\n  onDismiss?: () => void;\n}\n\nconst TONE_BORDER: Record<NonNullable<ToastProps[\"tone\"]>, string> = {\n  default: \"border-[var(--border-subtle)]\",\n  success: \"border-[var(--status-ok)]\",\n  error: \"border-[var(--status-danger)]\",\n};\n\nexport function Toast({\n  title,\n  description,\n  tone = \"default\",\n  onDismiss,\n}: ToastProps) {\n  const isError = tone === \"error\";\n\n  return (\n    <div\n      role={isError ? \"alert\" : \"status\"}\n      aria-live={isError ? \"assertive\" : \"polite\"}\n      className={`flex w-full max-w-sm items-start justify-between gap-3 rounded-[var(--radius-md)] border bg-[var(--bg-surface)] p-4 shadow-lg ${TONE_BORDER[tone]}`}\n    >\n      <div className=\"space-y-0.5\">\n        <p className=\"text-sm font-medium text-[var(--text-primary)]\">{title}</p>\n        {description && (\n          <p className=\"text-xs text-[var(--text-secondary)]\">{description}</p>\n        )}\n      </div>\n      {onDismiss && (\n        <button\n          type=\"button\"\n          aria-label=\"Dismiss notification\"\n          onClick={onDismiss}\n          className=\"inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[var(--radius-md)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]\"\n        >\n          <svg viewBox=\"0 0 16 16\" className=\"h-3.5 w-3.5\" aria-hidden=\"true\">\n            <path\n              d=\"M4 4l8 8M12 4l-8 8\"\n              stroke=\"currentColor\"\n              strokeWidth=\"1.5\"\n              strokeLinecap=\"round\"\n            />\n          </svg>\n        </button>\n      )}\n    </div>\n  );\n}\n",
+      "resolvedTokens": [
+        {
+          "slot": "bg.surface",
+          "tokenName": "--bg-surface",
+          "cssVar": "var(--bg-surface)",
+          "value": "#16191d",
+          "resolvedValue": "#16191d",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "bg.elevated",
+          "tokenName": "--bg-elevated",
+          "cssVar": "var(--bg-elevated)",
+          "value": "#1f242a",
+          "resolvedValue": "#1f242a",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.primary",
+          "tokenName": "--text-primary",
+          "cssVar": "var(--text-primary)",
+          "value": "#f2f4f7",
+          "resolvedValue": "#f2f4f7",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "text.secondary",
+          "tokenName": "--text-secondary",
+          "cssVar": "var(--text-secondary)",
+          "value": "#a1aab5",
+          "resolvedValue": "#a1aab5",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "border.subtle",
+          "tokenName": "--border-subtle",
+          "cssVar": "var(--border-subtle)",
+          "value": "#2b3138",
+          "resolvedValue": "#2b3138",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "accent.primary",
+          "tokenName": "--accent-primary",
+          "cssVar": "var(--accent-primary)",
+          "value": "oklch(0.68 0.16 218)",
+          "resolvedValue": "oklch(0.68 0.16 218)",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "status.ok",
+          "tokenName": "--status-ok",
+          "cssVar": "var(--status-ok)",
+          "value": "#2fa36b",
+          "resolvedValue": "#2fa36b",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "status.danger",
+          "tokenName": "--status-danger",
+          "cssVar": "var(--status-danger)",
+          "value": "#d94f4f",
+          "resolvedValue": "#d94f4f",
+          "theme": "default",
+          "matched": true
+        },
+        {
+          "slot": "radius.md",
+          "tokenName": "--radius-md",
+          "cssVar": "var(--radius-md)",
+          "value": "8px",
+          "resolvedValue": "8px",
+          "theme": "default",
+          "matched": true
+        }
+      ],
+      "missingSlots": [],
+      "contrastWarnings": [],
+      "registryRefs": [
+        {
+          "ecosystem": "shadcn",
+          "name": "shadcn/ui Sonner",
+          "installCommand": "npx shadcn@latest add sonner",
+          "url": "https://ui.shadcn.com/docs/components/sonner"
+        },
+        {
+          "ecosystem": "21st-dev",
+          "name": "21st.dev search: toast notification",
+          "installCommand": "npx @21st-dev/cli@latest find \"toast notification\"",
+          "url": "https://21st.dev/community/components?q=toast%20notification",
+          "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+        }
+      ],
+      "accessibilityNotes": [
+        "Use role='alert' for error toasts and role='status' with aria-live='polite' otherwise.",
+        "Provide an accessible aria-label on the dismiss icon button."
+      ],
+      "states": [
+        "default",
+        "success",
+        "error",
+        "dismissed"
+      ]
+    }
+  ],
+  "registries": [
+    {
+      "id": "shadcn",
+      "name": "shadcn/ui",
+      "url": "https://ui.shadcn.com",
+      "registryUrlPattern": "https://ui.shadcn.com/r/registries.json",
+      "namespace": "@shadcn",
+      "componentsJsonEntry": "https://ui.shadcn.com/r/{name}.json",
+      "mcpInitCommand": "npx shadcn@latest mcp init --client cursor",
+      "cliDiscoveryCommand": "npx shadcn@latest add button",
+      "note": "Primary accessible primitive baseline built on Radix UI and Tailwind CSS."
+    },
+    {
+      "id": "21st-dev",
+      "name": "21st.dev",
+      "url": "https://21st.dev/community/components",
+      "registryUrlPattern": "https://21st.dev/r/<user>/<slug>",
+      "namespace": "@21st",
+      "componentsJsonEntry": {
+        "url": "https://21st.dev/r/{name}"
+      },
+      "mcpInitCommand": "npx @21st-dev/cli@latest init --client cursor",
+      "cliDiscoveryCommand": "npx @21st-dev/cli@latest find \"data table\"",
+      "note": "Discover community slugs with the CLI or web search before installing with shadcn."
+    },
+    {
+      "id": "magic-ui",
+      "name": "Magic UI",
+      "url": "https://magicui.design",
+      "registryUrlPattern": "https://magicui.design/r/{name}.json",
+      "namespace": "@magicui",
+      "componentsJsonEntry": "https://magicui.design/r/{name}.json",
+      "cliDiscoveryCommand": "npx shadcn@latest add https://magicui.design/r/magic-card.json",
+      "note": "High-craft marketing and spotlight card primitives compatible with shadcn CLI."
+    },
+    {
+      "id": "origin-ui",
+      "name": "Origin UI",
+      "url": "https://originui.com",
+      "registryUrlPattern": "https://originui.com/r/{name}.json",
+      "namespace": "@originui",
+      "componentsJsonEntry": "https://originui.com/r/{name}.json",
+      "cliDiscoveryCommand": "npx shadcn@latest add https://originui.com/r/comp-01.json",
+      "note": "Focused form controls, inputs, and dense application UI patterns."
+    },
+    {
+      "id": "aceternity",
+      "name": "Aceternity UI",
+      "url": "https://ui.aceternity.com",
+      "registryUrlPattern": "https://ui.aceternity.com/registry/{name}.json",
+      "namespace": "@aceternity",
+      "componentsJsonEntry": "https://ui.aceternity.com/registry/{name}.json",
+      "cliDiscoveryCommand": "npx shadcn@latest add https://ui.aceternity.com/registry/3d-card.json",
+      "note": "Optional showcase motion blocks; avoid on dense operational tables or forms."
+    },
+    {
+      "id": "react-bits",
+      "name": "React Bits",
+      "url": "https://reactbits.dev",
+      "registryUrlPattern": "https://reactbits.dev/r/{name}.json",
+      "namespace": "@react-bits",
+      "componentsJsonEntry": "https://reactbits.dev/r/{name}.json",
+      "cliDiscoveryCommand": "npx shadcn@latest add https://reactbits.dev/r/SpotlightCard-JS-TW.json",
+      "note": "Optional interactive visual effects that should respect prefers-reduced-motion."
+    }
+  ],
+  "componentsJson": {
+    "registries": {
+      "@21st": {
+        "url": "https://21st.dev/r/{name}"
+      },
+      "@magicui": "https://magicui.design/r/{name}.json",
+      "@originui": "https://originui.com/r/{name}.json",
+      "@aceternity": "https://ui.aceternity.com/registry/{name}.json",
+      "@react-bits": "https://reactbits.dev/r/{name}.json"
+    }
+  },
+  "registryStatus": {
+    "configured": false,
+    "envVar": "TWENTY_FIRST_API_KEY",
+    "offline": true,
+    "shadcnRegistryUrl": "https://ui.shadcn.com/r/registries.json",
+    "twentyFirstEnabled": false
+  },
+  "lookup": {
+    "query": "",
+    "liveUsed": false,
+    "offlineFallback": true,
+    "matches": [
+      {
+        "source": "catalog",
+        "id": "button",
+        "name": "Button",
+        "description": "Accessible action button with primary, secondary, ghost, and danger variants, focus-visible ring, disabled state, and inline loading spinner.",
+        "category": "action",
+        "installCommand": "npx shadcn@latest add button",
+        "url": "https://ui.shadcn.com/docs/components/button"
+      },
+      {
+        "source": "catalog",
+        "id": "form-field",
+        "name": "Form Field",
+        "description": "Labeled input wrapper linking htmlFor, hint text, inline validation error with role='alert', and disabled styling.",
+        "category": "form",
+        "installCommand": "npx shadcn@latest add input",
+        "url": "https://ui.shadcn.com/docs/components/input"
+      },
+      {
+        "source": "catalog",
+        "id": "data-table",
+        "name": "Data Table",
+        "description": "Responsive semantic table with sticky column headers, tabular numeric alignment, loading skeleton rows, empty state, and error feedback.",
+        "category": "data",
+        "installCommand": "npx shadcn@latest add table",
+        "url": "https://ui.shadcn.com/docs/components/table"
+      },
+      {
+        "source": "catalog",
+        "id": "command-palette",
+        "name": "Command Palette",
+        "description": "Keyboard-first quick switcher modal with search input, listbox navigation, Escape dismiss, and empty state.",
+        "category": "navigation",
+        "installCommand": "npx shadcn@latest add command",
+        "url": "https://ui.shadcn.com/docs/components/command"
+      },
+      {
+        "source": "catalog",
+        "id": "empty-state",
+        "name": "Empty State",
+        "description": "Calm, actionable zero-data panel explaining why a list or view is empty and offering one clear primary recovery action.",
+        "category": "feedback",
+        "installCommand": "npx shadcn@latest add card",
+        "url": "https://ui.shadcn.com/docs/components/card"
+      },
+      {
+        "source": "catalog",
+        "id": "error-card",
+        "name": "Error Card",
+        "description": "Actionable error boundary or request failure card with role='alert', concise diagnostic detail, and retry trigger.",
+        "category": "feedback",
+        "installCommand": "npx shadcn@latest add card",
+        "url": "https://ui.shadcn.com/docs/components/card"
+      },
+      {
+        "source": "catalog",
+        "id": "dialog",
+        "name": "Dialog",
+        "description": "Accessible modal dialog with backdrop overlay, aria-labelledby title, close button with aria-label, Escape dismiss, and footer actions.",
+        "category": "overlay",
+        "installCommand": "npx shadcn@latest add dialog",
+        "url": "https://ui.shadcn.com/docs/components/dialog"
+      },
+      {
+        "source": "catalog",
+        "id": "stats-card",
+        "name": "Stats Card",
+        "description": "Metric tile with semantic label, tabular-nums value, optional delta tone (positive/negative/neutral), and skeleton loading state.",
+        "category": "data",
+        "installCommand": "npx shadcn@latest add card",
+        "url": "https://ui.shadcn.com/docs/components/card"
+      },
+      {
+        "source": "catalog",
+        "id": "tabs",
+        "name": "Tabs",
+        "description": "Horizontal tablist with keyboard arrow navigation, aria-selected state, focus-visible ring, and associated tabpanel container.",
+        "category": "navigation",
+        "installCommand": "npx shadcn@latest add tabs",
+        "url": "https://ui.shadcn.com/docs/components/tabs"
+      },
+      {
+        "source": "catalog",
+        "id": "skeleton-loader",
+        "name": "Skeleton Loader",
+        "description": "Reduced-motion-safe placeholder skeleton block and card stack for async content loading without layout shift.",
+        "category": "feedback",
+        "installCommand": "npx shadcn@latest add skeleton",
+        "url": "https://ui.shadcn.com/docs/components/skeleton"
+      },
+      {
+        "source": "catalog",
+        "id": "filter-toolbar",
+        "name": "Filter Toolbar",
+        "description": "Compact toolbar uniting search input, status select filter, result count, and clear-filters control above tables or grids.",
+        "category": "layout",
+        "installCommand": "npx shadcn@latest add input",
+        "url": "https://ui.shadcn.com/docs/components/input"
+      },
+      {
+        "source": "catalog",
+        "id": "toast",
+        "name": "Toast",
+        "description": "Compact non-blocking status notification supporting success, error, and neutral tones with accessible live region and dismiss button.",
+        "category": "feedback",
+        "installCommand": "npx shadcn@latest add sonner",
+        "url": "https://ui.shadcn.com/docs/components/sonner"
+      }
+    ],
+    "patterns": [
+      {
+        "id": "button",
+        "name": "Button",
+        "category": "action",
+        "description": "Accessible action button with primary, secondary, ghost, and danger variants, focus-visible ring, disabled state, and inline loading spinner.",
+        "tags": [
+          "button",
+          "cta",
+          "action",
+          "loading",
+          "submit"
+        ],
+        "useWhen": "Triggering actions, submitting forms, or navigating with button semantics.",
+        "avoidWhen": "Linking directly to another route without side effects (use an anchor element).",
+        "accessibilityNotes": [
+          "Always set type='button' unless submitting a form.",
+          "Preserve focus-visible ring contrast against both canvas and surface backgrounds.",
+          "Set aria-busy and disable interaction while loading to prevent double submits.",
+          "Icon-only usage must supply aria-label."
+        ],
+        "states": [
+          "default",
+          "hover",
+          "focus-visible",
+          "disabled",
+          "loading"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "accent.primary",
+            "candidates": [
+              "--accent-primary",
+              "--primary",
+              "--color-primary",
+              "--accent",
+              "--brand"
+            ],
+            "fallback": "var(--accent-primary)",
+            "category": "color",
+            "description": "Primary interactive action fill and focus ring color."
+          },
+          {
+            "slot": "accent.ink",
+            "candidates": [
+              "--accent-ink",
+              "--primary-foreground",
+              "--color-primary-foreground",
+              "--accent-foreground"
+            ],
+            "fallback": "var(--accent-ink)",
+            "category": "color",
+            "description": "Readable foreground text placed on top of accent.primary."
+          },
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "text.primary",
+            "candidates": [
+              "--text-primary",
+              "--foreground",
+              "--ink",
+              "--card-foreground",
+              "--color-foreground"
+            ],
+            "fallback": "var(--text-primary)",
+            "category": "color",
+            "description": "High-contrast primary copy and headings."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "status.danger",
+            "candidates": [
+              "--status-danger",
+              "--destructive",
+              "--danger",
+              "--error",
+              "--color-destructive"
+            ],
+            "fallback": "var(--status-danger)",
+            "category": "color",
+            "description": "Error borders, destructive actions, and failure indicators."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "fgSlot": "accent.ink",
+            "bgSlot": "accent.primary"
+          },
+          {
+            "fgSlot": "text.primary",
+            "bgSlot": "bg.surface"
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Button",
+            "installCommand": "npx shadcn@latest add button",
+            "url": "https://ui.shadcn.com/docs/components/button"
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: button",
+            "installCommand": "npx @21st-dev/cli@latest find \"button\"",
+            "url": "https://21st.dev/community/components?q=button",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "import type { ButtonHTMLAttributes, ReactNode } from \"react\";\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: \"primary\" | \"secondary\" | \"ghost\" | \"danger\";\n  size?: \"sm\" | \"md\" | \"lg\";\n  loading?: boolean;\n  children: ReactNode;\n}\n\nconst VARIANT_CLASSES: Record<NonNullable<ButtonProps[\"variant\"]>, string> = {\n  primary:\n    \"bg-[{{accent.primary}}] text-[{{accent.ink}}] border-transparent hover:opacity-90\",\n  secondary:\n    \"bg-[{{bg.surface}}] text-[{{text.primary}}] border-[{{border.subtle}}] hover:bg-[{{bg.elevated}}]\",\n  ghost:\n    \"bg-transparent text-[{{text.primary}}] border-transparent hover:bg-[{{bg.elevated}}]\",\n  danger:\n    \"bg-[{{status.danger}}] text-[{{accent.ink}}] border-transparent hover:opacity-90\",\n};\n\nconst SIZE_CLASSES: Record<NonNullable<ButtonProps[\"size\"]>, string> = {\n  sm: \"h-8 px-3 text-xs gap-1.5\",\n  md: \"h-9 px-4 text-sm gap-2\",\n  lg: \"h-10 px-5 text-sm gap-2\",\n};\n\nexport function Button({\n  variant = \"primary\",\n  size = \"md\",\n  loading = false,\n  disabled = false,\n  type = \"button\",\n  className = \"\",\n  children,\n  ...props\n}: ButtonProps) {\n  const isDisabled = disabled || loading;\n\n  return (\n    <button\n      type={type}\n      disabled={isDisabled}\n      aria-busy={loading || undefined}\n      className={`inline-flex items-center justify-center rounded-[{{radius.md}}] border font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[{{accent.primary}}] focus-visible:ring-offset-2 focus-visible:ring-offset-[{{bg.surface}}] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}\n      {...props}\n    >\n      {loading && (\n        <span\n          aria-hidden=\"true\"\n          className=\"h-3.5 w-3.5 animate-spin motion-reduce:animate-none rounded-full border-2 border-current border-t-transparent\"\n        />\n      )}\n      <span>{children}</span>\n    </button>\n  );\n}\n"
+      },
+      {
+        "id": "form-field",
+        "name": "Form Field",
+        "category": "form",
+        "description": "Labeled input wrapper linking htmlFor, hint text, inline validation error with role='alert', and disabled styling.",
+        "tags": [
+          "input",
+          "form",
+          "field",
+          "label",
+          "validation",
+          "error"
+        ],
+        "useWhen": "Collecting structured text input with label, helper hint, and server/client validation.",
+        "avoidWhen": "Building compact search bars inside toolbars without vertical label space.",
+        "accessibilityNotes": [
+          "Associate <label htmlFor={id}> with the input id.",
+          "Bind helper and error text via aria-describedby.",
+          "Set aria-invalid when an error message is present and render it with role='alert'."
+        ],
+        "states": [
+          "default",
+          "focus-visible",
+          "invalid",
+          "disabled"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "text.primary",
+            "candidates": [
+              "--text-primary",
+              "--foreground",
+              "--ink",
+              "--card-foreground",
+              "--color-foreground"
+            ],
+            "fallback": "var(--text-primary)",
+            "category": "color",
+            "description": "High-contrast primary copy and headings."
+          },
+          {
+            "slot": "text.secondary",
+            "candidates": [
+              "--text-secondary",
+              "--muted-foreground",
+              "--ink-secondary",
+              "--color-muted-foreground"
+            ],
+            "fallback": "var(--text-secondary)",
+            "category": "color",
+            "description": "Supporting body copy, metadata, and table headers."
+          },
+          {
+            "slot": "text.muted",
+            "candidates": [
+              "--text-muted",
+              "--muted-foreground",
+              "--subtle",
+              "--color-subtle"
+            ],
+            "fallback": "var(--text-muted)",
+            "category": "color",
+            "description": "Low-emphasis labels, timestamps, and placeholders."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "border.strong",
+            "candidates": [
+              "--border-strong",
+              "--input",
+              "--ring",
+              "--border",
+              "--color-border-strong"
+            ],
+            "fallback": "var(--border-strong)",
+            "category": "color",
+            "description": "Higher-contrast borders for interactive inputs and hover edges."
+          },
+          {
+            "slot": "accent.primary",
+            "candidates": [
+              "--accent-primary",
+              "--primary",
+              "--color-primary",
+              "--accent",
+              "--brand"
+            ],
+            "fallback": "var(--accent-primary)",
+            "category": "color",
+            "description": "Primary interactive action fill and focus ring color."
+          },
+          {
+            "slot": "status.danger",
+            "candidates": [
+              "--status-danger",
+              "--destructive",
+              "--danger",
+              "--error",
+              "--color-destructive"
+            ],
+            "fallback": "var(--status-danger)",
+            "category": "color",
+            "description": "Error borders, destructive actions, and failure indicators."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "fgSlot": "text.primary",
+            "bgSlot": "bg.surface"
+          },
+          {
+            "fgSlot": "text.secondary",
+            "bgSlot": "bg.surface"
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Input",
+            "installCommand": "npx shadcn@latest add input",
+            "url": "https://ui.shadcn.com/docs/components/input"
+          },
+          {
+            "ecosystem": "origin-ui",
+            "name": "Origin UI comp-01",
+            "installCommand": "npx shadcn@latest add https://originui.com/r/comp-01.json",
+            "url": "https://originui.com/r/comp-01.json"
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: form input",
+            "installCommand": "npx @21st-dev/cli@latest find \"form input\"",
+            "url": "https://21st.dev/community/components?q=form%20input",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "import { useId, type InputHTMLAttributes } from \"react\";\n\nexport interface FormFieldProps extends InputHTMLAttributes<HTMLInputElement> {\n  label: string;\n  hint?: string;\n  error?: string;\n}\n\nexport function FormField({\n  label,\n  hint,\n  error,\n  id,\n  required = false,\n  disabled = false,\n  className = \"\",\n  ...props\n}: FormFieldProps) {\n  const generatedId = useId();\n  const inputId = id ?? generatedId;\n  const hintId = hint ? `${inputId}-hint` : undefined;\n  const errorId = error ? `${inputId}-error` : undefined;\n  const describedBy = [hintId, errorId].filter(Boolean).join(\" \") || undefined;\n\n  return (\n    <div className=\"flex flex-col gap-1.5\">\n      <label\n        htmlFor={inputId}\n        className=\"text-sm font-medium text-[{{text.primary}}]\"\n      >\n        {label}\n        {required && (\n          <span aria-hidden=\"true\" className=\"ml-0.5 text-[{{status.danger}}]\">\n            *\n          </span>\n        )}\n      </label>\n      <input\n        id={inputId}\n        required={required}\n        disabled={disabled}\n        aria-invalid={error ? true : undefined}\n        aria-describedby={describedBy}\n        className={`h-9 w-full rounded-[{{radius.md}}] border bg-[{{bg.surface}}] px-3 text-sm text-[{{text.primary}}] placeholder:text-[{{text.muted}}] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[{{accent.primary}}] disabled:cursor-not-allowed disabled:bg-[{{bg.elevated}}] disabled:opacity-60 ${error ? \"border-[{{status.danger}}]\" : \"border-[{{border.strong}}]\"} ${className}`}\n        {...props}\n      />\n      {hint && !error && (\n        <p id={hintId} className=\"text-xs text-[{{text.secondary}}]\">\n          {hint}\n        </p>\n      )}\n      {error && (\n        <p id={errorId} role=\"alert\" className=\"text-xs font-medium text-[{{status.danger}}]\">\n          {error}\n        </p>\n      )}\n    </div>\n  );\n}\n"
+      },
+      {
+        "id": "data-table",
+        "name": "Data Table",
+        "category": "data",
+        "description": "Responsive semantic table with sticky column headers, tabular numeric alignment, loading skeleton rows, empty state, and error feedback.",
+        "tags": [
+          "table",
+          "data",
+          "grid",
+          "rows",
+          "analytics",
+          "tabular"
+        ],
+        "useWhen": "Comparing structured records across multiple aligned columns.",
+        "avoidWhen": "Displaying fewer than 3 loosely related fields on narrow cards.",
+        "accessibilityNotes": [
+          "Use native <table>, <thead>, <tbody>, and scope='col' on header cells.",
+          "Wrap tables in overflow-x-auto to preserve mobile scrollability.",
+          "Apply tabular-nums to numeric columns for vertical scannability."
+        ],
+        "states": [
+          "default",
+          "loading",
+          "empty",
+          "error",
+          "hover"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "text.primary",
+            "candidates": [
+              "--text-primary",
+              "--foreground",
+              "--ink",
+              "--card-foreground",
+              "--color-foreground"
+            ],
+            "fallback": "var(--text-primary)",
+            "category": "color",
+            "description": "High-contrast primary copy and headings."
+          },
+          {
+            "slot": "text.secondary",
+            "candidates": [
+              "--text-secondary",
+              "--muted-foreground",
+              "--ink-secondary",
+              "--color-muted-foreground"
+            ],
+            "fallback": "var(--text-secondary)",
+            "category": "color",
+            "description": "Supporting body copy, metadata, and table headers."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "status.danger",
+            "candidates": [
+              "--status-danger",
+              "--destructive",
+              "--danger",
+              "--error",
+              "--color-destructive"
+            ],
+            "fallback": "var(--status-danger)",
+            "category": "color",
+            "description": "Error borders, destructive actions, and failure indicators."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "fgSlot": "text.primary",
+            "bgSlot": "bg.surface"
+          },
+          {
+            "fgSlot": "text.secondary",
+            "bgSlot": "bg.elevated"
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Table",
+            "installCommand": "npx shadcn@latest add table",
+            "url": "https://ui.shadcn.com/docs/components/table"
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: data table",
+            "installCommand": "npx @21st-dev/cli@latest find \"data table\"",
+            "url": "https://21st.dev/community/components?q=data%20table",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "import type { ReactNode } from \"react\";\n\nexport interface DataTableColumn<T> {\n  key: keyof T & string;\n  header: string;\n  align?: \"left\" | \"right\";\n  render?: (row: T) => ReactNode;\n}\n\nexport interface DataTableProps<T extends { id: string }> {\n  columns: DataTableColumn<T>[];\n  rows: T[];\n  isLoading?: boolean;\n  error?: string | null;\n  emptyMessage?: string;\n}\n\nexport function DataTable<T extends { id: string }>({\n  columns,\n  rows,\n  isLoading = false,\n  error = null,\n  emptyMessage = \"No matching records found.\",\n}: DataTableProps<T>) {\n  if (error) {\n    return (\n      <div\n        role=\"alert\"\n        className=\"rounded-[{{radius.md}}] border border-[{{status.danger}}] bg-[{{bg.surface}}] p-4 text-sm text-[{{status.danger}}]\"\n      >\n        {error}\n      </div>\n    );\n  }\n\n  return (\n    <div className=\"overflow-x-auto rounded-[{{radius.md}}] border border-[{{border.subtle}}] bg-[{{bg.surface}}]\">\n      <table className=\"w-full border-collapse text-left text-sm\">\n        <thead className=\"border-b border-[{{border.subtle}}] bg-[{{bg.elevated}}]\">\n          <tr>\n            {columns.map((col) => (\n              <th\n                key={col.key}\n                scope=\"col\"\n                className={`px-4 py-2.5 text-xs font-medium uppercase tracking-wide text-[{{text.secondary}}] ${col.align === \"right\" ? \"text-right\" : \"text-left\"}`}\n              >\n                {col.header}\n              </th>\n            ))}\n          </tr>\n        </thead>\n        <tbody className=\"divide-y divide-[{{border.subtle}}]\">\n          {isLoading ? (\n            Array.from({ length: 4 }).map((_, i) => (\n              <tr key={`skeleton-${i}`} aria-busy=\"true\">\n                {columns.map((col) => (\n                  <td key={col.key} className=\"px-4 py-3\">\n                    <div className=\"h-4 w-3/4 animate-pulse motion-reduce:animate-none rounded-[{{radius.md}}] bg-[{{bg.elevated}}]\" />\n                  </td>\n                ))}\n              </tr>\n            ))\n          ) : rows.length === 0 ? (\n            <tr>\n              <td\n                colSpan={columns.length}\n                className=\"px-4 py-10 text-center text-sm text-[{{text.secondary}}]\"\n              >\n                {emptyMessage}\n              </td>\n            </tr>\n          ) : (\n            rows.map((row) => (\n              <tr key={row.id} className=\"transition-colors hover:bg-[{{bg.elevated}}]\">\n                {columns.map((col) => (\n                  <td\n                    key={col.key}\n                    className={`px-4 py-3 text-[{{text.primary}}] ${col.align === \"right\" ? \"text-right tabular-nums\" : \"text-left\"}`}\n                  >\n                    {col.render ? col.render(row) : String(row[col.key] ?? \"\")}\n                  </td>\n                ))}\n              </tr>\n            ))\n          )}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n"
+      },
+      {
+        "id": "command-palette",
+        "name": "Command Palette",
+        "category": "navigation",
+        "description": "Keyboard-first quick switcher modal with search input, listbox navigation, Escape dismiss, and empty state.",
+        "tags": [
+          "command",
+          "palette",
+          "search",
+          "cmdk",
+          "keyboard",
+          "quick-switch"
+        ],
+        "useWhen": "Power-user navigation and action execution across large apps.",
+        "avoidWhen": "Simple single-page tools with fewer than 5 actions.",
+        "accessibilityNotes": [
+          "Render container as role='dialog' aria-modal='true' with a descriptive aria-label.",
+          "Bind input to listbox options with role='listbox' and role='option'.",
+          "Support ArrowDown, ArrowUp, Enter, and Escape keyboard handling."
+        ],
+        "states": [
+          "open",
+          "closed",
+          "filtered",
+          "active-option",
+          "empty"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "bg.canvas",
+            "candidates": [
+              "--bg-canvas",
+              "--background",
+              "--canvas",
+              "--color-background",
+              "--color-canvas"
+            ],
+            "fallback": "var(--bg-canvas)",
+            "category": "color",
+            "description": "Page background surface behind cards and panels."
+          },
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "text.primary",
+            "candidates": [
+              "--text-primary",
+              "--foreground",
+              "--ink",
+              "--card-foreground",
+              "--color-foreground"
+            ],
+            "fallback": "var(--text-primary)",
+            "category": "color",
+            "description": "High-contrast primary copy and headings."
+          },
+          {
+            "slot": "text.secondary",
+            "candidates": [
+              "--text-secondary",
+              "--muted-foreground",
+              "--ink-secondary",
+              "--color-muted-foreground"
+            ],
+            "fallback": "var(--text-secondary)",
+            "category": "color",
+            "description": "Supporting body copy, metadata, and table headers."
+          },
+          {
+            "slot": "text.muted",
+            "candidates": [
+              "--text-muted",
+              "--muted-foreground",
+              "--subtle",
+              "--color-subtle"
+            ],
+            "fallback": "var(--text-muted)",
+            "category": "color",
+            "description": "Low-emphasis labels, timestamps, and placeholders."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "border.strong",
+            "candidates": [
+              "--border-strong",
+              "--input",
+              "--ring",
+              "--border",
+              "--color-border-strong"
+            ],
+            "fallback": "var(--border-strong)",
+            "category": "color",
+            "description": "Higher-contrast borders for interactive inputs and hover edges."
+          },
+          {
+            "slot": "accent.primary",
+            "candidates": [
+              "--accent-primary",
+              "--primary",
+              "--color-primary",
+              "--accent",
+              "--brand"
+            ],
+            "fallback": "var(--accent-primary)",
+            "category": "color",
+            "description": "Primary interactive action fill and focus ring color."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "fgSlot": "text.primary",
+            "bgSlot": "bg.surface"
+          },
+          {
+            "fgSlot": "text.secondary",
+            "bgSlot": "bg.surface"
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Command",
+            "installCommand": "npx shadcn@latest add command",
+            "url": "https://ui.shadcn.com/docs/components/command"
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: command palette",
+            "installCommand": "npx @21st-dev/cli@latest find \"command palette\"",
+            "url": "https://21st.dev/community/components?q=command%20palette",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "import { useEffect, useState } from \"react\";\n\nexport interface CommandItem {\n  id: string;\n  label: string;\n  group?: string;\n  shortcut?: string;\n  onSelect: () => void;\n}\n\nexport interface CommandPaletteProps {\n  open: boolean;\n  items: CommandItem[];\n  onClose: () => void;\n  placeholder?: string;\n}\n\nexport function CommandPalette({\n  open,\n  items,\n  onClose,\n  placeholder = \"Search commands...\",\n}: CommandPaletteProps) {\n  const [query, setQuery] = useState(\"\");\n  const [activeIndex, setActiveIndex] = useState(0);\n\n  const filtered = items.filter((item) =>\n    item.label.toLowerCase().includes(query.trim().toLowerCase()),\n  );\n\n  useEffect(() => {\n    if (!open) return;\n    setQuery(\"\");\n    setActiveIndex(0);\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") onClose();\n    };\n    window.addEventListener(\"keydown\", onKeyDown);\n    return () => window.removeEventListener(\"keydown\", onKeyDown);\n  }, [open, onClose]);\n\n  if (!open) return null;\n\n  return (\n    <div\n      className=\"fixed inset-0 z-50 flex items-start justify-center bg-[{{bg.canvas}}]/80 px-4 pt-24 backdrop-blur-sm\"\n      onClick={onClose}\n    >\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-label=\"Command palette\"\n        className=\"w-full max-w-lg overflow-hidden rounded-[{{radius.md}}] border border-[{{border.strong}}] bg-[{{bg.surface}}] shadow-xl\"\n        onClick={(e) => e.stopPropagation()}\n      >\n        <input\n          type=\"search\"\n          autoFocus\n          value={query}\n          onChange={(e) => {\n            setQuery(e.target.value);\n            setActiveIndex(0);\n          }}\n          onKeyDown={(e) => {\n            if (e.key === \"ArrowDown\" && filtered.length > 0) {\n              e.preventDefault();\n              setActiveIndex((prev) => (prev + 1) % filtered.length);\n            } else if (e.key === \"ArrowUp\" && filtered.length > 0) {\n              e.preventDefault();\n              setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);\n            } else if (e.key === \"Enter\" && filtered[activeIndex]) {\n              filtered[activeIndex].onSelect();\n              onClose();\n            }\n          }}\n          placeholder={placeholder}\n          aria-label=\"Filter commands\"\n          className=\"h-12 w-full border-b border-[{{border.subtle}}] bg-transparent px-4 text-sm text-[{{text.primary}}] placeholder:text-[{{text.muted}}] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[{{accent.primary}}]\"\n        />\n        <ul role=\"listbox\" aria-label=\"Commands\" className=\"max-h-72 overflow-y-auto p-1.5\">\n          {filtered.length === 0 ? (\n            <li className=\"px-3 py-8 text-center text-sm text-[{{text.secondary}}]\">\n              No matching commands.\n            </li>\n          ) : (\n            filtered.map((item, idx) => (\n              <li key={item.id} role=\"option\" aria-selected={idx === activeIndex}>\n                <button\n                  type=\"button\"\n                  onMouseEnter={() => setActiveIndex(idx)}\n                  onClick={() => {\n                    item.onSelect();\n                    onClose();\n                  }}\n                  className={`flex w-full items-center justify-between rounded-[{{radius.md}}] px-3 py-2 text-left text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[{{accent.primary}}] ${idx === activeIndex ? \"bg-[{{bg.elevated}}] text-[{{text.primary}}]\" : \"text-[{{text.secondary}}]\"}`}\n                >\n                  <span>{item.label}</span>\n                  {item.shortcut && (\n                    <kbd className=\"rounded-[{{radius.md}}] border border-[{{border.subtle}}] px-1.5 py-0.5 font-mono text-xs text-[{{text.muted}}]\">\n                      {item.shortcut}\n                    </kbd>\n                  )}\n                </button>\n              </li>\n            ))\n          )}\n        </ul>\n      </div>\n    </div>\n  );\n}\n"
+      },
+      {
+        "id": "empty-state",
+        "name": "Empty State",
+        "category": "feedback",
+        "description": "Calm, actionable zero-data panel explaining why a list or view is empty and offering one clear primary recovery action.",
+        "tags": [
+          "empty",
+          "zero-data",
+          "onboarding",
+          "blank",
+          "placeholder"
+        ],
+        "useWhen": "A collection, search result, or filtered table currently has zero records.",
+        "avoidWhen": "The request is still loading or failed with an error (show skeleton or error card).",
+        "accessibilityNotes": [
+          "Use semantic heading hierarchy appropriate to the surrounding view.",
+          "Keep the primary CTA button clearly labeled with the resulting action."
+        ],
+        "states": [
+          "default",
+          "with-action"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "text.primary",
+            "candidates": [
+              "--text-primary",
+              "--foreground",
+              "--ink",
+              "--card-foreground",
+              "--color-foreground"
+            ],
+            "fallback": "var(--text-primary)",
+            "category": "color",
+            "description": "High-contrast primary copy and headings."
+          },
+          {
+            "slot": "text.secondary",
+            "candidates": [
+              "--text-secondary",
+              "--muted-foreground",
+              "--ink-secondary",
+              "--color-muted-foreground"
+            ],
+            "fallback": "var(--text-secondary)",
+            "category": "color",
+            "description": "Supporting body copy, metadata, and table headers."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "accent.primary",
+            "candidates": [
+              "--accent-primary",
+              "--primary",
+              "--color-primary",
+              "--accent",
+              "--brand"
+            ],
+            "fallback": "var(--accent-primary)",
+            "category": "color",
+            "description": "Primary interactive action fill and focus ring color."
+          },
+          {
+            "slot": "accent.ink",
+            "candidates": [
+              "--accent-ink",
+              "--primary-foreground",
+              "--color-primary-foreground",
+              "--accent-foreground"
+            ],
+            "fallback": "var(--accent-ink)",
+            "category": "color",
+            "description": "Readable foreground text placed on top of accent.primary."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "fgSlot": "text.primary",
+            "bgSlot": "bg.surface"
+          },
+          {
+            "fgSlot": "text.secondary",
+            "bgSlot": "bg.surface"
+          },
+          {
+            "fgSlot": "accent.ink",
+            "bgSlot": "accent.primary"
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Card",
+            "installCommand": "npx shadcn@latest add card",
+            "url": "https://ui.shadcn.com/docs/components/card"
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: empty state",
+            "installCommand": "npx @21st-dev/cli@latest find \"empty state\"",
+            "url": "https://21st.dev/community/components?q=empty%20state",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "import type { ReactNode } from \"react\";\n\nexport interface EmptyStateProps {\n  title: string;\n  description: string;\n  icon?: ReactNode;\n  actionLabel?: string;\n  onAction?: () => void;\n}\n\nexport function EmptyState({\n  title,\n  description,\n  icon,\n  actionLabel,\n  onAction,\n}: EmptyStateProps) {\n  return (\n    <section\n      aria-label={title}\n      className=\"flex flex-col items-center justify-center rounded-[{{radius.md}}] border border-dashed border-[{{border.subtle}}] bg-[{{bg.surface}}] px-6 py-12 text-center\"\n    >\n      {icon && (\n        <div\n          aria-hidden=\"true\"\n          className=\"mb-4 flex h-10 w-10 items-center justify-center rounded-[{{radius.md}}] bg-[{{bg.elevated}}] text-[{{text.secondary}}]\"\n        >\n          {icon}\n        </div>\n      )}\n      <h3 className=\"text-base font-semibold text-[{{text.primary}}]\">{title}</h3>\n      <p className=\"mt-1.5 max-w-sm text-sm text-[{{text.secondary}}]\">{description}</p>\n      {actionLabel && onAction && (\n        <button\n          type=\"button\"\n          onClick={onAction}\n          className=\"mt-5 inline-flex h-9 items-center justify-center rounded-[{{radius.md}}] bg-[{{accent.primary}}] px-4 text-sm font-medium text-[{{accent.ink}}] transition-opacity hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-[{{accent.primary}}] focus-visible:ring-offset-2 focus-visible:ring-offset-[{{bg.surface}}]\"\n        >\n          {actionLabel}\n        </button>\n      )}\n    </section>\n  );\n}\n"
+      },
+      {
+        "id": "error-card",
+        "name": "Error Card",
+        "category": "feedback",
+        "description": "Actionable error boundary or request failure card with role='alert', concise diagnostic detail, and retry trigger.",
+        "tags": [
+          "error",
+          "alert",
+          "failure",
+          "retry",
+          "boundary"
+        ],
+        "useWhen": "Recoverable data fetching failures, permission denials, or section error boundaries.",
+        "avoidWhen": "Transient inline form validation errors (render directly under the field).",
+        "accessibilityNotes": [
+          "Use role='alert' so screen readers announce the failure promptly.",
+          "Avoid exposing raw stack traces to end users; keep technical codes optional."
+        ],
+        "states": [
+          "default",
+          "retrying"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "text.primary",
+            "candidates": [
+              "--text-primary",
+              "--foreground",
+              "--ink",
+              "--card-foreground",
+              "--color-foreground"
+            ],
+            "fallback": "var(--text-primary)",
+            "category": "color",
+            "description": "High-contrast primary copy and headings."
+          },
+          {
+            "slot": "text.secondary",
+            "candidates": [
+              "--text-secondary",
+              "--muted-foreground",
+              "--ink-secondary",
+              "--color-muted-foreground"
+            ],
+            "fallback": "var(--text-secondary)",
+            "category": "color",
+            "description": "Supporting body copy, metadata, and table headers."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "status.danger",
+            "candidates": [
+              "--status-danger",
+              "--destructive",
+              "--danger",
+              "--error",
+              "--color-destructive"
+            ],
+            "fallback": "var(--status-danger)",
+            "category": "color",
+            "description": "Error borders, destructive actions, and failure indicators."
+          },
+          {
+            "slot": "accent.primary",
+            "candidates": [
+              "--accent-primary",
+              "--primary",
+              "--color-primary",
+              "--accent",
+              "--brand"
+            ],
+            "fallback": "var(--accent-primary)",
+            "category": "color",
+            "description": "Primary interactive action fill and focus ring color."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "fgSlot": "text.primary",
+            "bgSlot": "bg.surface"
+          },
+          {
+            "fgSlot": "text.secondary",
+            "bgSlot": "bg.surface"
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Card",
+            "installCommand": "npx shadcn@latest add card",
+            "url": "https://ui.shadcn.com/docs/components/card"
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: error card",
+            "installCommand": "npx @21st-dev/cli@latest find \"error card\"",
+            "url": "https://21st.dev/community/components?q=error%20card",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "export interface ErrorCardProps {\n  title?: string;\n  message: string;\n  detail?: string;\n  isRetrying?: boolean;\n  onRetry?: () => void;\n}\n\nexport function ErrorCard({\n  title = \"Unable to load data\",\n  message,\n  detail,\n  isRetrying = false,\n  onRetry,\n}: ErrorCardProps) {\n  return (\n    <div\n      role=\"alert\"\n      className=\"flex flex-col gap-3 rounded-[{{radius.md}}] border border-[{{status.danger}}] bg-[{{bg.surface}}] p-5\"\n    >\n      <div className=\"space-y-1\">\n        <h3 className=\"text-sm font-semibold text-[{{text.primary}}]\">{title}</h3>\n        <p className=\"text-sm text-[{{text.secondary}}]\">{message}</p>\n        {detail && (\n          <code className=\"block rounded-[{{radius.md}}] bg-[{{bg.elevated}}] px-2.5 py-1.5 font-mono text-xs text-[{{text.secondary}}]\">\n            {detail}\n          </code>\n        )}\n      </div>\n      {onRetry && (\n        <div>\n          <button\n            type=\"button\"\n            disabled={isRetrying}\n            aria-busy={isRetrying || undefined}\n            onClick={onRetry}\n            className=\"inline-flex h-8 items-center justify-center rounded-[{{radius.md}}] border border-[{{border.subtle}}] bg-[{{bg.elevated}}] px-3 text-xs font-medium text-[{{text.primary}}] transition-colors hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-[{{accent.primary}}] disabled:cursor-not-allowed disabled:opacity-50\"\n          >\n            {isRetrying ? \"Retrying...\" : \"Try again\"}\n          </button>\n        </div>\n      )}\n    </div>\n  );\n}\n"
+      },
+      {
+        "id": "dialog",
+        "name": "Dialog",
+        "category": "overlay",
+        "description": "Accessible modal dialog with backdrop overlay, aria-labelledby title, close button with aria-label, Escape dismiss, and footer actions.",
+        "tags": [
+          "modal",
+          "dialog",
+          "overlay",
+          "confirm",
+          "sheet"
+        ],
+        "useWhen": "Focused confirmations, destructive action checks, or short creation flows.",
+        "avoidWhen": "Long multi-step workflows that deserve a dedicated route.",
+        "accessibilityNotes": [
+          "Use role='dialog', aria-modal='true', and aria-labelledby pointing to the heading.",
+          "Dismiss on Escape and restore focus to the trigger element when closing.",
+          "Provide an accessible aria-label on the close icon button."
+        ],
+        "states": [
+          "open",
+          "closed",
+          "focus-visible"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "bg.canvas",
+            "candidates": [
+              "--bg-canvas",
+              "--background",
+              "--canvas",
+              "--color-background",
+              "--color-canvas"
+            ],
+            "fallback": "var(--bg-canvas)",
+            "category": "color",
+            "description": "Page background surface behind cards and panels."
+          },
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "text.primary",
+            "candidates": [
+              "--text-primary",
+              "--foreground",
+              "--ink",
+              "--card-foreground",
+              "--color-foreground"
+            ],
+            "fallback": "var(--text-primary)",
+            "category": "color",
+            "description": "High-contrast primary copy and headings."
+          },
+          {
+            "slot": "text.secondary",
+            "candidates": [
+              "--text-secondary",
+              "--muted-foreground",
+              "--ink-secondary",
+              "--color-muted-foreground"
+            ],
+            "fallback": "var(--text-secondary)",
+            "category": "color",
+            "description": "Supporting body copy, metadata, and table headers."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "border.strong",
+            "candidates": [
+              "--border-strong",
+              "--input",
+              "--ring",
+              "--border",
+              "--color-border-strong"
+            ],
+            "fallback": "var(--border-strong)",
+            "category": "color",
+            "description": "Higher-contrast borders for interactive inputs and hover edges."
+          },
+          {
+            "slot": "accent.primary",
+            "candidates": [
+              "--accent-primary",
+              "--primary",
+              "--color-primary",
+              "--accent",
+              "--brand"
+            ],
+            "fallback": "var(--accent-primary)",
+            "category": "color",
+            "description": "Primary interactive action fill and focus ring color."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "fgSlot": "text.primary",
+            "bgSlot": "bg.surface"
+          },
+          {
+            "fgSlot": "text.secondary",
+            "bgSlot": "bg.surface"
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Dialog",
+            "installCommand": "npx shadcn@latest add dialog",
+            "url": "https://ui.shadcn.com/docs/components/dialog"
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: dialog modal",
+            "installCommand": "npx @21st-dev/cli@latest find \"dialog modal\"",
+            "url": "https://21st.dev/community/components?q=dialog%20modal",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "import { useEffect, useId, type ReactNode } from \"react\";\n\nexport interface DialogProps {\n  open: boolean;\n  title: string;\n  description?: string;\n  onClose: () => void;\n  children: ReactNode;\n  footer?: ReactNode;\n}\n\nexport function Dialog({\n  open,\n  title,\n  description,\n  onClose,\n  children,\n  footer,\n}: DialogProps) {\n  const titleId = useId();\n  const descId = useId();\n\n  useEffect(() => {\n    if (!open) return;\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") onClose();\n    };\n    window.addEventListener(\"keydown\", onKeyDown);\n    return () => window.removeEventListener(\"keydown\", onKeyDown);\n  }, [open, onClose]);\n\n  if (!open) return null;\n\n  return (\n    <div\n      className=\"fixed inset-0 z-50 flex items-center justify-center bg-[{{bg.canvas}}]/80 p-4 backdrop-blur-sm\"\n      onClick={onClose}\n    >\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-labelledby={titleId}\n        aria-describedby={description ? descId : undefined}\n        className=\"w-full max-w-md rounded-[{{radius.md}}] border border-[{{border.strong}}] bg-[{{bg.surface}}] p-6 shadow-xl\"\n        onClick={(e) => e.stopPropagation()}\n      >\n        <div className=\"flex items-start justify-between gap-4\">\n          <div className=\"space-y-1\">\n            <h2 id={titleId} className=\"text-base font-semibold text-[{{text.primary}}]\">\n              {title}\n            </h2>\n            {description && (\n              <p id={descId} className=\"text-sm text-[{{text.secondary}}]\">\n                {description}\n              </p>\n            )}\n          </div>\n          <button\n            type=\"button\"\n            aria-label=\"Close dialog\"\n            onClick={onClose}\n            className=\"inline-flex h-8 w-8 items-center justify-center rounded-[{{radius.md}}] text-[{{text.secondary}}] transition-colors hover:bg-[{{bg.elevated}}] hover:text-[{{text.primary}}] outline-none focus-visible:ring-2 focus-visible:ring-[{{accent.primary}}]\"\n          >\n            <svg viewBox=\"0 0 16 16\" className=\"h-4 w-4\" aria-hidden=\"true\">\n              <path\n                d=\"M4 4l8 8M12 4l-8 8\"\n                stroke=\"currentColor\"\n                strokeWidth=\"1.5\"\n                strokeLinecap=\"round\"\n              />\n            </svg>\n          </button>\n        </div>\n        <div className=\"mt-4 text-sm text-[{{text.primary}}]\">{children}</div>\n        {footer && (\n          <div className=\"mt-6 flex items-center justify-end gap-2 border-t border-[{{border.subtle}}] pt-4\">\n            {footer}\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n"
+      },
+      {
+        "id": "stats-card",
+        "name": "Stats Card",
+        "category": "data",
+        "description": "Metric tile with semantic label, tabular-nums value, optional delta tone (positive/negative/neutral), and skeleton loading state.",
+        "tags": [
+          "stats",
+          "kpi",
+          "metric",
+          "card",
+          "dashboard",
+          "analytics"
+        ],
+        "useWhen": "Summarizing single key performance indicators in a dashboard grid.",
+        "avoidWhen": "Showing dense time-series trends without a companion chart.",
+        "accessibilityNotes": [
+          "Render numbers with tabular-nums to prevent layout shift during updates.",
+          "Do not rely on color alone for deltas; include explicit +/- prefix or label."
+        ],
+        "states": [
+          "default",
+          "loading",
+          "positive-delta",
+          "negative-delta"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "text.primary",
+            "candidates": [
+              "--text-primary",
+              "--foreground",
+              "--ink",
+              "--card-foreground",
+              "--color-foreground"
+            ],
+            "fallback": "var(--text-primary)",
+            "category": "color",
+            "description": "High-contrast primary copy and headings."
+          },
+          {
+            "slot": "text.secondary",
+            "candidates": [
+              "--text-secondary",
+              "--muted-foreground",
+              "--ink-secondary",
+              "--color-muted-foreground"
+            ],
+            "fallback": "var(--text-secondary)",
+            "category": "color",
+            "description": "Supporting body copy, metadata, and table headers."
+          },
+          {
+            "slot": "text.muted",
+            "candidates": [
+              "--text-muted",
+              "--muted-foreground",
+              "--subtle",
+              "--color-subtle"
+            ],
+            "fallback": "var(--text-muted)",
+            "category": "color",
+            "description": "Low-emphasis labels, timestamps, and placeholders."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "status.ok",
+            "candidates": [
+              "--status-ok",
+              "--success",
+              "--ok",
+              "--positive",
+              "--color-success"
+            ],
+            "fallback": "var(--status-ok)",
+            "category": "color",
+            "description": "Positive deltas, confirmations, and healthy state indicators."
+          },
+          {
+            "slot": "status.danger",
+            "candidates": [
+              "--status-danger",
+              "--destructive",
+              "--danger",
+              "--error",
+              "--color-destructive"
+            ],
+            "fallback": "var(--status-danger)",
+            "category": "color",
+            "description": "Error borders, destructive actions, and failure indicators."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "fgSlot": "text.primary",
+            "bgSlot": "bg.surface"
+          },
+          {
+            "fgSlot": "text.secondary",
+            "bgSlot": "bg.surface"
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Card",
+            "installCommand": "npx shadcn@latest add card",
+            "url": "https://ui.shadcn.com/docs/components/card"
+          },
+          {
+            "ecosystem": "magic-ui",
+            "name": "Magic UI Magic Card",
+            "installCommand": "npx shadcn@latest add https://magicui.design/r/magic-card.json",
+            "url": "https://magicui.design/r/magic-card.json",
+            "note": "Optional subtle spotlight enhancement for marketing dashboards."
+          },
+          {
+            "ecosystem": "react-bits",
+            "name": "React Bits SpotlightCard",
+            "installCommand": "npx shadcn@latest add https://reactbits.dev/r/SpotlightCard-JS-TW.json",
+            "url": "https://reactbits.dev/r/SpotlightCard-JS-TW.json",
+            "note": "Optional pointer-reactive card surface."
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: stats card",
+            "installCommand": "npx @21st-dev/cli@latest find \"stats card\"",
+            "url": "https://21st.dev/community/components?q=stats%20card",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "export interface StatsCardProps {\n  label: string;\n  value: string | number;\n  delta?: string;\n  deltaTone?: \"positive\" | \"negative\" | \"neutral\";\n  hint?: string;\n  isLoading?: boolean;\n}\n\nconst DELTA_CLASSES: Record<NonNullable<StatsCardProps[\"deltaTone\"]>, string> = {\n  positive: \"text-[{{status.ok}}]\",\n  negative: \"text-[{{status.danger}}]\",\n  neutral: \"text-[{{text.secondary}}]\",\n};\n\nexport function StatsCard({\n  label,\n  value,\n  delta,\n  deltaTone = \"neutral\",\n  hint,\n  isLoading = false,\n}: StatsCardProps) {\n  return (\n    <article className=\"flex flex-col gap-2 rounded-[{{radius.md}}] border border-[{{border.subtle}}] bg-[{{bg.surface}}] p-5\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-xs font-medium uppercase tracking-wide text-[{{text.secondary}}]\">\n          {label}\n        </span>\n        {delta && !isLoading && (\n          <span className={`text-xs font-medium tabular-nums ${DELTA_CLASSES[deltaTone]}`}>\n            {delta}\n          </span>\n        )}\n      </div>\n      {isLoading ? (\n        <div\n          aria-busy=\"true\"\n          className=\"h-8 w-28 animate-pulse motion-reduce:animate-none rounded-[{{radius.md}}] bg-[{{bg.elevated}}]\"\n        />\n      ) : (\n        <p className=\"text-2xl font-semibold tracking-tight tabular-nums text-[{{text.primary}}]\">\n          {value}\n        </p>\n      )}\n      {hint && <p className=\"text-xs text-[{{text.muted}}]\">{hint}</p>}\n    </article>\n  );\n}\n"
+      },
+      {
+        "id": "tabs",
+        "name": "Tabs",
+        "category": "navigation",
+        "description": "Horizontal tablist with keyboard arrow navigation, aria-selected state, focus-visible ring, and associated tabpanel container.",
+        "tags": [
+          "tabs",
+          "navigation",
+          "segmented",
+          "panel",
+          "switcher"
+        ],
+        "useWhen": "Switching between 2 to 6 closely related views on the same resource.",
+        "avoidWhen": "Primary app navigation across unrelated sections (use a sidebar or top nav).",
+        "accessibilityNotes": [
+          "Implement role='tablist', role='tab', role='tabpanel', aria-selected, and aria-controls.",
+          "Support ArrowLeft/ArrowRight focus movement with roving tabIndex."
+        ],
+        "states": [
+          "default",
+          "selected",
+          "focus-visible",
+          "disabled"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "text.primary",
+            "candidates": [
+              "--text-primary",
+              "--foreground",
+              "--ink",
+              "--card-foreground",
+              "--color-foreground"
+            ],
+            "fallback": "var(--text-primary)",
+            "category": "color",
+            "description": "High-contrast primary copy and headings."
+          },
+          {
+            "slot": "text.secondary",
+            "candidates": [
+              "--text-secondary",
+              "--muted-foreground",
+              "--ink-secondary",
+              "--color-muted-foreground"
+            ],
+            "fallback": "var(--text-secondary)",
+            "category": "color",
+            "description": "Supporting body copy, metadata, and table headers."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "accent.primary",
+            "candidates": [
+              "--accent-primary",
+              "--primary",
+              "--color-primary",
+              "--accent",
+              "--brand"
+            ],
+            "fallback": "var(--accent-primary)",
+            "category": "color",
+            "description": "Primary interactive action fill and focus ring color."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "fgSlot": "text.primary",
+            "bgSlot": "bg.surface"
+          },
+          {
+            "fgSlot": "text.secondary",
+            "bgSlot": "bg.elevated"
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Tabs",
+            "installCommand": "npx shadcn@latest add tabs",
+            "url": "https://ui.shadcn.com/docs/components/tabs"
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: tabs",
+            "installCommand": "npx @21st-dev/cli@latest find \"tabs\"",
+            "url": "https://21st.dev/community/components?q=tabs",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "import { useId, type ReactNode } from \"react\";\n\nexport interface TabItem {\n  id: string;\n  label: string;\n  disabled?: boolean;\n  content: ReactNode;\n}\n\nexport interface TabsProps {\n  items: TabItem[];\n  activeId: string;\n  onChange: (id: string) => void;\n  ariaLabel?: string;\n}\n\nexport function Tabs({\n  items,\n  activeId,\n  onChange,\n  ariaLabel = \"Sections\",\n}: TabsProps) {\n  const baseId = useId();\n  const activeItem = items.find((item) => item.id === activeId) ?? items[0];\n\n  if (items.length === 0) return null;\n\n  const handleKeyDown = (index: number, key: string) => {\n    const enabled = items.filter((item) => !item.disabled);\n    if (enabled.length === 0) return;\n    const current = items[index];\n    if (!current) return;\n    const enabledPos = enabled.findIndex((item) => item.id === current.id);\n    if (key === \"ArrowRight\") {\n      const next = enabled[(enabledPos + 1) % enabled.length];\n      if (next) onChange(next.id);\n    } else if (key === \"ArrowLeft\") {\n      const prev = enabled[(enabledPos - 1 + enabled.length) % enabled.length];\n      if (prev) onChange(prev.id);\n    }\n  };\n\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div\n        role=\"tablist\"\n        aria-label={ariaLabel}\n        className=\"inline-flex w-fit items-center gap-1 rounded-[{{radius.md}}] border border-[{{border.subtle}}] bg-[{{bg.elevated}}] p-1\"\n      >\n        {items.map((item, idx) => {\n          const selected = activeItem?.id === item.id;\n          return (\n            <button\n              key={item.id}\n              id={`${baseId}-tab-${item.id}`}\n              type=\"button\"\n              role=\"tab\"\n              aria-selected={selected}\n              aria-controls={`${baseId}-panel-${item.id}`}\n              tabIndex={selected ? 0 : -1}\n              disabled={item.disabled}\n              onClick={() => onChange(item.id)}\n              onKeyDown={(e) => handleKeyDown(idx, e.key)}\n              className={`rounded-[{{radius.md}}] px-3 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[{{accent.primary}}] disabled:cursor-not-allowed disabled:opacity-50 ${selected ? \"bg-[{{bg.surface}}] text-[{{text.primary}}] shadow-sm\" : \"text-[{{text.secondary}}] hover:text-[{{text.primary}}]\"}`}\n            >\n              {item.label}\n            </button>\n          );\n        })}\n      </div>\n      {activeItem && (\n        <div\n          id={`${baseId}-panel-${activeItem.id}`}\n          role=\"tabpanel\"\n          aria-labelledby={`${baseId}-tab-${activeItem.id}`}\n        >\n          {activeItem.content}\n        </div>\n      )}\n    </div>\n  );\n}\n"
+      },
+      {
+        "id": "skeleton-loader",
+        "name": "Skeleton Loader",
+        "category": "feedback",
+        "description": "Reduced-motion-safe placeholder skeleton block and card stack for async content loading without layout shift.",
+        "tags": [
+          "skeleton",
+          "loading",
+          "placeholder",
+          "shimmer",
+          "pulse"
+        ],
+        "useWhen": "Initial data loads where the target layout shape is predictable.",
+        "avoidWhen": "Short inline button submissions (use an inline spinner instead).",
+        "accessibilityNotes": [
+          "Wrap skeleton regions with aria-busy='true' and an sr-only status label.",
+          "Disable pulse animation under prefers-reduced-motion via motion-reduce:animate-none."
+        ],
+        "states": [
+          "loading"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Skeleton",
+            "installCommand": "npx shadcn@latest add skeleton",
+            "url": "https://ui.shadcn.com/docs/components/skeleton"
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: skeleton loader",
+            "installCommand": "npx @21st-dev/cli@latest find \"skeleton loader\"",
+            "url": "https://21st.dev/community/components?q=skeleton%20loader",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "export interface SkeletonLoaderProps {\n  lines?: number;\n  label?: string;\n  showHeader?: boolean;\n}\n\nexport function SkeletonLoader({\n  lines = 3,\n  label = \"Loading content\",\n  showHeader = true,\n}: SkeletonLoaderProps) {\n  return (\n    <div\n      role=\"status\"\n      aria-busy=\"true\"\n      aria-label={label}\n      className=\"flex flex-col gap-3 rounded-[{{radius.md}}] border border-[{{border.subtle}}] bg-[{{bg.surface}}] p-5\"\n    >\n      <span className=\"sr-only\">{label}</span>\n      {showHeader && (\n        <div className=\"h-5 w-1/3 animate-pulse motion-reduce:animate-none rounded-[{{radius.md}}] bg-[{{bg.elevated}}]\" />\n      )}\n      {Array.from({ length: lines }).map((_, idx) => (\n        <div\n          key={idx}\n          className={`h-4 animate-pulse motion-reduce:animate-none rounded-[{{radius.md}}] bg-[{{bg.elevated}}] ${idx === lines - 1 ? \"w-2/3\" : \"w-full\"}`}\n        />\n      ))}\n    </div>\n  );\n}\n"
+      },
+      {
+        "id": "filter-toolbar",
+        "name": "Filter Toolbar",
+        "category": "layout",
+        "description": "Compact toolbar uniting search input, status select filter, result count, and clear-filters control above tables or grids.",
+        "tags": [
+          "filter",
+          "toolbar",
+          "search",
+          "select",
+          "table-header"
+        ],
+        "useWhen": "Scoping lists, logs, or data tables by keyword and categorical facet.",
+        "avoidWhen": "Complex query builders needing nested AND/OR rule groups.",
+        "accessibilityNotes": [
+          "Provide explicit aria-label on search and select controls when labels are visually compact.",
+          "Display live result counts using tabular-nums and aria-live='polite'."
+        ],
+        "states": [
+          "default",
+          "filtered",
+          "focus-visible"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "text.primary",
+            "candidates": [
+              "--text-primary",
+              "--foreground",
+              "--ink",
+              "--card-foreground",
+              "--color-foreground"
+            ],
+            "fallback": "var(--text-primary)",
+            "category": "color",
+            "description": "High-contrast primary copy and headings."
+          },
+          {
+            "slot": "text.secondary",
+            "candidates": [
+              "--text-secondary",
+              "--muted-foreground",
+              "--ink-secondary",
+              "--color-muted-foreground"
+            ],
+            "fallback": "var(--text-secondary)",
+            "category": "color",
+            "description": "Supporting body copy, metadata, and table headers."
+          },
+          {
+            "slot": "text.muted",
+            "candidates": [
+              "--text-muted",
+              "--muted-foreground",
+              "--subtle",
+              "--color-subtle"
+            ],
+            "fallback": "var(--text-muted)",
+            "category": "color",
+            "description": "Low-emphasis labels, timestamps, and placeholders."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "border.strong",
+            "candidates": [
+              "--border-strong",
+              "--input",
+              "--ring",
+              "--border",
+              "--color-border-strong"
+            ],
+            "fallback": "var(--border-strong)",
+            "category": "color",
+            "description": "Higher-contrast borders for interactive inputs and hover edges."
+          },
+          {
+            "slot": "accent.primary",
+            "candidates": [
+              "--accent-primary",
+              "--primary",
+              "--color-primary",
+              "--accent",
+              "--brand"
+            ],
+            "fallback": "var(--accent-primary)",
+            "category": "color",
+            "description": "Primary interactive action fill and focus ring color."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "fgSlot": "text.primary",
+            "bgSlot": "bg.surface"
+          },
+          {
+            "fgSlot": "text.secondary",
+            "bgSlot": "bg.surface"
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Input",
+            "installCommand": "npx shadcn@latest add input",
+            "url": "https://ui.shadcn.com/docs/components/input"
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: filter toolbar",
+            "installCommand": "npx @21st-dev/cli@latest find \"filter toolbar\"",
+            "url": "https://21st.dev/community/components?q=filter%20toolbar",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "export interface FilterOption {\n  value: string;\n  label: string;\n}\n\nexport interface FilterToolbarProps {\n  query: string;\n  onQueryChange: (value: string) => void;\n  status: string;\n  statusOptions: FilterOption[];\n  onStatusChange: (value: string) => void;\n  resultCount: number;\n  onReset?: () => void;\n}\n\nexport function FilterToolbar({\n  query,\n  onQueryChange,\n  status,\n  statusOptions,\n  onStatusChange,\n  resultCount,\n  onReset,\n}: FilterToolbarProps) {\n  const hasFilters = query.trim().length > 0 || status !== \"all\";\n\n  return (\n    <div\n      role=\"region\"\n      aria-label=\"Filter controls\"\n      className=\"flex flex-wrap items-center justify-between gap-3 rounded-[{{radius.md}}] border border-[{{border.subtle}}] bg-[{{bg.surface}}] p-3\"\n    >\n      <div className=\"flex flex-1 flex-wrap items-center gap-2\">\n        <input\n          type=\"search\"\n          aria-label=\"Search records\"\n          value={query}\n          onChange={(e) => onQueryChange(e.target.value)}\n          placeholder=\"Search...\"\n          className=\"h-9 min-w-[200px] flex-1 rounded-[{{radius.md}}] border border-[{{border.strong}}] bg-[{{bg.elevated}}] px-3 text-sm text-[{{text.primary}}] placeholder:text-[{{text.muted}}] outline-none focus-visible:ring-2 focus-visible:ring-[{{accent.primary}}]\"\n        />\n        <select\n          aria-label=\"Filter by status\"\n          value={status}\n          onChange={(e) => onStatusChange(e.target.value)}\n          className=\"h-9 rounded-[{{radius.md}}] border border-[{{border.strong}}] bg-[{{bg.elevated}}] px-3 text-sm text-[{{text.primary}}] outline-none focus-visible:ring-2 focus-visible:ring-[{{accent.primary}}]\"\n        >\n          {statusOptions.map((opt) => (\n            <option key={opt.value} value={opt.value}>\n              {opt.label}\n            </option>\n          ))}\n        </select>\n        {hasFilters && onReset && (\n          <button\n            type=\"button\"\n            onClick={onReset}\n            className=\"h-9 rounded-[{{radius.md}}] px-3 text-xs font-medium text-[{{text.secondary}}] transition-colors hover:bg-[{{bg.elevated}}] hover:text-[{{text.primary}}] outline-none focus-visible:ring-2 focus-visible:ring-[{{accent.primary}}]\"\n          >\n            Reset\n          </button>\n        )}\n      </div>\n      <span\n        aria-live=\"polite\"\n        className=\"text-xs font-medium tabular-nums text-[{{text.secondary}}]\"\n      >\n        {resultCount} {resultCount === 1 ? \"result\" : \"results\"}\n      </span>\n    </div>\n  );\n}\n"
+      },
+      {
+        "id": "toast",
+        "name": "Toast",
+        "category": "feedback",
+        "description": "Compact non-blocking status notification supporting success, error, and neutral tones with accessible live region and dismiss button.",
+        "tags": [
+          "toast",
+          "notification",
+          "snackbar",
+          "feedback",
+          "alert"
+        ],
+        "useWhen": "Confirming background saves, copies, or recoverable async failures.",
+        "avoidWhen": "Critical blocking errors that require user acknowledgment before proceeding.",
+        "accessibilityNotes": [
+          "Use role='alert' for error toasts and role='status' with aria-live='polite' otherwise.",
+          "Provide an accessible aria-label on the dismiss icon button."
+        ],
+        "states": [
+          "default",
+          "success",
+          "error",
+          "dismissed"
+        ],
+        "tokenBindings": [
+          {
+            "slot": "bg.surface",
+            "candidates": [
+              "--bg-surface",
+              "--surface",
+              "--card",
+              "--color-surface",
+              "--color-card"
+            ],
+            "fallback": "var(--bg-surface)",
+            "category": "color",
+            "description": "Primary card, panel, or control surface."
+          },
+          {
+            "slot": "bg.elevated",
+            "candidates": [
+              "--bg-elevated",
+              "--popover",
+              "--surface-elevated",
+              "--muted",
+              "--color-muted"
+            ],
+            "fallback": "var(--bg-elevated)",
+            "category": "color",
+            "description": "Raised surface for hover states, dialogs, menus, and skeleton tracks."
+          },
+          {
+            "slot": "text.primary",
+            "candidates": [
+              "--text-primary",
+              "--foreground",
+              "--ink",
+              "--card-foreground",
+              "--color-foreground"
+            ],
+            "fallback": "var(--text-primary)",
+            "category": "color",
+            "description": "High-contrast primary copy and headings."
+          },
+          {
+            "slot": "text.secondary",
+            "candidates": [
+              "--text-secondary",
+              "--muted-foreground",
+              "--ink-secondary",
+              "--color-muted-foreground"
+            ],
+            "fallback": "var(--text-secondary)",
+            "category": "color",
+            "description": "Supporting body copy, metadata, and table headers."
+          },
+          {
+            "slot": "border.subtle",
+            "candidates": [
+              "--border-subtle",
+              "--border",
+              "--line",
+              "--color-border"
+            ],
+            "fallback": "var(--border-subtle)",
+            "category": "color",
+            "description": "Hairline dividers and default container borders."
+          },
+          {
+            "slot": "accent.primary",
+            "candidates": [
+              "--accent-primary",
+              "--primary",
+              "--color-primary",
+              "--accent",
+              "--brand"
+            ],
+            "fallback": "var(--accent-primary)",
+            "category": "color",
+            "description": "Primary interactive action fill and focus ring color."
+          },
+          {
+            "slot": "status.ok",
+            "candidates": [
+              "--status-ok",
+              "--success",
+              "--ok",
+              "--positive",
+              "--color-success"
+            ],
+            "fallback": "var(--status-ok)",
+            "category": "color",
+            "description": "Positive deltas, confirmations, and healthy state indicators."
+          },
+          {
+            "slot": "status.danger",
+            "candidates": [
+              "--status-danger",
+              "--destructive",
+              "--danger",
+              "--error",
+              "--color-destructive"
+            ],
+            "fallback": "var(--status-danger)",
+            "category": "color",
+            "description": "Error borders, destructive actions, and failure indicators."
+          },
+          {
+            "slot": "radius.md",
+            "candidates": [
+              "--radius-md",
+              "--radius",
+              "--radius-sm",
+              "--radius-lg"
+            ],
+            "fallback": "var(--radius-md)",
+            "category": "radius",
+            "description": "Default border radius for controls, inputs, and cards."
+          }
+        ],
+        "contrastPairs": [
+          {
+            "fgSlot": "text.primary",
+            "bgSlot": "bg.surface"
+          },
+          {
+            "fgSlot": "text.secondary",
+            "bgSlot": "bg.surface"
+          }
+        ],
+        "registryRefs": [
+          {
+            "ecosystem": "shadcn",
+            "name": "shadcn/ui Sonner",
+            "installCommand": "npx shadcn@latest add sonner",
+            "url": "https://ui.shadcn.com/docs/components/sonner"
+          },
+          {
+            "ecosystem": "21st-dev",
+            "name": "21st.dev search: toast notification",
+            "installCommand": "npx @21st-dev/cli@latest find \"toast notification\"",
+            "url": "https://21st.dev/community/components?q=toast%20notification",
+            "note": "Run \"npx @21st-dev/cli@latest init --client cursor\" for MCP, or install a discovered slug with npx shadcn@latest add \"https://21st.dev/r/<user>/<slug>\"."
+          }
+        ],
+        "templateTsx": "export interface ToastProps {\n  title: string;\n  description?: string;\n  tone?: \"default\" | \"success\" | \"error\";\n  onDismiss?: () => void;\n}\n\nconst TONE_BORDER: Record<NonNullable<ToastProps[\"tone\"]>, string> = {\n  default: \"border-[{{border.subtle}}]\",\n  success: \"border-[{{status.ok}}]\",\n  error: \"border-[{{status.danger}}]\",\n};\n\nexport function Toast({\n  title,\n  description,\n  tone = \"default\",\n  onDismiss,\n}: ToastProps) {\n  const isError = tone === \"error\";\n\n  return (\n    <div\n      role={isError ? \"alert\" : \"status\"}\n      aria-live={isError ? \"assertive\" : \"polite\"}\n      className={`flex w-full max-w-sm items-start justify-between gap-3 rounded-[{{radius.md}}] border bg-[{{bg.surface}}] p-4 shadow-lg ${TONE_BORDER[tone]}`}\n    >\n      <div className=\"space-y-0.5\">\n        <p className=\"text-sm font-medium text-[{{text.primary}}]\">{title}</p>\n        {description && (\n          <p className=\"text-xs text-[{{text.secondary}}]\">{description}</p>\n        )}\n      </div>\n      {onDismiss && (\n        <button\n          type=\"button\"\n          aria-label=\"Dismiss notification\"\n          onClick={onDismiss}\n          className=\"inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[{{radius.md}}] text-[{{text.secondary}}] transition-colors hover:bg-[{{bg.elevated}}] hover:text-[{{text.primary}}] outline-none focus-visible:ring-2 focus-visible:ring-[{{accent.primary}}]\"\n        >\n          <svg viewBox=\"0 0 16 16\" className=\"h-3.5 w-3.5\" aria-hidden=\"true\">\n            <path\n              d=\"M4 4l8 8M12 4l-8 8\"\n              stroke=\"currentColor\"\n              strokeWidth=\"1.5\"\n              strokeLinecap=\"round\"\n            />\n          </svg>\n        </button>\n      )}\n    </div>\n  );\n}\n"
+      }
+    ],
+    "errors": [],
+    "discoveryCommands": [
+      "npx @21st-dev/cli@latest find \"button\"",
+      "npx @21st-dev/cli@latest init --client cursor",
+      "npx shadcn@latest mcp init --client cursor"
+    ]
+  }
+}

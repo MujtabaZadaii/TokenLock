@@ -1,0 +1,1993 @@
+{
+  "dir": "fixtures/demo-app",
+  "lockfile": null,
+  "scan": {
+    "dir": "fixtures/demo-app",
+    "config": {
+      "include": [
+        "src/**/*",
+        "app/**/*",
+        "components/**/*",
+        "pages/**/*"
+      ],
+      "exclude": [
+        "node_modules/**",
+        "dist/**",
+        "build/**",
+        ".next/**",
+        "**/*.test.*",
+        "**/*.spec.*"
+      ],
+      "tokenFiles": [
+        "src/app/globals.css"
+      ],
+      "componentDirs": [
+        "src/components"
+      ],
+      "allowRawColorsIn": [],
+      "rules": {
+        "rawColor": "error",
+        "arbitraryValue": "warn",
+        "fabricatedVar": "error",
+        "unknownProp": "error",
+        "invalidPropValue": "error",
+        "contrast": "warn"
+      },
+      "minContrastAA": 4.5,
+      "maxDeltaE": 12
+    },
+    "hash": "0b6168dd7e8d52b8c1e9142ff6f0fd9e3c01dadced5c75c1e67ef96a88d68482",
+    "themes": [
+      "default",
+      "light",
+      "theme"
+    ],
+    "tokens": [
+      {
+        "name": "--bg-canvas",
+        "value": "#0e1012",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 4
+      },
+      {
+        "name": "--bg-surface",
+        "value": "#16191d",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 5
+      },
+      {
+        "name": "--bg-elevated",
+        "value": "#1f242a",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 6
+      },
+      {
+        "name": "--border-subtle",
+        "value": "#2b3138",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 7
+      },
+      {
+        "name": "--border-strong",
+        "value": "#414954",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 8
+      },
+      {
+        "name": "--text-primary",
+        "value": "#f2f4f7",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 9
+      },
+      {
+        "name": "--text-secondary",
+        "value": "#a1aab5",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 10
+      },
+      {
+        "name": "--text-muted",
+        "value": "#5c6570",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 11
+      },
+      {
+        "name": "--accent-primary",
+        "value": "oklch(0.68 0.16 218)",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 12
+      },
+      {
+        "name": "--accent-primary-hover",
+        "value": "oklch(0.74 0.15 218)",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 13
+      },
+      {
+        "name": "--accent-ink",
+        "value": "#081216",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 14
+      },
+      {
+        "name": "--status-ok",
+        "value": "#2fa36b",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 15
+      },
+      {
+        "name": "--status-warn",
+        "value": "#d4962a",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 16
+      },
+      {
+        "name": "--status-danger",
+        "value": "#d94f4f",
+        "theme": "default",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 17
+      },
+      {
+        "name": "--radius-sm",
+        "value": "4px",
+        "theme": "default",
+        "category": "radius",
+        "source": "src/app/globals.css",
+        "line": 18,
+        "utility": "rounded-sm"
+      },
+      {
+        "name": "--radius-md",
+        "value": "8px",
+        "theme": "default",
+        "category": "radius",
+        "source": "src/app/globals.css",
+        "line": 19,
+        "utility": "rounded-md"
+      },
+      {
+        "name": "--radius-lg",
+        "value": "12px",
+        "theme": "default",
+        "category": "radius",
+        "source": "src/app/globals.css",
+        "line": 20,
+        "utility": "rounded-lg"
+      },
+      {
+        "name": "--space-1",
+        "value": "4px",
+        "theme": "default",
+        "category": "spacing",
+        "source": "src/app/globals.css",
+        "line": 21,
+        "utility": "p-1 / gap-1"
+      },
+      {
+        "name": "--space-2",
+        "value": "8px",
+        "theme": "default",
+        "category": "spacing",
+        "source": "src/app/globals.css",
+        "line": 22,
+        "utility": "p-2 / gap-2"
+      },
+      {
+        "name": "--space-3",
+        "value": "12px",
+        "theme": "default",
+        "category": "spacing",
+        "source": "src/app/globals.css",
+        "line": 23,
+        "utility": "p-3 / gap-3"
+      },
+      {
+        "name": "--space-4",
+        "value": "16px",
+        "theme": "default",
+        "category": "spacing",
+        "source": "src/app/globals.css",
+        "line": 24,
+        "utility": "p-4 / gap-4"
+      },
+      {
+        "name": "--space-6",
+        "value": "24px",
+        "theme": "default",
+        "category": "spacing",
+        "source": "src/app/globals.css",
+        "line": 25,
+        "utility": "p-6 / gap-6"
+      },
+      {
+        "name": "--space-8",
+        "value": "32px",
+        "theme": "default",
+        "category": "spacing",
+        "source": "src/app/globals.css",
+        "line": 26,
+        "utility": "p-8 / gap-8"
+      },
+      {
+        "name": "--font-sans",
+        "value": "\"Instrument Sans\", system-ui, -apple-system, sans-serif",
+        "theme": "default",
+        "category": "font",
+        "source": "src/app/globals.css",
+        "line": 27
+      },
+      {
+        "name": "--font-mono",
+        "value": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, monospace",
+        "theme": "default",
+        "category": "font",
+        "source": "src/app/globals.css",
+        "line": 28
+      },
+      {
+        "name": "--shadow-card",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.35)",
+        "theme": "default",
+        "category": "shadow",
+        "source": "src/app/globals.css",
+        "line": 29
+      },
+      {
+        "name": "--bg-canvas",
+        "value": "#f7f7f5",
+        "theme": "light",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 33
+      },
+      {
+        "name": "--bg-surface",
+        "value": "#ffffff",
+        "theme": "light",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 34
+      },
+      {
+        "name": "--bg-elevated",
+        "value": "#efefeb",
+        "theme": "light",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 35
+      },
+      {
+        "name": "--border-subtle",
+        "value": "#dcdcd6",
+        "theme": "light",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 36
+      },
+      {
+        "name": "--text-primary",
+        "value": "#141619",
+        "theme": "light",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 37
+      },
+      {
+        "name": "--text-secondary",
+        "value": "#525963",
+        "theme": "light",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 38
+      },
+      {
+        "name": "--text-muted",
+        "value": "#8a7f73",
+        "theme": "light",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 39
+      },
+      {
+        "name": "--accent-primary",
+        "value": "#0d7490",
+        "theme": "light",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 40
+      },
+      {
+        "name": "--accent-ink",
+        "value": "#ffffff",
+        "theme": "light",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 41
+      },
+      {
+        "name": "--color-canvas",
+        "value": "var(--bg-canvas)",
+        "theme": "theme",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 45,
+        "utility": "bg-canvas / text-canvas",
+        "resolvedValue": "#0e1012"
+      },
+      {
+        "name": "--color-surface",
+        "value": "var(--bg-surface)",
+        "theme": "theme",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 46,
+        "utility": "bg-surface / text-surface",
+        "resolvedValue": "#16191d"
+      },
+      {
+        "name": "--color-elevated",
+        "value": "var(--bg-elevated)",
+        "theme": "theme",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 47,
+        "utility": "bg-elevated / text-elevated",
+        "resolvedValue": "#1f242a"
+      },
+      {
+        "name": "--color-primary",
+        "value": "var(--accent-primary)",
+        "theme": "theme",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 48,
+        "utility": "bg-primary / text-primary",
+        "resolvedValue": "oklch(0.68 0.16 218)"
+      },
+      {
+        "name": "--color-primary-hover",
+        "value": "var(--accent-primary-hover)",
+        "theme": "theme",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 49,
+        "utility": "bg-primary-hover / text-primary-hover",
+        "resolvedValue": "oklch(0.74 0.15 218)"
+      },
+      {
+        "name": "--color-ink",
+        "value": "var(--text-primary)",
+        "theme": "theme",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 50,
+        "utility": "bg-ink / text-ink",
+        "resolvedValue": "#f2f4f7"
+      },
+      {
+        "name": "--color-muted",
+        "value": "var(--text-muted)",
+        "theme": "theme",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 51,
+        "utility": "bg-muted / text-muted",
+        "resolvedValue": "#5c6570"
+      },
+      {
+        "name": "--color-border",
+        "value": "var(--border-subtle)",
+        "theme": "theme",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 52,
+        "utility": "bg-border / text-border",
+        "resolvedValue": "#2b3138"
+      },
+      {
+        "name": "--color-danger",
+        "value": "var(--status-danger)",
+        "theme": "theme",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 53,
+        "utility": "bg-danger / text-danger",
+        "resolvedValue": "#d94f4f"
+      },
+      {
+        "name": "--color-ok",
+        "value": "var(--status-ok)",
+        "theme": "theme",
+        "category": "color",
+        "source": "src/app/globals.css",
+        "line": 54,
+        "utility": "bg-ok / text-ok",
+        "resolvedValue": "#2fa36b"
+      },
+      {
+        "name": "--font-sans",
+        "value": "var(--font-sans)",
+        "theme": "theme",
+        "category": "font",
+        "source": "src/app/globals.css",
+        "line": 55,
+        "utility": "font-sans"
+      },
+      {
+        "name": "--font-mono",
+        "value": "var(--font-mono)",
+        "theme": "theme",
+        "category": "font",
+        "source": "src/app/globals.css",
+        "line": 56,
+        "utility": "font-mono"
+      },
+      {
+        "name": "--radius-card",
+        "value": "var(--radius-md)",
+        "theme": "theme",
+        "category": "radius",
+        "source": "src/app/globals.css",
+        "line": 57,
+        "utility": "rounded-card",
+        "resolvedValue": "8px"
+      }
+    ],
+    "components": [
+      {
+        "name": "Button",
+        "file": "src/components/Button.tsx",
+        "line": 12,
+        "props": [
+          {
+            "name": "variant",
+            "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+            "required": false,
+            "values": [
+              "primary",
+              "secondary",
+              "ghost",
+              "danger"
+            ],
+            "defaultValue": "\"primary\""
+          },
+          {
+            "name": "size",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "values": [
+              "sm",
+              "md",
+              "lg"
+            ],
+            "defaultValue": "\"md\""
+          },
+          {
+            "name": "loading",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false"
+          },
+          {
+            "name": "disabled",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false"
+          },
+          {
+            "name": "onClick",
+            "type": "() => void",
+            "required": false
+          },
+          {
+            "name": "children",
+            "type": "React.ReactNode",
+            "required": true
+          }
+        ],
+        "exportType": "named-function"
+      },
+      {
+        "name": "Panel",
+        "file": "src/components/Panel.tsx",
+        "line": 11,
+        "props": [
+          {
+            "name": "title",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "subtitle",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "padding",
+            "type": "\"sm\" | \"md\" | \"lg\"",
+            "required": false,
+            "values": [
+              "sm",
+              "md",
+              "lg"
+            ],
+            "defaultValue": "\"md\""
+          },
+          {
+            "name": "elevated",
+            "type": "boolean",
+            "required": false,
+            "defaultValue": "false"
+          },
+          {
+            "name": "children",
+            "type": "React.ReactNode",
+            "required": true
+          }
+        ],
+        "exportType": "named-function"
+      }
+    ],
+    "violations": [
+      {
+        "rule": "contrast",
+        "severity": "warn",
+        "file": "src/app/globals.css",
+        "line": 11,
+        "column": 1,
+        "message": "Contrast 3.22:1 (< 4.5:1) for --text-muted (#5c6570) on --bg-canvas (#0e1012) [default]",
+        "found": "--text-muted on --bg-canvas",
+        "suggestion": "Use --text-secondary for WCAG AA compliance",
+        "replacement": "--text-secondary",
+        "autoFixable": false
+      },
+      {
+        "rule": "contrast",
+        "severity": "warn",
+        "file": "src/app/globals.css",
+        "line": 11,
+        "column": 1,
+        "message": "Contrast 2.98:1 (< 4.5:1) for --text-muted (#5c6570) on --bg-surface (#16191d) [default]",
+        "found": "--text-muted on --bg-surface",
+        "suggestion": "Use --text-secondary for WCAG AA compliance",
+        "replacement": "--text-secondary",
+        "autoFixable": false
+      },
+      {
+        "rule": "contrast",
+        "severity": "warn",
+        "file": "src/app/globals.css",
+        "line": 11,
+        "column": 1,
+        "message": "Contrast 2.64:1 (< 4.5:1) for --text-muted (#5c6570) on --bg-elevated (#1f242a) [default]",
+        "found": "--text-muted on --bg-elevated",
+        "suggestion": "Use --text-secondary for WCAG AA compliance",
+        "replacement": "--text-secondary",
+        "autoFixable": false
+      },
+      {
+        "rule": "contrast",
+        "severity": "warn",
+        "file": "src/app/globals.css",
+        "line": 39,
+        "column": 1,
+        "message": "Contrast 3.65:1 (< 4.5:1) for --text-muted (#8a7f73) on --bg-canvas (#f7f7f5) [light]",
+        "found": "--text-muted on --bg-canvas",
+        "suggestion": "Use --text-secondary for WCAG AA compliance",
+        "replacement": "--text-secondary",
+        "autoFixable": false
+      },
+      {
+        "rule": "contrast",
+        "severity": "warn",
+        "file": "src/app/globals.css",
+        "line": 39,
+        "column": 1,
+        "message": "Contrast 3.92:1 (< 4.5:1) for --text-muted (#8a7f73) on --bg-surface (#ffffff) [light]",
+        "found": "--text-muted on --bg-surface",
+        "suggestion": "Use --text-secondary for WCAG AA compliance",
+        "replacement": "--text-secondary",
+        "autoFixable": false
+      },
+      {
+        "rule": "contrast",
+        "severity": "warn",
+        "file": "src/app/globals.css",
+        "line": 39,
+        "column": 1,
+        "message": "Contrast 3.40:1 (< 4.5:1) for --text-muted (#8a7f73) on --bg-elevated (#efefeb) [light]",
+        "found": "--text-muted on --bg-elevated",
+        "suggestion": "Use --text-secondary for WCAG AA compliance",
+        "replacement": "--text-secondary",
+        "autoFixable": false
+      },
+      {
+        "rule": "arbitrary-value",
+        "severity": "warn",
+        "file": "src/pages/BillingPage.tsx",
+        "line": 7,
+        "column": 41,
+        "message": "Arbitrary Tailwind value p-[17px] bypasses the locked scale",
+        "found": "p-[17px]",
+        "snippet": "<main className=\"bg-canvas text-ink p-[17px]\">",
+        "autoFixable": false,
+        "replacement": "p-4",
+        "suggestion": "Replace with locked utility p-4"
+      },
+      {
+        "rule": "unknown-prop",
+        "severity": "error",
+        "file": "src/pages/BillingPage.tsx",
+        "line": 9,
+        "column": 69,
+        "message": "Unknown prop \"cardStyle\" on <Panel>. Allowed: title, subtitle, padding, elevated, children",
+        "found": "cardStyle",
+        "snippet": "<Panel title=\"Invoices\" subtitle=\"Monthly settlement history\" cardStyle=\"flat\">",
+        "autoFixable": false
+      },
+      {
+        "rule": "raw-color",
+        "severity": "error",
+        "file": "src/pages/BillingPage.tsx",
+        "line": 12,
+        "column": 31,
+        "message": "Raw color #171a1e is near (dE=0.31) locked token --bg-surface",
+        "found": "#171a1e",
+        "snippet": "backgroundColor: \"#171a1e\",",
+        "autoFixable": true,
+        "deltaE": 0.31,
+        "replacement": "var(--bg-surface)",
+        "suggestion": "Replace with var(--bg-surface) (#16191d)"
+      },
+      {
+        "rule": "raw-color",
+        "severity": "error",
+        "file": "src/pages/BillingPage.tsx",
+        "line": 13,
+        "column": 21,
+        "message": "Raw color #f0f3f7 is near (dE=0.63) locked token --text-primary",
+        "found": "#f0f3f7",
+        "snippet": "color: \"#f0f3f7\",",
+        "autoFixable": true,
+        "deltaE": 0.63,
+        "replacement": "var(--text-primary)",
+        "suggestion": "Replace with var(--text-primary) (#f2f4f7)"
+      },
+      {
+        "rule": "fabricated-var",
+        "severity": "error",
+        "file": "src/pages/BillingPage.tsx",
+        "line": 14,
+        "column": 27,
+        "message": "Undefined CSS variable --brand-glow is absent from locked tokens",
+        "found": "--brand-glow",
+        "snippet": "borderColor: \"var(--brand-glow)\",",
+        "autoFixable": false
+      },
+      {
+        "rule": "arbitrary-value",
+        "severity": "warn",
+        "file": "src/pages/BillingPage.tsx",
+        "line": 16,
+        "column": 22,
+        "message": "Arbitrary Tailwind value rounded-[9px] bypasses the locked scale",
+        "found": "rounded-[9px]",
+        "snippet": "className=\"rounded-[9px] text-[#5c6570] border border-[#2d343d]\"",
+        "autoFixable": false,
+        "replacement": "rounded-md",
+        "suggestion": "Replace with locked utility rounded-md"
+      },
+      {
+        "rule": "raw-color",
+        "severity": "error",
+        "file": "src/pages/BillingPage.tsx",
+        "line": 16,
+        "column": 36,
+        "message": "Raw color #5c6570 in text-[#5c6570] is an exact match for --text-muted",
+        "found": "text-[#5c6570]",
+        "snippet": "className=\"rounded-[9px] text-[#5c6570] border border-[#2d343d]\"",
+        "autoFixable": true,
+        "suggestion": "Use --text-muted (#5c6570, dE=0.00)",
+        "replacement": "text-muted",
+        "deltaE": 0
+      },
+      {
+        "rule": "raw-color",
+        "severity": "error",
+        "file": "src/pages/BillingPage.tsx",
+        "line": 16,
+        "column": 58,
+        "message": "Raw color #2d343d in border-[#2d343d] is close to (dE=1.44) --border-subtle",
+        "found": "border-[#2d343d]",
+        "snippet": "className=\"rounded-[9px] text-[#5c6570] border border-[#2d343d]\"",
+        "autoFixable": true,
+        "suggestion": "Use --border-subtle (#2b3138, dE=1.44)",
+        "replacement": "border-border",
+        "deltaE": 1.44
+      },
+      {
+        "rule": "raw-color",
+        "severity": "error",
+        "file": "src/pages/BillingPage.tsx",
+        "line": 18,
+        "column": 31,
+        "message": "Raw color #dc5252 is near (dE=1.01) locked token --status-danger",
+        "found": "#dc5252",
+        "snippet": "<p style={{ color: \"#dc5252\" }}>Past due balance: $420.00</p>",
+        "autoFixable": true,
+        "deltaE": 1.01,
+        "replacement": "var(--status-danger)",
+        "suggestion": "Replace with var(--status-danger) (#d94f4f)"
+      },
+      {
+        "rule": "unknown-prop",
+        "severity": "error",
+        "file": "src/pages/BillingPage.tsx",
+        "line": 19,
+        "column": 37,
+        "message": "Unknown prop \"isLoading\" on <Button>. Did you mean \"loading\"?",
+        "found": "isLoading",
+        "snippet": "<Button variant=\"primary\" isLoading={true} size=\"md\">",
+        "autoFixable": true,
+        "replacement": "loading",
+        "suggestion": "Replace prop \"isLoading\" with \"loading\""
+      },
+      {
+        "rule": "raw-color",
+        "severity": "error",
+        "file": "src/pages/CheckoutCard.tsx",
+        "line": 8,
+        "column": 27,
+        "message": "Raw color #a1aab5 is an exact match for locked token --text-secondary",
+        "found": "#a1aab5",
+        "snippet": "<p style={{ color: \"#a1aab5\", background: \"#16191d\" }}>",
+        "autoFixable": true,
+        "deltaE": 0,
+        "replacement": "var(--text-secondary)",
+        "suggestion": "Replace with var(--text-secondary) (#a1aab5)"
+      },
+      {
+        "rule": "raw-color",
+        "severity": "error",
+        "file": "src/pages/CheckoutCard.tsx",
+        "line": 8,
+        "column": 50,
+        "message": "Raw color #16191d is an exact match for locked token --bg-surface",
+        "found": "#16191d",
+        "snippet": "<p style={{ color: \"#a1aab5\", background: \"#16191d\" }}>",
+        "autoFixable": true,
+        "deltaE": 0,
+        "replacement": "var(--bg-surface)",
+        "suggestion": "Replace with var(--bg-surface) (#16191d)"
+      },
+      {
+        "rule": "raw-color",
+        "severity": "error",
+        "file": "src/pages/CheckoutCard.tsx",
+        "line": 11,
+        "column": 23,
+        "message": "Raw color #0f1114 in bg-[#0f1114] is close to (dE=0.73) --bg-canvas",
+        "found": "bg-[#0f1114]",
+        "snippet": "<div className=\"bg-[#0f1114] text-[15px]\">",
+        "autoFixable": true,
+        "suggestion": "Use --bg-canvas (#0e1012, dE=0.73)",
+        "replacement": "bg-canvas",
+        "deltaE": 0.73
+      },
+      {
+        "rule": "arbitrary-value",
+        "severity": "warn",
+        "file": "src/pages/CheckoutCard.tsx",
+        "line": 11,
+        "column": 36,
+        "message": "Arbitrary Tailwind value text-[15px] bypasses the locked scale",
+        "found": "text-[15px]",
+        "snippet": "<div className=\"bg-[#0f1114] text-[15px]\">",
+        "autoFixable": false,
+        "replacement": "text-sm",
+        "suggestion": "Replace with locked utility text-sm"
+      },
+      {
+        "rule": "fabricated-var",
+        "severity": "error",
+        "file": "src/pages/CheckoutCard.tsx",
+        "line": 12,
+        "column": 38,
+        "message": "Undefined CSS variable --surface-outline-v2 is absent from locked tokens",
+        "found": "--surface-outline-v2",
+        "snippet": "<span style={{ borderColor: \"var(--surface-outline-v2)\" }}>Total: $290</span>",
+        "autoFixable": false
+      },
+      {
+        "rule": "invalid-prop-value",
+        "severity": "error",
+        "file": "src/pages/CheckoutCard.tsx",
+        "line": 14,
+        "column": 23,
+        "message": "Invalid value \"solid\" for <Button variant>. Allowed: primary | secondary | ghost | danger",
+        "found": "\"solid\"",
+        "snippet": "<Button variant=\"solid\" size=\"xl\">",
+        "autoFixable": false,
+        "suggestion": "Use \"ghost\" (valid: primary, secondary, ghost, danger)",
+        "replacement": "\"ghost\""
+      },
+      {
+        "rule": "invalid-prop-value",
+        "severity": "error",
+        "file": "src/pages/CheckoutCard.tsx",
+        "line": 14,
+        "column": 36,
+        "message": "Invalid value \"xl\" for <Button size>. Allowed: sm | md | lg",
+        "found": "\"xl\"",
+        "snippet": "<Button variant=\"solid\" size=\"xl\">",
+        "autoFixable": false,
+        "suggestion": "Use \"sm\" (valid: sm, md, lg)",
+        "replacement": "\"sm\""
+      }
+    ],
+    "contrast": [
+      {
+        "theme": "default",
+        "fgToken": "--text-primary",
+        "fgValue": "#f2f4f7",
+        "bgToken": "--bg-canvas",
+        "bgValue": "#0e1012",
+        "ratio": 17.3,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": true,
+        "aaaLarge": true
+      },
+      {
+        "theme": "default",
+        "fgToken": "--text-secondary",
+        "fgValue": "#a1aab5",
+        "bgToken": "--bg-canvas",
+        "bgValue": "#0e1012",
+        "ratio": 8.11,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": true,
+        "aaaLarge": true
+      },
+      {
+        "theme": "default",
+        "fgToken": "--text-muted",
+        "fgValue": "#5c6570",
+        "bgToken": "--bg-canvas",
+        "bgValue": "#0e1012",
+        "ratio": 3.22,
+        "aaNormal": false,
+        "aaLarge": true,
+        "aaaNormal": false,
+        "aaaLarge": false,
+        "suggestedFg": "--text-secondary"
+      },
+      {
+        "theme": "default",
+        "fgToken": "--text-primary",
+        "fgValue": "#f2f4f7",
+        "bgToken": "--bg-surface",
+        "bgValue": "#16191d",
+        "ratio": 16,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": true,
+        "aaaLarge": true
+      },
+      {
+        "theme": "default",
+        "fgToken": "--text-secondary",
+        "fgValue": "#a1aab5",
+        "bgToken": "--bg-surface",
+        "bgValue": "#16191d",
+        "ratio": 7.5,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": true,
+        "aaaLarge": true
+      },
+      {
+        "theme": "default",
+        "fgToken": "--text-muted",
+        "fgValue": "#5c6570",
+        "bgToken": "--bg-surface",
+        "bgValue": "#16191d",
+        "ratio": 2.98,
+        "aaNormal": false,
+        "aaLarge": false,
+        "aaaNormal": false,
+        "aaaLarge": false,
+        "suggestedFg": "--text-secondary"
+      },
+      {
+        "theme": "default",
+        "fgToken": "--text-primary",
+        "fgValue": "#f2f4f7",
+        "bgToken": "--bg-elevated",
+        "bgValue": "#1f242a",
+        "ratio": 14.18,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": true,
+        "aaaLarge": true
+      },
+      {
+        "theme": "default",
+        "fgToken": "--text-secondary",
+        "fgValue": "#a1aab5",
+        "bgToken": "--bg-elevated",
+        "bgValue": "#1f242a",
+        "ratio": 6.65,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": false,
+        "aaaLarge": true
+      },
+      {
+        "theme": "default",
+        "fgToken": "--text-muted",
+        "fgValue": "#5c6570",
+        "bgToken": "--bg-elevated",
+        "bgValue": "#1f242a",
+        "ratio": 2.64,
+        "aaNormal": false,
+        "aaLarge": false,
+        "aaaNormal": false,
+        "aaaLarge": false,
+        "suggestedFg": "--text-secondary"
+      },
+      {
+        "theme": "default",
+        "fgToken": "--accent-ink",
+        "fgValue": "#081216",
+        "bgToken": "--accent-primary",
+        "bgValue": "#00add9",
+        "ratio": 7.2,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": true,
+        "aaaLarge": true
+      },
+      {
+        "theme": "light",
+        "fgToken": "--text-primary",
+        "fgValue": "#141619",
+        "bgToken": "--bg-canvas",
+        "bgValue": "#f7f7f5",
+        "ratio": 16.9,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": true,
+        "aaaLarge": true
+      },
+      {
+        "theme": "light",
+        "fgToken": "--text-secondary",
+        "fgValue": "#525963",
+        "bgToken": "--bg-canvas",
+        "bgValue": "#f7f7f5",
+        "ratio": 6.6,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": false,
+        "aaaLarge": true
+      },
+      {
+        "theme": "light",
+        "fgToken": "--text-muted",
+        "fgValue": "#8a7f73",
+        "bgToken": "--bg-canvas",
+        "bgValue": "#f7f7f5",
+        "ratio": 3.65,
+        "aaNormal": false,
+        "aaLarge": true,
+        "aaaNormal": false,
+        "aaaLarge": false,
+        "suggestedFg": "--text-secondary"
+      },
+      {
+        "theme": "light",
+        "fgToken": "--text-primary",
+        "fgValue": "#141619",
+        "bgToken": "--bg-surface",
+        "bgValue": "#ffffff",
+        "ratio": 18.13,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": true,
+        "aaaLarge": true
+      },
+      {
+        "theme": "light",
+        "fgToken": "--text-secondary",
+        "fgValue": "#525963",
+        "bgToken": "--bg-surface",
+        "bgValue": "#ffffff",
+        "ratio": 7.08,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": true,
+        "aaaLarge": true
+      },
+      {
+        "theme": "light",
+        "fgToken": "--text-muted",
+        "fgValue": "#8a7f73",
+        "bgToken": "--bg-surface",
+        "bgValue": "#ffffff",
+        "ratio": 3.92,
+        "aaNormal": false,
+        "aaLarge": true,
+        "aaaNormal": false,
+        "aaaLarge": false,
+        "suggestedFg": "--text-secondary"
+      },
+      {
+        "theme": "light",
+        "fgToken": "--text-primary",
+        "fgValue": "#141619",
+        "bgToken": "--bg-elevated",
+        "bgValue": "#efefeb",
+        "ratio": 15.72,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": true,
+        "aaaLarge": true
+      },
+      {
+        "theme": "light",
+        "fgToken": "--text-secondary",
+        "fgValue": "#525963",
+        "bgToken": "--bg-elevated",
+        "bgValue": "#efefeb",
+        "ratio": 6.14,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": false,
+        "aaaLarge": true
+      },
+      {
+        "theme": "light",
+        "fgToken": "--text-muted",
+        "fgValue": "#8a7f73",
+        "bgToken": "--bg-elevated",
+        "bgValue": "#efefeb",
+        "ratio": 3.4,
+        "aaNormal": false,
+        "aaLarge": true,
+        "aaaNormal": false,
+        "aaaLarge": false,
+        "suggestedFg": "--text-secondary"
+      },
+      {
+        "theme": "light",
+        "fgToken": "--accent-ink",
+        "fgValue": "#ffffff",
+        "bgToken": "--accent-primary",
+        "bgValue": "#0d7490",
+        "ratio": 5.36,
+        "aaNormal": true,
+        "aaLarge": true,
+        "aaaNormal": false,
+        "aaaLarge": true
+      }
+    ],
+    "summary": {
+      "errors": 14,
+      "warnings": 9,
+      "totalViolations": 23,
+      "autoFixable": 9,
+      "filesScanned": 4,
+      "contrastFailures": 6,
+      "driftScore": 31
+    }
+  },
+  "diff": null,
+  "designMd": "# DESIGN.md\n\nLocked design token and component contract generated by TokenLock by MujtabaZadaii (https://github.com/MujtabaZadaii/tokenlock).\n\n- Lock hash: `0b6168dd7e8d` (`0b6168dd7e8d52b8c1e9142ff6f0fd9e3c01dadced5c75c1e67ef96a88d68482`)\n- Source: `fixtures/demo-app`\n- Themes: `default`, `light`, `theme`\n- Tokens: 48\n- Components: 2\n\n## Enforcement Rules\n\n1. Do not emit raw hex, `rgb()`, `hsl()`, or `oklch()` color literals outside token source files. Reference a locked CSS variable or Tailwind utility.\n2. Do not emit Tailwind arbitrary bracket values (`p-[17px]`, `rounded-[9px]`, `text-[15px]`, `bg-[#...]`). Use locked scale utilities.\n3. Do not reference CSS custom properties (`var(--name)`) that are absent from `tokens.lock.json`.\n4. Only pass props declared in a component contract below (plus standard React/ARIA/data attributes). Do not invent prop names.\n5. For union-typed props, emit only listed literal values.\n6. Maintain WCAG 2.1 AA contrast (>= 4.5:1 normal text, >= 3.0:1 large text) across all themes.\n\n## Color Tokens\n\n| Theme | Variable | Value | Hex | Utility |\n| --- | --- | --- | --- | --- |\n| `default` | `--accent-ink` | `#081216` | `#081216` | — |\n| `default` | `--accent-primary` | `oklch(0.68 0.16 218)` | `#00add9` | — |\n| `default` | `--accent-primary-hover` | `oklch(0.74 0.15 218)` | `#00c0e9` | — |\n| `default` | `--bg-canvas` | `#0e1012` | `#0e1012` | — |\n| `default` | `--bg-elevated` | `#1f242a` | `#1f242a` | — |\n| `default` | `--bg-surface` | `#16191d` | `#16191d` | — |\n| `default` | `--border-strong` | `#414954` | `#414954` | — |\n| `default` | `--border-subtle` | `#2b3138` | `#2b3138` | — |\n| `default` | `--status-danger` | `#d94f4f` | `#d94f4f` | — |\n| `default` | `--status-ok` | `#2fa36b` | `#2fa36b` | — |\n| `default` | `--status-warn` | `#d4962a` | `#d4962a` | — |\n| `default` | `--text-muted` | `#5c6570` | `#5c6570` | — |\n| `default` | `--text-primary` | `#f2f4f7` | `#f2f4f7` | — |\n| `default` | `--text-secondary` | `#a1aab5` | `#a1aab5` | — |\n| `light` | `--accent-ink` | `#ffffff` | `#ffffff` | — |\n| `light` | `--accent-primary` | `#0d7490` | `#0d7490` | — |\n| `light` | `--bg-canvas` | `#f7f7f5` | `#f7f7f5` | — |\n| `light` | `--bg-elevated` | `#efefeb` | `#efefeb` | — |\n| `light` | `--bg-surface` | `#ffffff` | `#ffffff` | — |\n| `light` | `--border-subtle` | `#dcdcd6` | `#dcdcd6` | — |\n| `light` | `--text-muted` | `#8a7f73` | `#8a7f73` | — |\n| `light` | `--text-primary` | `#141619` | `#141619` | — |\n| `light` | `--text-secondary` | `#525963` | `#525963` | — |\n| `theme` | `--color-border` | `var(--border-subtle)` | `#2b3138` | `bg-border / text-border` |\n| `theme` | `--color-canvas` | `var(--bg-canvas)` | `#0e1012` | `bg-canvas / text-canvas` |\n| `theme` | `--color-danger` | `var(--status-danger)` | `#d94f4f` | `bg-danger / text-danger` |\n| `theme` | `--color-elevated` | `var(--bg-elevated)` | `#1f242a` | `bg-elevated / text-elevated` |\n| `theme` | `--color-ink` | `var(--text-primary)` | `#f2f4f7` | `bg-ink / text-ink` |\n| `theme` | `--color-muted` | `var(--text-muted)` | `#5c6570` | `bg-muted / text-muted` |\n| `theme` | `--color-ok` | `var(--status-ok)` | `#2fa36b` | `bg-ok / text-ok` |\n| `theme` | `--color-primary` | `var(--accent-primary)` | `#00add9` | `bg-primary / text-primary` |\n| `theme` | `--color-primary-hover` | `var(--accent-primary-hover)` | `#00c0e9` | `bg-primary-hover / text-primary-hover` |\n| `theme` | `--color-surface` | `var(--bg-surface)` | `#16191d` | `bg-surface / text-surface` |\n\n## Spacing Tokens\n\n| Theme | Variable | Value | Resolved | Utility |\n| --- | --- | --- | --- | --- |\n| `default` | `--space-1` | `4px` | `4px` | `p-1 / gap-1` |\n| `default` | `--space-2` | `8px` | `8px` | `p-2 / gap-2` |\n| `default` | `--space-3` | `12px` | `12px` | `p-3 / gap-3` |\n| `default` | `--space-4` | `16px` | `16px` | `p-4 / gap-4` |\n| `default` | `--space-6` | `24px` | `24px` | `p-6 / gap-6` |\n| `default` | `--space-8` | `32px` | `32px` | `p-8 / gap-8` |\n\n## Radius Tokens\n\n| Theme | Variable | Value | Resolved | Utility |\n| --- | --- | --- | --- | --- |\n| `default` | `--radius-lg` | `12px` | `12px` | `rounded-lg` |\n| `default` | `--radius-md` | `8px` | `8px` | `rounded-md` |\n| `default` | `--radius-sm` | `4px` | `4px` | `rounded-sm` |\n| `theme` | `--radius-card` | `var(--radius-md)` | `8px` | `rounded-card` |\n\n## Typography Tokens\n\n| Theme | Variable | Value | Resolved | Utility |\n| --- | --- | --- | --- | --- |\n| `default` | `--font-mono` | `\"IBM Plex Mono\", ui-monospace, SFMono-Regular, monospace` | `\"IBM Plex Mono\", ui-monospace, SFMono-Regular, monospace` | — |\n| `default` | `--font-sans` | `\"Instrument Sans\", system-ui, -apple-system, sans-serif` | `\"Instrument Sans\", system-ui, -apple-system, sans-serif` | — |\n| `theme` | `--font-mono` | `var(--font-mono)` | `var(--font-mono)` | `font-mono` |\n| `theme` | `--font-sans` | `var(--font-sans)` | `var(--font-sans)` | `font-sans` |\n\n## Shadow Tokens\n\n| Theme | Variable | Value | Resolved | Utility |\n| --- | --- | --- | --- | --- |\n| `default` | `--shadow-card` | `0 1px 2px rgba(0, 0, 0, 0.35)` | `0 1px 2px rgba(0, 0, 0, 0.35)` | — |\n\n## Component Contracts\n\n### `Button`\n\nSource: `src/components/Button.tsx:12`\n\n| Prop | Type | Required | Allowed Values | Default |\n| --- | --- | --- | --- | --- |\n| `children` | `React.ReactNode` | yes | — | — |\n| `disabled` | `boolean` | no | — | `false` |\n| `loading` | `boolean` | no | — | `false` |\n| `onClick` | `() => void` | no | — | — |\n| `size` | `\"sm\" /| \"md\" /| \"lg\"` | no | `\"sm\"`, `\"md\"`, `\"lg\"` | `\"md\"` |\n| `variant` | `\"primary\" /| \"secondary\" /| \"ghost\" /| \"danger\"` | no | `\"primary\"`, `\"secondary\"`, `\"ghost\"`, `\"danger\"` | `\"primary\"` |\n\n### `Panel`\n\nSource: `src/components/Panel.tsx:11`\n\n| Prop | Type | Required | Allowed Values | Default |\n| --- | --- | --- | --- | --- |\n| `children` | `React.ReactNode` | yes | — | — |\n| `elevated` | `boolean` | no | — | `false` |\n| `padding` | `\"sm\" /| \"md\" /| \"lg\"` | no | `\"sm\"`, `\"md\"`, `\"lg\"` | `\"md\"` |\n| `subtitle` | `string` | no | — | — |\n| `title` | `string` | yes | — | — |\n\n## Contrast Warnings (WCAG AA < 4.5:1)\n\n| Theme | Foreground | Background | Ratio | Suggested FG |\n| --- | --- | --- | --- | --- |\n| `default` | `--text-muted` (`#5c6570`) | `--bg-canvas` (`#0e1012`) | 3.22:1 | `--text-secondary` |\n| `default` | `--text-muted` (`#5c6570`) | `--bg-surface` (`#16191d`) | 2.98:1 | `--text-secondary` |\n| `default` | `--text-muted` (`#5c6570`) | `--bg-elevated` (`#1f242a`) | 2.64:1 | `--text-secondary` |\n| `light` | `--text-muted` (`#8a7f73`) | `--bg-canvas` (`#f7f7f5`) | 3.65:1 | `--text-secondary` |\n| `light` | `--text-muted` (`#8a7f73`) | `--bg-surface` (`#ffffff`) | 3.92:1 | `--text-secondary` |\n| `light` | `--text-muted` (`#8a7f73`) | `--bg-elevated` (`#efefeb`) | 3.40:1 | `--text-secondary` |\n",
+  "patternsMd": "# Token-Bound Component Patterns\n\nReference blueprints adapted to locked project tokens. Reuse these states, ARIA patterns, and CSS variable slots instead of unstyled raw elements.\n\n## Button (`button`)\n\n- Category: `action`\n- Theme: `default`\n- States: `default`, `hover`, `focus-visible`, `disabled`, `loading`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `accent.primary` | `var(--accent-primary)` | `oklch(0.68 0.16 218)` | yes |\n| `accent.ink` | `var(--accent-ink)` | `#081216` | yes |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `text.primary` | `var(--text-primary)` | `#f2f4f7` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `status.danger` | `var(--status-danger)` | `#d94f4f` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Always set type='button' unless submitting a form.\n- Preserve focus-visible ring contrast against both canvas and surface backgrounds.\n- Set aria-busy and disable interaction while loading to prevent double submits.\n- Icon-only usage must supply aria-label.\n\nRegistry references:\n- **shadcn/ui Button** (`shadcn`): `npx shadcn@latest add button` (https://ui.shadcn.com/docs/components/button)\n- **21st.dev search: button** (`21st-dev`): `npx @21st-dev/cli@latest find \"button\"` (https://21st.dev/community/components?q=button)\n\n```tsx\nimport type { ButtonHTMLAttributes, ReactNode } from \"react\";\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: \"primary\" | \"secondary\" | \"ghost\" | \"danger\";\n  size?: \"sm\" | \"md\" | \"lg\";\n  loading?: boolean;\n  children: ReactNode;\n}\n\nconst VARIANT_CLASSES: Record<NonNullable<ButtonProps[\"variant\"]>, string> = {\n  primary:\n    \"bg-[var(--accent-primary)] text-[var(--accent-ink)] border-transparent hover:opacity-90\",\n  secondary:\n    \"bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-subtle)] hover:bg-[var(--bg-elevated)]\",\n  ghost:\n    \"bg-transparent text-[var(--text-primary)] border-transparent hover:bg-[var(--bg-elevated)]\",\n  danger:\n    \"bg-[var(--status-danger)] text-[var(--accent-ink)] border-transparent hover:opacity-90\",\n};\n\nconst SIZE_CLASSES: Record<NonNullable<ButtonProps[\"size\"]>, string> = {\n  sm: \"h-8 px-3 text-xs gap-1.5\",\n  md: \"h-9 px-4 text-sm gap-2\",\n  lg: \"h-10 px-5 text-sm gap-2\",\n};\n\nexport function Button({\n  variant = \"primary\",\n  size = \"md\",\n  loading = false,\n  disabled = false,\n  type = \"button\",\n  className = \"\",\n  children,\n  ...props\n}: ButtonProps) {\n  const isDisabled = disabled || loading;\n\n  return (\n    <button\n      type={type}\n      disabled={isDisabled}\n      aria-busy={loading || undefined}\n      className={`inline-flex items-center justify-center rounded-[var(--radius-md)] border font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface)] disabled:cursor-not-allowed disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}\n      {...props}\n    >\n      {loading && (\n        <span\n          aria-hidden=\"true\"\n          className=\"h-3.5 w-3.5 animate-spin motion-reduce:animate-none rounded-full border-2 border-current border-t-transparent\"\n        />\n      )}\n      <span>{children}</span>\n    </button>\n  );\n}\n```\n\n## Form Field (`form-field`)\n\n- Category: `form`\n- Theme: `default`\n- States: `default`, `focus-visible`, `invalid`, `disabled`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `text.primary` | `var(--text-primary)` | `#f2f4f7` | yes |\n| `text.secondary` | `var(--text-secondary)` | `#a1aab5` | yes |\n| `text.muted` | `var(--text-muted)` | `#5c6570` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `border.strong` | `var(--border-strong)` | `#414954` | yes |\n| `accent.primary` | `var(--accent-primary)` | `oklch(0.68 0.16 218)` | yes |\n| `status.danger` | `var(--status-danger)` | `#d94f4f` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Associate <label htmlFor={id}> with the input id.\n- Bind helper and error text via aria-describedby.\n- Set aria-invalid when an error message is present and render it with role='alert'.\n\nRegistry references:\n- **shadcn/ui Input** (`shadcn`): `npx shadcn@latest add input` (https://ui.shadcn.com/docs/components/input)\n- **Origin UI comp-01** (`origin-ui`): `npx shadcn@latest add https://originui.com/r/comp-01.json` (https://originui.com/r/comp-01.json)\n- **21st.dev search: form input** (`21st-dev`): `npx @21st-dev/cli@latest find \"form input\"` (https://21st.dev/community/components?q=form%20input)\n\n```tsx\nimport { useId, type InputHTMLAttributes } from \"react\";\n\nexport interface FormFieldProps extends InputHTMLAttributes<HTMLInputElement> {\n  label: string;\n  hint?: string;\n  error?: string;\n}\n\nexport function FormField({\n  label,\n  hint,\n  error,\n  id,\n  required = false,\n  disabled = false,\n  className = \"\",\n  ...props\n}: FormFieldProps) {\n  const generatedId = useId();\n  const inputId = id ?? generatedId;\n  const hintId = hint ? `${inputId}-hint` : undefined;\n  const errorId = error ? `${inputId}-error` : undefined;\n  const describedBy = [hintId, errorId].filter(Boolean).join(\" \") || undefined;\n\n  return (\n    <div className=\"flex flex-col gap-1.5\">\n      <label\n        htmlFor={inputId}\n        className=\"text-sm font-medium text-[var(--text-primary)]\"\n      >\n        {label}\n        {required && (\n          <span aria-hidden=\"true\" className=\"ml-0.5 text-[var(--status-danger)]\">\n            *\n          </span>\n        )}\n      </label>\n      <input\n        id={inputId}\n        required={required}\n        disabled={disabled}\n        aria-invalid={error ? true : undefined}\n        aria-describedby={describedBy}\n        className={`h-9 w-full rounded-[var(--radius-md)] border bg-[var(--bg-surface)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] disabled:cursor-not-allowed disabled:bg-[var(--bg-elevated)] disabled:opacity-60 ${error ? \"border-[var(--status-danger)]\" : \"border-[var(--border-strong)]\"} ${className}`}\n        {...props}\n      />\n      {hint && !error && (\n        <p id={hintId} className=\"text-xs text-[var(--text-secondary)]\">\n          {hint}\n        </p>\n      )}\n      {error && (\n        <p id={errorId} role=\"alert\" className=\"text-xs font-medium text-[var(--status-danger)]\">\n          {error}\n        </p>\n      )}\n    </div>\n  );\n}\n```\n\n## Data Table (`data-table`)\n\n- Category: `data`\n- Theme: `default`\n- States: `default`, `loading`, `empty`, `error`, `hover`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `text.primary` | `var(--text-primary)` | `#f2f4f7` | yes |\n| `text.secondary` | `var(--text-secondary)` | `#a1aab5` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `status.danger` | `var(--status-danger)` | `#d94f4f` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Use native <table>, <thead>, <tbody>, and scope='col' on header cells.\n- Wrap tables in overflow-x-auto to preserve mobile scrollability.\n- Apply tabular-nums to numeric columns for vertical scannability.\n\nRegistry references:\n- **shadcn/ui Table** (`shadcn`): `npx shadcn@latest add table` (https://ui.shadcn.com/docs/components/table)\n- **21st.dev search: data table** (`21st-dev`): `npx @21st-dev/cli@latest find \"data table\"` (https://21st.dev/community/components?q=data%20table)\n\n```tsx\nimport type { ReactNode } from \"react\";\n\nexport interface DataTableColumn<T> {\n  key: keyof T & string;\n  header: string;\n  align?: \"left\" | \"right\";\n  render?: (row: T) => ReactNode;\n}\n\nexport interface DataTableProps<T extends { id: string }> {\n  columns: DataTableColumn<T>[];\n  rows: T[];\n  isLoading?: boolean;\n  error?: string | null;\n  emptyMessage?: string;\n}\n\nexport function DataTable<T extends { id: string }>({\n  columns,\n  rows,\n  isLoading = false,\n  error = null,\n  emptyMessage = \"No matching records found.\",\n}: DataTableProps<T>) {\n  if (error) {\n    return (\n      <div\n        role=\"alert\"\n        className=\"rounded-[var(--radius-md)] border border-[var(--status-danger)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--status-danger)]\"\n      >\n        {error}\n      </div>\n    );\n  }\n\n  return (\n    <div className=\"overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)]\">\n      <table className=\"w-full border-collapse text-left text-sm\">\n        <thead className=\"border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]\">\n          <tr>\n            {columns.map((col) => (\n              <th\n                key={col.key}\n                scope=\"col\"\n                className={`px-4 py-2.5 text-xs font-medium uppercase tracking-wide text-[var(--text-secondary)] ${col.align === \"right\" ? \"text-right\" : \"text-left\"}`}\n              >\n                {col.header}\n              </th>\n            ))}\n          </tr>\n        </thead>\n        <tbody className=\"divide-y divide-[var(--border-subtle)]\">\n          {isLoading ? (\n            Array.from({ length: 4 }).map((_, i) => (\n              <tr key={`skeleton-${i}`} aria-busy=\"true\">\n                {columns.map((col) => (\n                  <td key={col.key} className=\"px-4 py-3\">\n                    <div className=\"h-4 w-3/4 animate-pulse motion-reduce:animate-none rounded-[var(--radius-md)] bg-[var(--bg-elevated)]\" />\n                  </td>\n                ))}\n              </tr>\n            ))\n          ) : rows.length === 0 ? (\n            <tr>\n              <td\n                colSpan={columns.length}\n                className=\"px-4 py-10 text-center text-sm text-[var(--text-secondary)]\"\n              >\n                {emptyMessage}\n              </td>\n            </tr>\n          ) : (\n            rows.map((row) => (\n              <tr key={row.id} className=\"transition-colors hover:bg-[var(--bg-elevated)]\">\n                {columns.map((col) => (\n                  <td\n                    key={col.key}\n                    className={`px-4 py-3 text-[var(--text-primary)] ${col.align === \"right\" ? \"text-right tabular-nums\" : \"text-left\"}`}\n                  >\n                    {col.render ? col.render(row) : String(row[col.key] ?? \"\")}\n                  </td>\n                ))}\n              </tr>\n            ))\n          )}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n```\n\n## Command Palette (`command-palette`)\n\n- Category: `navigation`\n- Theme: `default`\n- States: `open`, `closed`, `filtered`, `active-option`, `empty`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `bg.canvas` | `var(--bg-canvas)` | `#0e1012` | yes |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `text.primary` | `var(--text-primary)` | `#f2f4f7` | yes |\n| `text.secondary` | `var(--text-secondary)` | `#a1aab5` | yes |\n| `text.muted` | `var(--text-muted)` | `#5c6570` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `border.strong` | `var(--border-strong)` | `#414954` | yes |\n| `accent.primary` | `var(--accent-primary)` | `oklch(0.68 0.16 218)` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Render container as role='dialog' aria-modal='true' with a descriptive aria-label.\n- Bind input to listbox options with role='listbox' and role='option'.\n- Support ArrowDown, ArrowUp, Enter, and Escape keyboard handling.\n\nRegistry references:\n- **shadcn/ui Command** (`shadcn`): `npx shadcn@latest add command` (https://ui.shadcn.com/docs/components/command)\n- **21st.dev search: command palette** (`21st-dev`): `npx @21st-dev/cli@latest find \"command palette\"` (https://21st.dev/community/components?q=command%20palette)\n\n```tsx\nimport { useEffect, useState } from \"react\";\n\nexport interface CommandItem {\n  id: string;\n  label: string;\n  group?: string;\n  shortcut?: string;\n  onSelect: () => void;\n}\n\nexport interface CommandPaletteProps {\n  open: boolean;\n  items: CommandItem[];\n  onClose: () => void;\n  placeholder?: string;\n}\n\nexport function CommandPalette({\n  open,\n  items,\n  onClose,\n  placeholder = \"Search commands...\",\n}: CommandPaletteProps) {\n  const [query, setQuery] = useState(\"\");\n  const [activeIndex, setActiveIndex] = useState(0);\n\n  const filtered = items.filter((item) =>\n    item.label.toLowerCase().includes(query.trim().toLowerCase()),\n  );\n\n  useEffect(() => {\n    if (!open) return;\n    setQuery(\"\");\n    setActiveIndex(0);\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") onClose();\n    };\n    window.addEventListener(\"keydown\", onKeyDown);\n    return () => window.removeEventListener(\"keydown\", onKeyDown);\n  }, [open, onClose]);\n\n  if (!open) return null;\n\n  return (\n    <div\n      className=\"fixed inset-0 z-50 flex items-start justify-center bg-[var(--bg-canvas)]/80 px-4 pt-24 backdrop-blur-sm\"\n      onClick={onClose}\n    >\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-label=\"Command palette\"\n        className=\"w-full max-w-lg overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-xl\"\n        onClick={(e) => e.stopPropagation()}\n      >\n        <input\n          type=\"search\"\n          autoFocus\n          value={query}\n          onChange={(e) => {\n            setQuery(e.target.value);\n            setActiveIndex(0);\n          }}\n          onKeyDown={(e) => {\n            if (e.key === \"ArrowDown\" && filtered.length > 0) {\n              e.preventDefault();\n              setActiveIndex((prev) => (prev + 1) % filtered.length);\n            } else if (e.key === \"ArrowUp\" && filtered.length > 0) {\n              e.preventDefault();\n              setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);\n            } else if (e.key === \"Enter\" && filtered[activeIndex]) {\n              filtered[activeIndex].onSelect();\n              onClose();\n            }\n          }}\n          placeholder={placeholder}\n          aria-label=\"Filter commands\"\n          className=\"h-12 w-full border-b border-[var(--border-subtle)] bg-transparent px-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-primary)]\"\n        />\n        <ul role=\"listbox\" aria-label=\"Commands\" className=\"max-h-72 overflow-y-auto p-1.5\">\n          {filtered.length === 0 ? (\n            <li className=\"px-3 py-8 text-center text-sm text-[var(--text-secondary)]\">\n              No matching commands.\n            </li>\n          ) : (\n            filtered.map((item, idx) => (\n              <li key={item.id} role=\"option\" aria-selected={idx === activeIndex}>\n                <button\n                  type=\"button\"\n                  onMouseEnter={() => setActiveIndex(idx)}\n                  onClick={() => {\n                    item.onSelect();\n                    onClose();\n                  }}\n                  className={`flex w-full items-center justify-between rounded-[var(--radius-md)] px-3 py-2 text-left text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${idx === activeIndex ? \"bg-[var(--bg-elevated)] text-[var(--text-primary)]\" : \"text-[var(--text-secondary)]\"}`}\n                >\n                  <span>{item.label}</span>\n                  {item.shortcut && (\n                    <kbd className=\"rounded-[var(--radius-md)] border border-[var(--border-subtle)] px-1.5 py-0.5 font-mono text-xs text-[var(--text-muted)]\">\n                      {item.shortcut}\n                    </kbd>\n                  )}\n                </button>\n              </li>\n            ))\n          )}\n        </ul>\n      </div>\n    </div>\n  );\n}\n```\n\n## Empty State (`empty-state`)\n\n- Category: `feedback`\n- Theme: `default`\n- States: `default`, `with-action`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `text.primary` | `var(--text-primary)` | `#f2f4f7` | yes |\n| `text.secondary` | `var(--text-secondary)` | `#a1aab5` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `accent.primary` | `var(--accent-primary)` | `oklch(0.68 0.16 218)` | yes |\n| `accent.ink` | `var(--accent-ink)` | `#081216` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Use semantic heading hierarchy appropriate to the surrounding view.\n- Keep the primary CTA button clearly labeled with the resulting action.\n\nRegistry references:\n- **shadcn/ui Card** (`shadcn`): `npx shadcn@latest add card` (https://ui.shadcn.com/docs/components/card)\n- **21st.dev search: empty state** (`21st-dev`): `npx @21st-dev/cli@latest find \"empty state\"` (https://21st.dev/community/components?q=empty%20state)\n\n```tsx\nimport type { ReactNode } from \"react\";\n\nexport interface EmptyStateProps {\n  title: string;\n  description: string;\n  icon?: ReactNode;\n  actionLabel?: string;\n  onAction?: () => void;\n}\n\nexport function EmptyState({\n  title,\n  description,\n  icon,\n  actionLabel,\n  onAction,\n}: EmptyStateProps) {\n  return (\n    <section\n      aria-label={title}\n      className=\"flex flex-col items-center justify-center rounded-[var(--radius-md)] border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-12 text-center\"\n    >\n      {icon && (\n        <div\n          aria-hidden=\"true\"\n          className=\"mb-4 flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]\"\n        >\n          {icon}\n        </div>\n      )}\n      <h3 className=\"text-base font-semibold text-[var(--text-primary)]\">{title}</h3>\n      <p className=\"mt-1.5 max-w-sm text-sm text-[var(--text-secondary)]\">{description}</p>\n      {actionLabel && onAction && (\n        <button\n          type=\"button\"\n          onClick={onAction}\n          className=\"mt-5 inline-flex h-9 items-center justify-center rounded-[var(--radius-md)] bg-[var(--accent-primary)] px-4 text-sm font-medium text-[var(--accent-ink)] transition-opacity hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-surface)]\"\n        >\n          {actionLabel}\n        </button>\n      )}\n    </section>\n  );\n}\n```\n\n## Error Card (`error-card`)\n\n- Category: `feedback`\n- Theme: `default`\n- States: `default`, `retrying`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `text.primary` | `var(--text-primary)` | `#f2f4f7` | yes |\n| `text.secondary` | `var(--text-secondary)` | `#a1aab5` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `status.danger` | `var(--status-danger)` | `#d94f4f` | yes |\n| `accent.primary` | `var(--accent-primary)` | `oklch(0.68 0.16 218)` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Use role='alert' so screen readers announce the failure promptly.\n- Avoid exposing raw stack traces to end users; keep technical codes optional.\n\nRegistry references:\n- **shadcn/ui Card** (`shadcn`): `npx shadcn@latest add card` (https://ui.shadcn.com/docs/components/card)\n- **21st.dev search: error card** (`21st-dev`): `npx @21st-dev/cli@latest find \"error card\"` (https://21st.dev/community/components?q=error%20card)\n\n```tsx\nexport interface ErrorCardProps {\n  title?: string;\n  message: string;\n  detail?: string;\n  isRetrying?: boolean;\n  onRetry?: () => void;\n}\n\nexport function ErrorCard({\n  title = \"Unable to load data\",\n  message,\n  detail,\n  isRetrying = false,\n  onRetry,\n}: ErrorCardProps) {\n  return (\n    <div\n      role=\"alert\"\n      className=\"flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--status-danger)] bg-[var(--bg-surface)] p-5\"\n    >\n      <div className=\"space-y-1\">\n        <h3 className=\"text-sm font-semibold text-[var(--text-primary)]\">{title}</h3>\n        <p className=\"text-sm text-[var(--text-secondary)]\">{message}</p>\n        {detail && (\n          <code className=\"block rounded-[var(--radius-md)] bg-[var(--bg-elevated)] px-2.5 py-1.5 font-mono text-xs text-[var(--text-secondary)]\">\n            {detail}\n          </code>\n        )}\n      </div>\n      {onRetry && (\n        <div>\n          <button\n            type=\"button\"\n            disabled={isRetrying}\n            aria-busy={isRetrying || undefined}\n            onClick={onRetry}\n            className=\"inline-flex h-8 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 text-xs font-medium text-[var(--text-primary)] transition-colors hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] disabled:cursor-not-allowed disabled:opacity-50\"\n          >\n            {isRetrying ? \"Retrying...\" : \"Try again\"}\n          </button>\n        </div>\n      )}\n    </div>\n  );\n}\n```\n\n## Dialog (`dialog`)\n\n- Category: `overlay`\n- Theme: `default`\n- States: `open`, `closed`, `focus-visible`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `bg.canvas` | `var(--bg-canvas)` | `#0e1012` | yes |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `text.primary` | `var(--text-primary)` | `#f2f4f7` | yes |\n| `text.secondary` | `var(--text-secondary)` | `#a1aab5` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `border.strong` | `var(--border-strong)` | `#414954` | yes |\n| `accent.primary` | `var(--accent-primary)` | `oklch(0.68 0.16 218)` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Use role='dialog', aria-modal='true', and aria-labelledby pointing to the heading.\n- Dismiss on Escape and restore focus to the trigger element when closing.\n- Provide an accessible aria-label on the close icon button.\n\nRegistry references:\n- **shadcn/ui Dialog** (`shadcn`): `npx shadcn@latest add dialog` (https://ui.shadcn.com/docs/components/dialog)\n- **21st.dev search: dialog modal** (`21st-dev`): `npx @21st-dev/cli@latest find \"dialog modal\"` (https://21st.dev/community/components?q=dialog%20modal)\n\n```tsx\nimport { useEffect, useId, type ReactNode } from \"react\";\n\nexport interface DialogProps {\n  open: boolean;\n  title: string;\n  description?: string;\n  onClose: () => void;\n  children: ReactNode;\n  footer?: ReactNode;\n}\n\nexport function Dialog({\n  open,\n  title,\n  description,\n  onClose,\n  children,\n  footer,\n}: DialogProps) {\n  const titleId = useId();\n  const descId = useId();\n\n  useEffect(() => {\n    if (!open) return;\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") onClose();\n    };\n    window.addEventListener(\"keydown\", onKeyDown);\n    return () => window.removeEventListener(\"keydown\", onKeyDown);\n  }, [open, onClose]);\n\n  if (!open) return null;\n\n  return (\n    <div\n      className=\"fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-canvas)]/80 p-4 backdrop-blur-sm\"\n      onClick={onClose}\n    >\n      <div\n        role=\"dialog\"\n        aria-modal=\"true\"\n        aria-labelledby={titleId}\n        aria-describedby={description ? descId : undefined}\n        className=\"w-full max-w-md rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-xl\"\n        onClick={(e) => e.stopPropagation()}\n      >\n        <div className=\"flex items-start justify-between gap-4\">\n          <div className=\"space-y-1\">\n            <h2 id={titleId} className=\"text-base font-semibold text-[var(--text-primary)]\">\n              {title}\n            </h2>\n            {description && (\n              <p id={descId} className=\"text-sm text-[var(--text-secondary)]\">\n                {description}\n              </p>\n            )}\n          </div>\n          <button\n            type=\"button\"\n            aria-label=\"Close dialog\"\n            onClick={onClose}\n            className=\"inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-md)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]\"\n          >\n            <svg viewBox=\"0 0 16 16\" className=\"h-4 w-4\" aria-hidden=\"true\">\n              <path\n                d=\"M4 4l8 8M12 4l-8 8\"\n                stroke=\"currentColor\"\n                strokeWidth=\"1.5\"\n                strokeLinecap=\"round\"\n              />\n            </svg>\n          </button>\n        </div>\n        <div className=\"mt-4 text-sm text-[var(--text-primary)]\">{children}</div>\n        {footer && (\n          <div className=\"mt-6 flex items-center justify-end gap-2 border-t border-[var(--border-subtle)] pt-4\">\n            {footer}\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n```\n\n## Stats Card (`stats-card`)\n\n- Category: `data`\n- Theme: `default`\n- States: `default`, `loading`, `positive-delta`, `negative-delta`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `text.primary` | `var(--text-primary)` | `#f2f4f7` | yes |\n| `text.secondary` | `var(--text-secondary)` | `#a1aab5` | yes |\n| `text.muted` | `var(--text-muted)` | `#5c6570` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `status.ok` | `var(--status-ok)` | `#2fa36b` | yes |\n| `status.danger` | `var(--status-danger)` | `#d94f4f` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Render numbers with tabular-nums to prevent layout shift during updates.\n- Do not rely on color alone for deltas; include explicit +/- prefix or label.\n\nRegistry references:\n- **shadcn/ui Card** (`shadcn`): `npx shadcn@latest add card` (https://ui.shadcn.com/docs/components/card)\n- **Magic UI Magic Card** (`magic-ui`): `npx shadcn@latest add https://magicui.design/r/magic-card.json` (https://magicui.design/r/magic-card.json)\n- **React Bits SpotlightCard** (`react-bits`): `npx shadcn@latest add https://reactbits.dev/r/SpotlightCard-JS-TW.json` (https://reactbits.dev/r/SpotlightCard-JS-TW.json)\n- **21st.dev search: stats card** (`21st-dev`): `npx @21st-dev/cli@latest find \"stats card\"` (https://21st.dev/community/components?q=stats%20card)\n\n```tsx\nexport interface StatsCardProps {\n  label: string;\n  value: string | number;\n  delta?: string;\n  deltaTone?: \"positive\" | \"negative\" | \"neutral\";\n  hint?: string;\n  isLoading?: boolean;\n}\n\nconst DELTA_CLASSES: Record<NonNullable<StatsCardProps[\"deltaTone\"]>, string> = {\n  positive: \"text-[var(--status-ok)]\",\n  negative: \"text-[var(--status-danger)]\",\n  neutral: \"text-[var(--text-secondary)]\",\n};\n\nexport function StatsCard({\n  label,\n  value,\n  delta,\n  deltaTone = \"neutral\",\n  hint,\n  isLoading = false,\n}: StatsCardProps) {\n  return (\n    <article className=\"flex flex-col gap-2 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5\">\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-xs font-medium uppercase tracking-wide text-[var(--text-secondary)]\">\n          {label}\n        </span>\n        {delta && !isLoading && (\n          <span className={`text-xs font-medium tabular-nums ${DELTA_CLASSES[deltaTone]}`}>\n            {delta}\n          </span>\n        )}\n      </div>\n      {isLoading ? (\n        <div\n          aria-busy=\"true\"\n          className=\"h-8 w-28 animate-pulse motion-reduce:animate-none rounded-[var(--radius-md)] bg-[var(--bg-elevated)]\"\n        />\n      ) : (\n        <p className=\"text-2xl font-semibold tracking-tight tabular-nums text-[var(--text-primary)]\">\n          {value}\n        </p>\n      )}\n      {hint && <p className=\"text-xs text-[var(--text-muted)]\">{hint}</p>}\n    </article>\n  );\n}\n```\n\n## Tabs (`tabs`)\n\n- Category: `navigation`\n- Theme: `default`\n- States: `default`, `selected`, `focus-visible`, `disabled`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `text.primary` | `var(--text-primary)` | `#f2f4f7` | yes |\n| `text.secondary` | `var(--text-secondary)` | `#a1aab5` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `accent.primary` | `var(--accent-primary)` | `oklch(0.68 0.16 218)` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Implement role='tablist', role='tab', role='tabpanel', aria-selected, and aria-controls.\n- Support ArrowLeft/ArrowRight focus movement with roving tabIndex.\n\nRegistry references:\n- **shadcn/ui Tabs** (`shadcn`): `npx shadcn@latest add tabs` (https://ui.shadcn.com/docs/components/tabs)\n- **21st.dev search: tabs** (`21st-dev`): `npx @21st-dev/cli@latest find \"tabs\"` (https://21st.dev/community/components?q=tabs)\n\n```tsx\nimport { useId, type ReactNode } from \"react\";\n\nexport interface TabItem {\n  id: string;\n  label: string;\n  disabled?: boolean;\n  content: ReactNode;\n}\n\nexport interface TabsProps {\n  items: TabItem[];\n  activeId: string;\n  onChange: (id: string) => void;\n  ariaLabel?: string;\n}\n\nexport function Tabs({\n  items,\n  activeId,\n  onChange,\n  ariaLabel = \"Sections\",\n}: TabsProps) {\n  const baseId = useId();\n  const activeItem = items.find((item) => item.id === activeId) ?? items[0];\n\n  if (items.length === 0) return null;\n\n  const handleKeyDown = (index: number, key: string) => {\n    const enabled = items.filter((item) => !item.disabled);\n    if (enabled.length === 0) return;\n    const current = items[index];\n    if (!current) return;\n    const enabledPos = enabled.findIndex((item) => item.id === current.id);\n    if (key === \"ArrowRight\") {\n      const next = enabled[(enabledPos + 1) % enabled.length];\n      if (next) onChange(next.id);\n    } else if (key === \"ArrowLeft\") {\n      const prev = enabled[(enabledPos - 1 + enabled.length) % enabled.length];\n      if (prev) onChange(prev.id);\n    }\n  };\n\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div\n        role=\"tablist\"\n        aria-label={ariaLabel}\n        className=\"inline-flex w-fit items-center gap-1 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-1\"\n      >\n        {items.map((item, idx) => {\n          const selected = activeItem?.id === item.id;\n          return (\n            <button\n              key={item.id}\n              id={`${baseId}-tab-${item.id}`}\n              type=\"button\"\n              role=\"tab\"\n              aria-selected={selected}\n              aria-controls={`${baseId}-panel-${item.id}`}\n              tabIndex={selected ? 0 : -1}\n              disabled={item.disabled}\n              onClick={() => onChange(item.id)}\n              onKeyDown={(e) => handleKeyDown(idx, e.key)}\n              className={`rounded-[var(--radius-md)] px-3 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] disabled:cursor-not-allowed disabled:opacity-50 ${selected ? \"bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm\" : \"text-[var(--text-secondary)] hover:text-[var(--text-primary)]\"}`}\n            >\n              {item.label}\n            </button>\n          );\n        })}\n      </div>\n      {activeItem && (\n        <div\n          id={`${baseId}-panel-${activeItem.id}`}\n          role=\"tabpanel\"\n          aria-labelledby={`${baseId}-tab-${activeItem.id}`}\n        >\n          {activeItem.content}\n        </div>\n      )}\n    </div>\n  );\n}\n```\n\n## Skeleton Loader (`skeleton-loader`)\n\n- Category: `feedback`\n- Theme: `default`\n- States: `loading`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Wrap skeleton regions with aria-busy='true' and an sr-only status label.\n- Disable pulse animation under prefers-reduced-motion via motion-reduce:animate-none.\n\nRegistry references:\n- **shadcn/ui Skeleton** (`shadcn`): `npx shadcn@latest add skeleton` (https://ui.shadcn.com/docs/components/skeleton)\n- **21st.dev search: skeleton loader** (`21st-dev`): `npx @21st-dev/cli@latest find \"skeleton loader\"` (https://21st.dev/community/components?q=skeleton%20loader)\n\n```tsx\nexport interface SkeletonLoaderProps {\n  lines?: number;\n  label?: string;\n  showHeader?: boolean;\n}\n\nexport function SkeletonLoader({\n  lines = 3,\n  label = \"Loading content\",\n  showHeader = true,\n}: SkeletonLoaderProps) {\n  return (\n    <div\n      role=\"status\"\n      aria-busy=\"true\"\n      aria-label={label}\n      className=\"flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5\"\n    >\n      <span className=\"sr-only\">{label}</span>\n      {showHeader && (\n        <div className=\"h-5 w-1/3 animate-pulse motion-reduce:animate-none rounded-[var(--radius-md)] bg-[var(--bg-elevated)]\" />\n      )}\n      {Array.from({ length: lines }).map((_, idx) => (\n        <div\n          key={idx}\n          className={`h-4 animate-pulse motion-reduce:animate-none rounded-[var(--radius-md)] bg-[var(--bg-elevated)] ${idx === lines - 1 ? \"w-2/3\" : \"w-full\"}`}\n        />\n      ))}\n    </div>\n  );\n}\n```\n\n## Filter Toolbar (`filter-toolbar`)\n\n- Category: `layout`\n- Theme: `default`\n- States: `default`, `filtered`, `focus-visible`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `text.primary` | `var(--text-primary)` | `#f2f4f7` | yes |\n| `text.secondary` | `var(--text-secondary)` | `#a1aab5` | yes |\n| `text.muted` | `var(--text-muted)` | `#5c6570` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `border.strong` | `var(--border-strong)` | `#414954` | yes |\n| `accent.primary` | `var(--accent-primary)` | `oklch(0.68 0.16 218)` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Provide explicit aria-label on search and select controls when labels are visually compact.\n- Display live result counts using tabular-nums and aria-live='polite'.\n\nRegistry references:\n- **shadcn/ui Input** (`shadcn`): `npx shadcn@latest add input` (https://ui.shadcn.com/docs/components/input)\n- **21st.dev search: filter toolbar** (`21st-dev`): `npx @21st-dev/cli@latest find \"filter toolbar\"` (https://21st.dev/community/components?q=filter%20toolbar)\n\n```tsx\nexport interface FilterOption {\n  value: string;\n  label: string;\n}\n\nexport interface FilterToolbarProps {\n  query: string;\n  onQueryChange: (value: string) => void;\n  status: string;\n  statusOptions: FilterOption[];\n  onStatusChange: (value: string) => void;\n  resultCount: number;\n  onReset?: () => void;\n}\n\nexport function FilterToolbar({\n  query,\n  onQueryChange,\n  status,\n  statusOptions,\n  onStatusChange,\n  resultCount,\n  onReset,\n}: FilterToolbarProps) {\n  const hasFilters = query.trim().length > 0 || status !== \"all\";\n\n  return (\n    <div\n      role=\"region\"\n      aria-label=\"Filter controls\"\n      className=\"flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3\"\n    >\n      <div className=\"flex flex-1 flex-wrap items-center gap-2\">\n        <input\n          type=\"search\"\n          aria-label=\"Search records\"\n          value={query}\n          onChange={(e) => onQueryChange(e.target.value)}\n          placeholder=\"Search...\"\n          className=\"h-9 min-w-[200px] flex-1 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]\"\n        />\n        <select\n          aria-label=\"Filter by status\"\n          value={status}\n          onChange={(e) => onStatusChange(e.target.value)}\n          className=\"h-9 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 text-sm text-[var(--text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]\"\n        >\n          {statusOptions.map((opt) => (\n            <option key={opt.value} value={opt.value}>\n              {opt.label}\n            </option>\n          ))}\n        </select>\n        {hasFilters && onReset && (\n          <button\n            type=\"button\"\n            onClick={onReset}\n            className=\"h-9 rounded-[var(--radius-md)] px-3 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]\"\n          >\n            Reset\n          </button>\n        )}\n      </div>\n      <span\n        aria-live=\"polite\"\n        className=\"text-xs font-medium tabular-nums text-[var(--text-secondary)]\"\n      >\n        {resultCount} {resultCount === 1 ? \"result\" : \"results\"}\n      </span>\n    </div>\n  );\n}\n```\n\n## Toast (`toast`)\n\n- Category: `feedback`\n- Theme: `default`\n- States: `default`, `success`, `error`, `dismissed`\n\n| Slot | Token | Value | Matched |\n| --- | --- | --- | --- |\n| `bg.surface` | `var(--bg-surface)` | `#16191d` | yes |\n| `bg.elevated` | `var(--bg-elevated)` | `#1f242a` | yes |\n| `text.primary` | `var(--text-primary)` | `#f2f4f7` | yes |\n| `text.secondary` | `var(--text-secondary)` | `#a1aab5` | yes |\n| `border.subtle` | `var(--border-subtle)` | `#2b3138` | yes |\n| `accent.primary` | `var(--accent-primary)` | `oklch(0.68 0.16 218)` | yes |\n| `status.ok` | `var(--status-ok)` | `#2fa36b` | yes |\n| `status.danger` | `var(--status-danger)` | `#d94f4f` | yes |\n| `radius.md` | `var(--radius-md)` | `8px` | yes |\n\nAccessibility:\n- Use role='alert' for error toasts and role='status' with aria-live='polite' otherwise.\n- Provide an accessible aria-label on the dismiss icon button.\n\nRegistry references:\n- **shadcn/ui Sonner** (`shadcn`): `npx shadcn@latest add sonner` (https://ui.shadcn.com/docs/components/sonner)\n- **21st.dev search: toast notification** (`21st-dev`): `npx @21st-dev/cli@latest find \"toast notification\"` (https://21st.dev/community/components?q=toast%20notification)\n\n```tsx\nexport interface ToastProps {\n  title: string;\n  description?: string;\n  tone?: \"default\" | \"success\" | \"error\";\n  onDismiss?: () => void;\n}\n\nconst TONE_BORDER: Record<NonNullable<ToastProps[\"tone\"]>, string> = {\n  default: \"border-[var(--border-subtle)]\",\n  success: \"border-[var(--status-ok)]\",\n  error: \"border-[var(--status-danger)]\",\n};\n\nexport function Toast({\n  title,\n  description,\n  tone = \"default\",\n  onDismiss,\n}: ToastProps) {\n  const isError = tone === \"error\";\n\n  return (\n    <div\n      role={isError ? \"alert\" : \"status\"}\n      aria-live={isError ? \"assertive\" : \"polite\"}\n      className={`flex w-full max-w-sm items-start justify-between gap-3 rounded-[var(--radius-md)] border bg-[var(--bg-surface)] p-4 shadow-lg ${TONE_BORDER[tone]}`}\n    >\n      <div className=\"space-y-0.5\">\n        <p className=\"text-sm font-medium text-[var(--text-primary)]\">{title}</p>\n        {description && (\n          <p className=\"text-xs text-[var(--text-secondary)]\">{description}</p>\n        )}\n      </div>\n      {onDismiss && (\n        <button\n          type=\"button\"\n          aria-label=\"Dismiss notification\"\n          onClick={onDismiss}\n          className=\"inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[var(--radius-md)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]\"\n        >\n          <svg viewBox=\"0 0 16 16\" className=\"h-3.5 w-3.5\" aria-hidden=\"true\">\n            <path\n              d=\"M4 4l8 8M12 4l-8 8\"\n              stroke=\"currentColor\"\n              strokeWidth=\"1.5\"\n              strokeLinecap=\"round\"\n            />\n          </svg>\n        </button>\n      )}\n    </div>\n  );\n}\n```\n",
+  "agentRulesMd": "<!-- tokenlock:start -->\n## TokenLock Design System Enforcement\n\nNever build barebones or generic UI from scratch. Inspect locked contracts in `DESIGN.md` and `PATTERNS.md`, then start from the researched component blueprints below or verified registries (shadcn/ui, 21st.dev, Magic UI, Origin UI, Aceternity UI, React Bits).\n\n### Project Snapshot\n- Lock hash: `0b6168dd7e8d`\n- Themes: `default`, `light`, `theme`\n- Tokens: 48 locked\n- Components (2): `Button`, `Panel`\n- Reference docs: `DESIGN.md` (locked tokens and prop contracts), `PATTERNS.md` (full token-adapted TSX blueprints)\n\n### Required Workflow\n- **MCP loop (use first when connected):** call `get_design_tokens` -> `search_component_patterns` / `get_component_blueprint` -> adapt strictly to locked tokens -> verify with `validate_snippet` and `audit_component_quality` (target: 0 drift errors, quality score >= 95).\n- **CLI fallback:** `tokenlock add <id> --dir .` (scaffolds token-bound `.tsx` into `src/components/`), `tokenlock patterns`, `tokenlock pattern <id>`, `tokenlock check --dir .`, `tokenlock quality --dir .`.\n- **External registries:** `npx shadcn@latest add <name>` and `npx @21st-dev/cli@latest find \"<query>\"` (or browse `https://21st.dev/community/components?q=<query>`). Keep `TWENTY_FIRST_API_KEY` in environment variables only; never commit secrets.\n\n### Component Blueprints\n| ID | Category | File | Registry Command (shadcn / 21st.dev) | Required States |\n| --- | --- | --- | --- | --- |\n| `button` | `action` | `Button.tsx` | `npx shadcn@latest add button` / `npx @21st-dev/cli@latest find \"button\"` | `default`, `hover`, `focus-visible`, `disabled`, `loading` |\n| `form-field` | `form` | `FormField.tsx` | `npx shadcn@latest add input` / `npx @21st-dev/cli@latest find \"form input\"` | `default`, `focus-visible`, `invalid`, `disabled` |\n| `data-table` | `data` | `DataTable.tsx` | `npx shadcn@latest add table` / `npx @21st-dev/cli@latest find \"data table\"` | `default`, `loading`, `empty`, `error`, `hover` |\n| `command-palette` | `navigation` | `CommandPalette.tsx` | `npx shadcn@latest add command` / `npx @21st-dev/cli@latest find \"command palette\"` | `open`, `closed`, `filtered`, `active-option`, `empty` |\n| `empty-state` | `feedback` | `EmptyState.tsx` | `npx shadcn@latest add card` / `npx @21st-dev/cli@latest find \"empty state\"` | `default`, `with-action` |\n| `error-card` | `feedback` | `ErrorCard.tsx` | `npx shadcn@latest add card` / `npx @21st-dev/cli@latest find \"error card\"` | `default`, `retrying` |\n| `dialog` | `overlay` | `Dialog.tsx` | `npx shadcn@latest add dialog` / `npx @21st-dev/cli@latest find \"dialog modal\"` | `open`, `closed`, `focus-visible` |\n| `stats-card` | `data` | `StatsCard.tsx` | `npx shadcn@latest add card` / `npx @21st-dev/cli@latest find \"stats card\"` | `default`, `loading`, `positive-delta`, `negative-delta` |\n| `tabs` | `navigation` | `Tabs.tsx` | `npx shadcn@latest add tabs` / `npx @21st-dev/cli@latest find \"tabs\"` | `default`, `selected`, `focus-visible`, `disabled` |\n| `skeleton-loader` | `feedback` | `SkeletonLoader.tsx` | `npx shadcn@latest add skeleton` / `npx @21st-dev/cli@latest find \"skeleton loader\"` | `loading` |\n| `filter-toolbar` | `layout` | `FilterToolbar.tsx` | `npx shadcn@latest add input` / `npx @21st-dev/cli@latest find \"filter toolbar\"` | `default`, `filtered`, `focus-visible` |\n| `toast` | `feedback` | `Toast.tsx` | `npx shadcn@latest add sonner` / `npx @21st-dev/cli@latest find \"toast notification\"` | `default`, `success`, `error`, `dismissed` |\n\n### Hard Rules\n- No raw hex, `rgb()`, `hsl()`, or `oklch()` color literals outside token source files.\n- No fabricated `var(--name)` custom properties missing from `tokens.lock.json`.\n- No Tailwind arbitrary bracket values (for example `p-[17px]`, `rounded-[9px]`, `bg-[#...]`).\n- Pass only declared component props and listed union values.\n- Maintain WCAG 2.1 AA contrast (>= 4.5:1 normal text, >= 3.0:1 large text) across themes.\n- Never use `outline-none` without `focus-visible:ring-2`.\n- Include loading, empty, and error states where relevant.\n- Set `aria-label` on icon-only buttons.\n- No purple/pink SaaS glows and no inline layout hacks (`style={{ display: \"flex\", ... }}`).\n<!-- tokenlock:end -->",
+  "cursorRuleMdc": "---\ndescription: TokenLock design token, component blueprint, and UI quality enforcement\nglobs: **/*.{tsx,jsx,ts,js,css}\nalwaysApply: true\n---\n\n<!-- tokenlock:start -->\n## TokenLock Design System Enforcement\n\nNever build barebones or generic UI from scratch. Inspect locked contracts in `DESIGN.md` and `PATTERNS.md`, then start from the researched component blueprints below or verified registries (shadcn/ui, 21st.dev, Magic UI, Origin UI, Aceternity UI, React Bits).\n\n### Project Snapshot\n- Lock hash: `0b6168dd7e8d`\n- Themes: `default`, `light`, `theme`\n- Tokens: 48 locked\n- Components (2): `Button`, `Panel`\n- Reference docs: `DESIGN.md` (locked tokens and prop contracts), `PATTERNS.md` (full token-adapted TSX blueprints)\n\n### Required Workflow\n- **MCP loop (use first when connected):** call `get_design_tokens` -> `search_component_patterns` / `get_component_blueprint` -> adapt strictly to locked tokens -> verify with `validate_snippet` and `audit_component_quality` (target: 0 drift errors, quality score >= 95).\n- **CLI fallback:** `tokenlock add <id> --dir .` (scaffolds token-bound `.tsx` into `src/components/`), `tokenlock patterns`, `tokenlock pattern <id>`, `tokenlock check --dir .`, `tokenlock quality --dir .`.\n- **External registries:** `npx shadcn@latest add <name>` and `npx @21st-dev/cli@latest find \"<query>\"` (or browse `https://21st.dev/community/components?q=<query>`). Keep `TWENTY_FIRST_API_KEY` in environment variables only; never commit secrets.\n\n### Component Blueprints\n| ID | Category | File | Registry Command (shadcn / 21st.dev) | Required States |\n| --- | --- | --- | --- | --- |\n| `button` | `action` | `Button.tsx` | `npx shadcn@latest add button` / `npx @21st-dev/cli@latest find \"button\"` | `default`, `hover`, `focus-visible`, `disabled`, `loading` |\n| `form-field` | `form` | `FormField.tsx` | `npx shadcn@latest add input` / `npx @21st-dev/cli@latest find \"form input\"` | `default`, `focus-visible`, `invalid`, `disabled` |\n| `data-table` | `data` | `DataTable.tsx` | `npx shadcn@latest add table` / `npx @21st-dev/cli@latest find \"data table\"` | `default`, `loading`, `empty`, `error`, `hover` |\n| `command-palette` | `navigation` | `CommandPalette.tsx` | `npx shadcn@latest add command` / `npx @21st-dev/cli@latest find \"command palette\"` | `open`, `closed`, `filtered`, `active-option`, `empty` |\n| `empty-state` | `feedback` | `EmptyState.tsx` | `npx shadcn@latest add card` / `npx @21st-dev/cli@latest find \"empty state\"` | `default`, `with-action` |\n| `error-card` | `feedback` | `ErrorCard.tsx` | `npx shadcn@latest add card` / `npx @21st-dev/cli@latest find \"error card\"` | `default`, `retrying` |\n| `dialog` | `overlay` | `Dialog.tsx` | `npx shadcn@latest add dialog` / `npx @21st-dev/cli@latest find \"dialog modal\"` | `open`, `closed`, `focus-visible` |\n| `stats-card` | `data` | `StatsCard.tsx` | `npx shadcn@latest add card` / `npx @21st-dev/cli@latest find \"stats card\"` | `default`, `loading`, `positive-delta`, `negative-delta` |\n| `tabs` | `navigation` | `Tabs.tsx` | `npx shadcn@latest add tabs` / `npx @21st-dev/cli@latest find \"tabs\"` | `default`, `selected`, `focus-visible`, `disabled` |\n| `skeleton-loader` | `feedback` | `SkeletonLoader.tsx` | `npx shadcn@latest add skeleton` / `npx @21st-dev/cli@latest find \"skeleton loader\"` | `loading` |\n| `filter-toolbar` | `layout` | `FilterToolbar.tsx` | `npx shadcn@latest add input` / `npx @21st-dev/cli@latest find \"filter toolbar\"` | `default`, `filtered`, `focus-visible` |\n| `toast` | `feedback` | `Toast.tsx` | `npx shadcn@latest add sonner` / `npx @21st-dev/cli@latest find \"toast notification\"` | `default`, `success`, `error`, `dismissed` |\n\n### Hard Rules\n- No raw hex, `rgb()`, `hsl()`, or `oklch()` color literals outside token source files.\n- No fabricated `var(--name)` custom properties missing from `tokens.lock.json`.\n- No Tailwind arbitrary bracket values (for example `p-[17px]`, `rounded-[9px]`, `bg-[#...]`).\n- Pass only declared component props and listed union values.\n- Maintain WCAG 2.1 AA contrast (>= 4.5:1 normal text, >= 3.0:1 large text) across themes.\n- Never use `outline-none` without `focus-visible:ring-2`.\n- Include loading, empty, and error states where relevant.\n- Set `aria-label` on icon-only buttons.\n- No purple/pink SaaS glows and no inline layout hacks (`style={{ display: \"flex\", ... }}`).\n<!-- tokenlock:end -->\n",
+  "quality": {
+    "dir": "fixtures/demo-app",
+    "themes": [
+      "default",
+      "light",
+      "theme"
+    ],
+    "findings": [
+      {
+        "rule": "missing-disabled-state",
+        "severity": "info",
+        "file": "src/components/Button.tsx",
+        "line": 21,
+        "column": 6,
+        "message": "<button> sets disabled without a disabled: visual state class.",
+        "found": "<button disabled>",
+        "suggestion": "Add disabled:opacity-50 disabled:cursor-not-allowed to the className.",
+        "snippet": "<button"
+      },
+      {
+        "rule": "missing-loading-state",
+        "severity": "warn",
+        "file": "src/components/Button.tsx",
+        "line": 23,
+        "column": 29,
+        "message": "Component references async/loading state without rendering a loading indicator.",
+        "found": "loading",
+        "suggestion": "Render a skeleton, spinner, aria-busy attribute, or loading text while pending.",
+        "snippet": "disabled={disabled || loading}"
+      },
+      {
+        "rule": "missing-loading-state",
+        "severity": "warn",
+        "file": "src/pages/BillingPage.tsx",
+        "line": 19,
+        "column": 37,
+        "message": "Component references async/loading state without rendering a loading indicator.",
+        "found": "isLoading",
+        "suggestion": "Render a skeleton, spinner, aria-busy attribute, or loading text while pending.",
+        "snippet": "<Button variant=\"primary\" isLoading={true} size=\"md\">"
+      }
+    ],
+    "summary": {
+      "score": 96,
+      "errors": 0,
+      "warnings": 2,
+      "info": 1,
+      "totalFindings": 3,
+      "filesScanned": 4,
+      "byRule": {
+        "missing-disabled-state": 1,
+        "missing-loading-state": 2
+      }
+    }
+  },
+  "registryStatus": {
+    "configured": false,
+    "envVar": "TWENTY_FIRST_API_KEY",
+    "offline": true,
+    "shadcnRegistryUrl": "https://ui.shadcn.com/r/registries.json",
+    "twentyFirstEnabled": false
+  },
+  "mcpConfig": {
+    "cursor": {
+      "mcpServers": {
+        "tokenlock": {
+          "command": "npx",
+          "args": [
+            "tokenlock",
+            "mcp",
+            "--dir",
+            "."
+          ]
+        }
+      }
+    },
+    "claudeCode": {
+      "mcpServers": {
+        "tokenlock": {
+          "command": "npx",
+          "args": [
+            "tokenlock",
+            "mcp",
+            "--dir",
+            "."
+          ]
+        }
+      }
+    },
+    "codex": "[mcp_servers.tokenlock]\ncommand = \"npx\"\nargs = [\"tokenlock\", \"mcp\", \"--dir\", \".\"]"
+  },
+  "sarif": {
+    "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+      {
+        "tool": {
+          "driver": {
+            "name": "TokenLock",
+            "version": "0.1.0",
+            "informationUri": "https://github.com/MujtabaZadaii/tokenlock",
+            "rules": [
+              {
+                "id": "raw-color",
+                "name": "NoRawColor",
+                "shortDescription": {
+                  "text": "Raw color literal used outside token definition files. Replace with a locked token."
+                },
+                "defaultConfiguration": {
+                  "level": "error"
+                }
+              },
+              {
+                "id": "arbitrary-value",
+                "name": "NoArbitraryValue",
+                "shortDescription": {
+                  "text": "Tailwind arbitrary bracket value bypasses the locked scale. Replace with a locked utility."
+                },
+                "defaultConfiguration": {
+                  "level": "warning"
+                }
+              },
+              {
+                "id": "fabricated-var",
+                "name": "NoFabricatedVar",
+                "shortDescription": {
+                  "text": "CSS custom property reference is not declared in locked tokens."
+                },
+                "defaultConfiguration": {
+                  "level": "error"
+                }
+              },
+              {
+                "id": "unknown-prop",
+                "name": "NoUnknownProp",
+                "shortDescription": {
+                  "text": "JSX prop is not defined on the locked component contract."
+                },
+                "defaultConfiguration": {
+                  "level": "error"
+                }
+              },
+              {
+                "id": "invalid-prop-value",
+                "name": "NoInvalidPropValue",
+                "shortDescription": {
+                  "text": "JSX prop value is outside the locked union type."
+                },
+                "defaultConfiguration": {
+                  "level": "error"
+                }
+              },
+              {
+                "id": "contrast",
+                "name": "ContrastAA",
+                "shortDescription": {
+                  "text": "Token foreground/background pair falls below WCAG 2.1 AA contrast."
+                },
+                "defaultConfiguration": {
+                  "level": "warning"
+                }
+              }
+            ]
+          }
+        },
+        "results": [
+          {
+            "ruleId": "contrast",
+            "level": "warning",
+            "message": {
+              "text": "Contrast 3.22:1 (< 4.5:1) for --text-muted (#5c6570) on --bg-canvas (#0e1012) [default] Suggested replacement: --text-secondary"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/app/globals.css"
+                  },
+                  "region": {
+                    "startLine": 11,
+                    "startColumn": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "contrast",
+            "level": "warning",
+            "message": {
+              "text": "Contrast 2.98:1 (< 4.5:1) for --text-muted (#5c6570) on --bg-surface (#16191d) [default] Suggested replacement: --text-secondary"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/app/globals.css"
+                  },
+                  "region": {
+                    "startLine": 11,
+                    "startColumn": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "contrast",
+            "level": "warning",
+            "message": {
+              "text": "Contrast 2.64:1 (< 4.5:1) for --text-muted (#5c6570) on --bg-elevated (#1f242a) [default] Suggested replacement: --text-secondary"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/app/globals.css"
+                  },
+                  "region": {
+                    "startLine": 11,
+                    "startColumn": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "contrast",
+            "level": "warning",
+            "message": {
+              "text": "Contrast 3.65:1 (< 4.5:1) for --text-muted (#8a7f73) on --bg-canvas (#f7f7f5) [light] Suggested replacement: --text-secondary"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/app/globals.css"
+                  },
+                  "region": {
+                    "startLine": 39,
+                    "startColumn": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "contrast",
+            "level": "warning",
+            "message": {
+              "text": "Contrast 3.92:1 (< 4.5:1) for --text-muted (#8a7f73) on --bg-surface (#ffffff) [light] Suggested replacement: --text-secondary"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/app/globals.css"
+                  },
+                  "region": {
+                    "startLine": 39,
+                    "startColumn": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "contrast",
+            "level": "warning",
+            "message": {
+              "text": "Contrast 3.40:1 (< 4.5:1) for --text-muted (#8a7f73) on --bg-elevated (#efefeb) [light] Suggested replacement: --text-secondary"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/app/globals.css"
+                  },
+                  "region": {
+                    "startLine": 39,
+                    "startColumn": 1
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "arbitrary-value",
+            "level": "warning",
+            "message": {
+              "text": "Arbitrary Tailwind value p-[17px] bypasses the locked scale Suggested replacement: p-4"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/BillingPage.tsx"
+                  },
+                  "region": {
+                    "startLine": 7,
+                    "startColumn": 41
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "unknown-prop",
+            "level": "error",
+            "message": {
+              "text": "Unknown prop \"cardStyle\" on <Panel>. Allowed: title, subtitle, padding, elevated, children"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/BillingPage.tsx"
+                  },
+                  "region": {
+                    "startLine": 9,
+                    "startColumn": 69
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "raw-color",
+            "level": "error",
+            "message": {
+              "text": "Raw color #171a1e is near (dE=0.31) locked token --bg-surface Suggested replacement: var(--bg-surface)"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/BillingPage.tsx"
+                  },
+                  "region": {
+                    "startLine": 12,
+                    "startColumn": 31
+                  }
+                }
+              }
+            ],
+            "fixes": [
+              {
+                "description": {
+                  "text": "Replace #171a1e with var(--bg-surface)"
+                },
+                "artifactChanges": [
+                  {
+                    "artifactLocation": {
+                      "uri": "src/pages/BillingPage.tsx"
+                    },
+                    "replacements": [
+                      {
+                        "deletedRegion": {
+                          "startLine": 12,
+                          "startColumn": 31,
+                          "endLine": 12,
+                          "endColumn": 38
+                        },
+                        "insertedContent": {
+                          "text": "var(--bg-surface)"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "raw-color",
+            "level": "error",
+            "message": {
+              "text": "Raw color #f0f3f7 is near (dE=0.63) locked token --text-primary Suggested replacement: var(--text-primary)"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/BillingPage.tsx"
+                  },
+                  "region": {
+                    "startLine": 13,
+                    "startColumn": 21
+                  }
+                }
+              }
+            ],
+            "fixes": [
+              {
+                "description": {
+                  "text": "Replace #f0f3f7 with var(--text-primary)"
+                },
+                "artifactChanges": [
+                  {
+                    "artifactLocation": {
+                      "uri": "src/pages/BillingPage.tsx"
+                    },
+                    "replacements": [
+                      {
+                        "deletedRegion": {
+                          "startLine": 13,
+                          "startColumn": 21,
+                          "endLine": 13,
+                          "endColumn": 28
+                        },
+                        "insertedContent": {
+                          "text": "var(--text-primary)"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "fabricated-var",
+            "level": "error",
+            "message": {
+              "text": "Undefined CSS variable --brand-glow is absent from locked tokens"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/BillingPage.tsx"
+                  },
+                  "region": {
+                    "startLine": 14,
+                    "startColumn": 27
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "arbitrary-value",
+            "level": "warning",
+            "message": {
+              "text": "Arbitrary Tailwind value rounded-[9px] bypasses the locked scale Suggested replacement: rounded-md"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/BillingPage.tsx"
+                  },
+                  "region": {
+                    "startLine": 16,
+                    "startColumn": 22
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "raw-color",
+            "level": "error",
+            "message": {
+              "text": "Raw color #5c6570 in text-[#5c6570] is an exact match for --text-muted Suggested replacement: text-muted"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/BillingPage.tsx"
+                  },
+                  "region": {
+                    "startLine": 16,
+                    "startColumn": 36
+                  }
+                }
+              }
+            ],
+            "fixes": [
+              {
+                "description": {
+                  "text": "Replace text-[#5c6570] with text-muted"
+                },
+                "artifactChanges": [
+                  {
+                    "artifactLocation": {
+                      "uri": "src/pages/BillingPage.tsx"
+                    },
+                    "replacements": [
+                      {
+                        "deletedRegion": {
+                          "startLine": 16,
+                          "startColumn": 36,
+                          "endLine": 16,
+                          "endColumn": 50
+                        },
+                        "insertedContent": {
+                          "text": "text-muted"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "raw-color",
+            "level": "error",
+            "message": {
+              "text": "Raw color #2d343d in border-[#2d343d] is close to (dE=1.44) --border-subtle Suggested replacement: border-border"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/BillingPage.tsx"
+                  },
+                  "region": {
+                    "startLine": 16,
+                    "startColumn": 58
+                  }
+                }
+              }
+            ],
+            "fixes": [
+              {
+                "description": {
+                  "text": "Replace border-[#2d343d] with border-border"
+                },
+                "artifactChanges": [
+                  {
+                    "artifactLocation": {
+                      "uri": "src/pages/BillingPage.tsx"
+                    },
+                    "replacements": [
+                      {
+                        "deletedRegion": {
+                          "startLine": 16,
+                          "startColumn": 58,
+                          "endLine": 16,
+                          "endColumn": 74
+                        },
+                        "insertedContent": {
+                          "text": "border-border"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "raw-color",
+            "level": "error",
+            "message": {
+              "text": "Raw color #dc5252 is near (dE=1.01) locked token --status-danger Suggested replacement: var(--status-danger)"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/BillingPage.tsx"
+                  },
+                  "region": {
+                    "startLine": 18,
+                    "startColumn": 31
+                  }
+                }
+              }
+            ],
+            "fixes": [
+              {
+                "description": {
+                  "text": "Replace #dc5252 with var(--status-danger)"
+                },
+                "artifactChanges": [
+                  {
+                    "artifactLocation": {
+                      "uri": "src/pages/BillingPage.tsx"
+                    },
+                    "replacements": [
+                      {
+                        "deletedRegion": {
+                          "startLine": 18,
+                          "startColumn": 31,
+                          "endLine": 18,
+                          "endColumn": 38
+                        },
+                        "insertedContent": {
+                          "text": "var(--status-danger)"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "unknown-prop",
+            "level": "error",
+            "message": {
+              "text": "Unknown prop \"isLoading\" on <Button>. Did you mean \"loading\"? Suggested replacement: loading"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/BillingPage.tsx"
+                  },
+                  "region": {
+                    "startLine": 19,
+                    "startColumn": 37
+                  }
+                }
+              }
+            ],
+            "fixes": [
+              {
+                "description": {
+                  "text": "Replace isLoading with loading"
+                },
+                "artifactChanges": [
+                  {
+                    "artifactLocation": {
+                      "uri": "src/pages/BillingPage.tsx"
+                    },
+                    "replacements": [
+                      {
+                        "deletedRegion": {
+                          "startLine": 19,
+                          "startColumn": 37,
+                          "endLine": 19,
+                          "endColumn": 46
+                        },
+                        "insertedContent": {
+                          "text": "loading"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "raw-color",
+            "level": "error",
+            "message": {
+              "text": "Raw color #a1aab5 is an exact match for locked token --text-secondary Suggested replacement: var(--text-secondary)"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/CheckoutCard.tsx"
+                  },
+                  "region": {
+                    "startLine": 8,
+                    "startColumn": 27
+                  }
+                }
+              }
+            ],
+            "fixes": [
+              {
+                "description": {
+                  "text": "Replace #a1aab5 with var(--text-secondary)"
+                },
+                "artifactChanges": [
+                  {
+                    "artifactLocation": {
+                      "uri": "src/pages/CheckoutCard.tsx"
+                    },
+                    "replacements": [
+                      {
+                        "deletedRegion": {
+                          "startLine": 8,
+                          "startColumn": 27,
+                          "endLine": 8,
+                          "endColumn": 34
+                        },
+                        "insertedContent": {
+                          "text": "var(--text-secondary)"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "raw-color",
+            "level": "error",
+            "message": {
+              "text": "Raw color #16191d is an exact match for locked token --bg-surface Suggested replacement: var(--bg-surface)"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/CheckoutCard.tsx"
+                  },
+                  "region": {
+                    "startLine": 8,
+                    "startColumn": 50
+                  }
+                }
+              }
+            ],
+            "fixes": [
+              {
+                "description": {
+                  "text": "Replace #16191d with var(--bg-surface)"
+                },
+                "artifactChanges": [
+                  {
+                    "artifactLocation": {
+                      "uri": "src/pages/CheckoutCard.tsx"
+                    },
+                    "replacements": [
+                      {
+                        "deletedRegion": {
+                          "startLine": 8,
+                          "startColumn": 50,
+                          "endLine": 8,
+                          "endColumn": 57
+                        },
+                        "insertedContent": {
+                          "text": "var(--bg-surface)"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "raw-color",
+            "level": "error",
+            "message": {
+              "text": "Raw color #0f1114 in bg-[#0f1114] is close to (dE=0.73) --bg-canvas Suggested replacement: bg-canvas"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/CheckoutCard.tsx"
+                  },
+                  "region": {
+                    "startLine": 11,
+                    "startColumn": 23
+                  }
+                }
+              }
+            ],
+            "fixes": [
+              {
+                "description": {
+                  "text": "Replace bg-[#0f1114] with bg-canvas"
+                },
+                "artifactChanges": [
+                  {
+                    "artifactLocation": {
+                      "uri": "src/pages/CheckoutCard.tsx"
+                    },
+                    "replacements": [
+                      {
+                        "deletedRegion": {
+                          "startLine": 11,
+                          "startColumn": 23,
+                          "endLine": 11,
+                          "endColumn": 35
+                        },
+                        "insertedContent": {
+                          "text": "bg-canvas"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruleId": "arbitrary-value",
+            "level": "warning",
+            "message": {
+              "text": "Arbitrary Tailwind value text-[15px] bypasses the locked scale Suggested replacement: text-sm"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/CheckoutCard.tsx"
+                  },
+                  "region": {
+                    "startLine": 11,
+                    "startColumn": 36
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "fabricated-var",
+            "level": "error",
+            "message": {
+              "text": "Undefined CSS variable --surface-outline-v2 is absent from locked tokens"
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/CheckoutCard.tsx"
+                  },
+                  "region": {
+                    "startLine": 12,
+                    "startColumn": 38
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "invalid-prop-value",
+            "level": "error",
+            "message": {
+              "text": "Invalid value \"solid\" for <Button variant>. Allowed: primary | secondary | ghost | danger Suggested replacement: \"ghost\""
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/CheckoutCard.tsx"
+                  },
+                  "region": {
+                    "startLine": 14,
+                    "startColumn": 23
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "ruleId": "invalid-prop-value",
+            "level": "error",
+            "message": {
+              "text": "Invalid value \"xl\" for <Button size>. Allowed: sm | md | lg Suggested replacement: \"sm\""
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "src/pages/CheckoutCard.tsx"
+                  },
+                  "region": {
+                    "startLine": 14,
+                    "startColumn": 36
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "markdown": "## TokenLock Check: FAIL\n\n| Metric | Value |\n| --- | --- |\n| Drift Score | `31/100` |\n| Errors | `14` |\n| Warnings | `9` |\n| Auto-fixable | `9` |\n| Contrast Failures | `6` |\n| Lock Hash | `0b6168dd7e8d` |\n\n### Violations\n\n| Severity | Rule | Location | Found | Replacement |\n| --- | --- | --- | --- | --- |\n| `warn` | `contrast` | `src/app/globals.css:11:1` | `--text-muted on --bg-canvas` | `--text-secondary` |\n| `warn` | `contrast` | `src/app/globals.css:11:1` | `--text-muted on --bg-surface` | `--text-secondary` |\n| `warn` | `contrast` | `src/app/globals.css:11:1` | `--text-muted on --bg-elevated` | `--text-secondary` |\n| `warn` | `contrast` | `src/app/globals.css:39:1` | `--text-muted on --bg-canvas` | `--text-secondary` |\n| `warn` | `contrast` | `src/app/globals.css:39:1` | `--text-muted on --bg-surface` | `--text-secondary` |\n| `warn` | `contrast` | `src/app/globals.css:39:1` | `--text-muted on --bg-elevated` | `--text-secondary` |\n| `warn` | `arbitrary-value` | `src/pages/BillingPage.tsx:7:41` | `p-[17px]` | `p-4` |\n| `error` | `unknown-prop` | `src/pages/BillingPage.tsx:9:69` | `cardStyle` | — |\n| `error` | `raw-color` | `src/pages/BillingPage.tsx:12:31` | `#171a1e` | `var(--bg-surface)` |\n| `error` | `raw-color` | `src/pages/BillingPage.tsx:13:21` | `#f0f3f7` | `var(--text-primary)` |\n| `error` | `fabricated-var` | `src/pages/BillingPage.tsx:14:27` | `--brand-glow` | — |\n| `warn` | `arbitrary-value` | `src/pages/BillingPage.tsx:16:22` | `rounded-[9px]` | `rounded-md` |\n| `error` | `raw-color` | `src/pages/BillingPage.tsx:16:36` | `text-[#5c6570]` | `text-muted` |\n| `error` | `raw-color` | `src/pages/BillingPage.tsx:16:58` | `border-[#2d343d]` | `border-border` |\n| `error` | `raw-color` | `src/pages/BillingPage.tsx:18:31` | `#dc5252` | `var(--status-danger)` |\n| `error` | `unknown-prop` | `src/pages/BillingPage.tsx:19:37` | `isLoading` | `loading` |\n| `error` | `raw-color` | `src/pages/CheckoutCard.tsx:8:27` | `#a1aab5` | `var(--text-secondary)` |\n| `error` | `raw-color` | `src/pages/CheckoutCard.tsx:8:50` | `#16191d` | `var(--bg-surface)` |\n| `error` | `raw-color` | `src/pages/CheckoutCard.tsx:11:23` | `bg-[#0f1114]` | `bg-canvas` |\n| `warn` | `arbitrary-value` | `src/pages/CheckoutCard.tsx:11:36` | `text-[15px]` | `text-sm` |\n| `error` | `fabricated-var` | `src/pages/CheckoutCard.tsx:12:38` | `--surface-outline-v2` | — |\n| `error` | `invalid-prop-value` | `src/pages/CheckoutCard.tsx:14:23` | `\"solid\"` | `\"ghost\"` |\n| `error` | `invalid-prop-value` | `src/pages/CheckoutCard.tsx:14:36` | `\"xl\"` | `\"sm\"` |\n"
+}
