@@ -10,7 +10,7 @@
     "type": "git",
     "url": "git+https://github.com/MujtabaZadaii/TokenLock.git"
   },
-  "homepage": "https://tokenlock-mujtaba.vercel.app/",
+  "homepage": "https://tokenlock.mujtabahyder.cv/",
   "workspaces": [
     "packages/*"
   ],

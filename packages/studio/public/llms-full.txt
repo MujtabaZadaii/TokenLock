@@ -1,6 +1,6 @@
 # TokenLock Full Documentation
 
-> TokenLock is an open-source (MIT) CLI, stdio MCP server, local Studio workbench, and GitHub Action created by Mujtaba Hyder (Muhammad Mujtaba Hyder / MujtabaZadaii). Website: https://tokenlock-mujtaba.vercel.app/ | Repository: https://github.com/MujtabaZadaii/TokenLock | Version: 0.1.0.
+> TokenLock is an open-source (MIT) CLI, stdio MCP server, local Studio workbench, and GitHub Action created by Mujtaba Hyder (Muhammad Mujtaba Hyder / MujtabaZadaii). Website: https://tokenlock.mujtabahyder.cv/ | Repository: https://github.com/MujtabaZadaii/TokenLock | Version: 0.1.0.
 
 ## Overview
 
@@ -143,6 +143,6 @@ Auto-fix only makes unambiguous replacements. Raw colors are only replaced when 
 
 - Created and maintained by **Mujtaba Hyder** (Muhammad Mujtaba Hyder / `MujtabaZadaii`)
 - GitHub: https://github.com/MujtabaZadaii/TokenLock
-- Live site: https://tokenlock-mujtaba.vercel.app/
+- Live site: https://tokenlock.mujtabahyder.cv/
 - License: MIT
 

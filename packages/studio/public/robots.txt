@@ -47,5 +47,5 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://tokenlock-mujtaba.vercel.app/sitemap.xml
+Sitemap: https://tokenlock.mujtabahyder.cv/sitemap.xml
 
